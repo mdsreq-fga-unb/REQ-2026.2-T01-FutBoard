@@ -3,6 +3,7 @@
 from django.urls import path
 
 from .views import (
+    AnaliseComparativaTreinoView,
     AtividadeBibliotecaDetailView,
     AtividadeBibliotecaListCreateView,
     AtividadeSessaoDetailView,
@@ -80,6 +81,11 @@ urlpatterns = [
         "atributos-tecnicos-treino/",
         InformacoesAtributosTecnicosTreinoView.as_view(),
         name="informacoes-atributos-tecnicos-treino",
+    ),
+    path(
+        "analise-comparativa/",
+        AnaliseComparativaTreinoView.as_view(),
+        name="analise-comparativa-treino",
     ),
     path(
         "espacos/",

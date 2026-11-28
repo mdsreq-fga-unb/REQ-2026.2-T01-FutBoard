@@ -8,6 +8,9 @@ from rest_framework import generics
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from apps.ciclos.models import Macrociclo
+
+from .analise_comparativa import calcular_analise_comparativa_treino
 from .models import (
     SIGLAS_POR_TIPOLOGIA,
     TIPOLOGIAS_MAPA,
@@ -24,9 +27,11 @@ from .models import (
     normalizar_nome_comportamento,
 )
 from .serializers import (
+    AnaliseComparativaTreinoSerializer,
     AtividadeBibliotecaSerializer,
     AtividadeSessaoSerializer,
     ComportamentoTaticoSerializer,
+    FiltrosAnaliseComparativaSerializer,
     IndicadoresTreinoSerializer,
     InformacoesAtividadesTreinoSerializer,
     InformacoesAtributosTecnicosTreinoSerializer,
@@ -346,6 +351,18 @@ class InformacoesAtributosTecnicosTreinoView(APIView):
             atividades.iterator(), atributo_tecnico=parametros.get("atributo_tecnico", "")
         )
         return Response(InformacoesAtributosTecnicosTreinoSerializer(dados).data)
+
+
+class AnaliseComparativaTreinoView(APIView):
+    """US40 (RF40): Compara tempo de treino por mesociclo, microciclo, mês e sessão."""
+
+    def get(self, request):
+        consulta = FiltrosAnaliseComparativaSerializer(data=request.query_params)
+        consulta.is_valid(raise_exception=True)
+        filtros = consulta.validated_data.copy()
+        macrociclo = get_object_or_404(Macrociclo, pk=filtros.pop("macrociclo"))
+        dados = calcular_analise_comparativa_treino(macrociclo, filtros)
+        return Response(AnaliseComparativaTreinoSerializer(dados).data)
 
 
 class InformacoesEspacoTreinoView(APIView):
