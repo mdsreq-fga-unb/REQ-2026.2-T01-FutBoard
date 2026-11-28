@@ -11,6 +11,14 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 - **CP04** — Geração Automática de Relatórios
 - **CP05** — Controle de Perfis de Acesso
 
+> **Nota sobre a Situação dos Requisitos e o Status das Iterações:** No [Cronograma](cronogramas-entregas.md), uma iteração marcada como *Finalizada* indica o encerramento da janela temporal daquele ciclo semanal. Já a **Situação** de cada Requisito Funcional no catálogo abaixo reflete seu estágio real de desenvolvimento e verificação frente ao [Definition of Done (DoD)](dor-dod.md#92-definition-of-done-dod) e às branches do repositório:
+>
+> - **Concluído:** 100% dos critérios do DoD comprovados e código integrado na branch `main`.
+> - **Em verificação:** Funcionalidade implementada (front-end e back-end) e integrada na branch `staging` via Pull Request aprovado, em etapa de comprovação final do checklist do DoD (publicação de resultados de testes/RNFs, validação da funcionalidade executável com o cliente e integração na `main`).
+> - **Em desenvolvimento:** Requisito em construção ativa em branch de feature ou com Pull Request aberto em revisão para a `staging`.
+> - **Prototipado:** Requisito do MVP com critérios de aceitação, regras de negócio e protótipo de baixa fidelidade elaborados, aguardando codificação.
+> - **Não iniciado:** Requisito pertencente ao Escopo Adicional (fora do MVP), mantido com detalhamento proporcional para evolução futura.
+
 <div class="rf-filter" markdown>
 
 **Filtrar requisitos**
@@ -25,7 +33,10 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 <details class="rf-filter-dropdown" open>
 <summary>Situação</summary>
 <label><input type="checkbox" name="rf-situation" value="Concluído"> Concluído</label>
-<label><input type="checkbox" name="rf-situation" value="Não concluído"> Não concluído</label>
+<label><input type="checkbox" name="rf-situation" value="Em verificação"> Em verificação</label>
+<label><input type="checkbox" name="rf-situation" value="Em desenvolvimento"> Em desenvolvimento</label>
+<label><input type="checkbox" name="rf-situation" value="Prototipado"> Prototipado</label>
+<label><input type="checkbox" name="rf-situation" value="Não iniciado"> Não iniciado</label>
 </details>
 
 <details class="rf-filter-dropdown" open>
@@ -60,14 +71,14 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 
 
 <details id="rf01" markdown>
-<summary>RF01 · Cadastrar macrociclo<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 07</span><span>Produto: CP02</span></span></summary>
+<summary>RF01 · Cadastrar macrociclo<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 07</span><span>Produto: CP02</span></span></summary>
 
 
 
 **Declaração RF:** **Cadastrar macrociclo:** o sistema deve permitir que a equipe técnica cadastre um novo macrociclo, informando campos como nome, data de início e data de fim para organizar a periodização dos treinos.
 
 
-**Declaração US:** Como membro da equipe técnica, eu quero cadastrar um novo macrociclo com nome e data de início, para organizar o planejamento geral da periodização dos treinos.
+**Declaração US:** Como membro da equipe técnica, eu quero cadastrar um novo macrociclo informando nome, data de início e data de fim, para organizar o planejamento geral da periodização dos treinos.
 
 <div class='rf-meta' markdown>
 
@@ -107,7 +118,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf02" markdown>
-<summary>RF02 · Editar macrociclo<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 07</span><span>Produto: CP02</span></span></summary>
+<summary>RF02 · Editar macrociclo<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 07</span><span>Produto: CP02</span></span></summary>
 
 
 
@@ -153,7 +164,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf03" markdown>
-<summary>RF03 · Excluir macrociclo<span class='rf-summary-status'><span>Entrega: Escopo Adicional</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: N&atilde;o definida</span><span>Produto: CP02</span></span></summary>
+<summary>RF03 · Excluir macrociclo<span class='rf-summary-status'><span>Entrega: Escopo Adicional</span><span>Situação: Não iniciado</span><span>Itera&ccedil;&atilde;o: N&atilde;o definida</span><span>Produto: CP02</span></span></summary>
 
 
 
@@ -171,10 +182,6 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 
 </div>
 
-**Critérios de Aceitação**
-
-- *Cenários de aceitação a definir.*
-
 **Regras de Negócio Associadas**
 
 - **[RN04](#rn04) · Hierarquia e Integridade da Periodização:** A estrutura esportiva organiza-se estritamente na árvore hierárquica:<br><br><code>Macrociclo (Temporada) ⊃ Mesociclo ⊃ Microciclo (Semana) ⊃ Sessão (Treino) ⊃ Atividades</code><br><br>Nenhum registro subordinado pode ser persistido sem vínculo obrigatório a um elemento pai válido. Não é permitido excluir elementos pais que possuam ciclos ou treinos associados sem validação prévia de integridade.
@@ -186,15 +193,15 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 **Definition of Ready (DoR)**
 
 - [x] A estrutura da User Story está bem definida
-- [] A User Story está rastreável
-- [x] A User Story está mensurável
-- [] A User Story foi prototipada
-- [] A User Story foi validada com o cliente
+- [x] A User Story está rastreável
+- [ ] A User Story está mensurável
+- [ ] A User Story foi prototipada
+- [ ] A User Story foi validada com o cliente
 
 </details>
 
 <details id="rf04" markdown>
-<summary>RF04 · Cadastrar mesociclo<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 07</span><span>Produto: CP02</span></span></summary>
+<summary>RF04 · Cadastrar mesociclo<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 07</span><span>Produto: CP02</span></span></summary>
 
 
 
@@ -240,7 +247,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf05" markdown>
-<summary>RF05 · Editar mesociclo<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 07</span><span>Produto: CP02</span></span></summary>
+<summary>RF05 · Editar mesociclo<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 07</span><span>Produto: CP02</span></span></summary>
 
 
 
@@ -286,7 +293,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf06" markdown>
-<summary>RF06 · Excluir mesociclo<span class='rf-summary-status'><span>Entrega: Escopo Adicional</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: N&atilde;o definida</span><span>Produto: CP02</span></span></summary>
+<summary>RF06 · Excluir mesociclo<span class='rf-summary-status'><span>Entrega: Escopo Adicional</span><span>Situação: Não iniciado</span><span>Itera&ccedil;&atilde;o: N&atilde;o definida</span><span>Produto: CP02</span></span></summary>
 
 
 
@@ -304,10 +311,6 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 
 </div>
 
-**Critérios de Aceitação**
-
-- *Cenários de aceitação a definir.*
-
 **Regras de Negócio Associadas**
 
 - **[RN04](#rn04) · Hierarquia e Integridade da Periodização:** A estrutura esportiva organiza-se estritamente na árvore hierárquica:<br><br><code>Macrociclo (Temporada) ⊃ Mesociclo ⊃ Microciclo (Semana) ⊃ Sessão (Treino) ⊃ Atividades</code><br><br>Nenhum registro subordinado pode ser persistido sem vínculo obrigatório a um elemento pai válido. Não é permitido excluir elementos pais que possuam ciclos ou treinos associados sem validação prévia de integridade.
@@ -319,15 +322,15 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 **Definition of Ready (DoR)**
 
 - [x] A estrutura da User Story está bem definida
-- [] A User Story está rastreável
-- [x] A User Story está mensurável
-- [] A User Story foi prototipada
-- [] A User Story foi validada com o cliente
+- [x] A User Story está rastreável
+- [ ] A User Story está mensurável
+- [ ] A User Story foi prototipada
+- [ ] A User Story foi validada com o cliente
 
 </details>
 
 <details id="rf07" markdown>
-<summary>RF07 · Cadastrar microciclo<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 07</span><span>Produto: CP02</span></span></summary>
+<summary>RF07 · Cadastrar microciclo<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 07</span><span>Produto: CP02</span></span></summary>
 
 
 
@@ -373,7 +376,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf08" markdown>
-<summary>RF08 · Editar microciclo<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 07</span><span>Produto: CP02</span></span></summary>
+<summary>RF08 · Editar microciclo<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 07</span><span>Produto: CP02</span></span></summary>
 
 
 
@@ -418,7 +421,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf09" markdown>
-<summary>RF09 · Excluir microciclo<span class='rf-summary-status'><span>Entrega: Escopo Adicional</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: N&atilde;o definida</span><span>Produto: CP02</span></span></summary>
+<summary>RF09 · Excluir microciclo<span class='rf-summary-status'><span>Entrega: Escopo Adicional</span><span>Situação: Não iniciado</span><span>Itera&ccedil;&atilde;o: N&atilde;o definida</span><span>Produto: CP02</span></span></summary>
 
 
 
@@ -436,10 +439,6 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 
 </div>
 
-**Critérios de Aceitação**
-
-- *Cenários de aceitação a definir.*
-
 **Regras de Negócio Associadas**
 
 - **[RN04](#rn04) · Hierarquia e Integridade da Periodização:** A estrutura esportiva organiza-se estritamente na árvore hierárquica:<br><br><code>Macrociclo (Temporada) ⊃ Mesociclo ⊃ Microciclo (Semana) ⊃ Sessão (Treino) ⊃ Atividades</code><br><br>Nenhum registro subordinado pode ser persistido sem vínculo obrigatório a um elemento pai válido. Não é permitido excluir elementos pais que possuam ciclos ou treinos associados sem validação prévia de integridade.
@@ -451,15 +450,15 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 **Definition of Ready (DoR)**
 
 - [x] A estrutura da User Story está bem definida
-- [ ] A User Story está rastreável
-- [x] A User Story está mensurável
+- [x] A User Story está rastreável
+- [ ] A User Story está mensurável
 - [ ] A User Story foi prototipada
 - [ ] A User Story foi validada com o cliente
 
 </details>
 
 <details id="rf10" markdown>
-<summary>RF10 · Cadastrar princípio tático<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 08</span><span>Produto: CP01</span></span></summary>
+<summary>RF10 · Cadastrar princípio tático<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 08</span><span>Produto: CP01</span></span></summary>
 
 
 
@@ -484,7 +483,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 
 **Regras de Negócio Associadas**
 
-- **[RN05](#rn05) · Preenchimento Condicional pelo Objetivo Central:** O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é **opcional** por atividade. O preenchimento deve ser restrito ao foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual).
+- **[RN05](#rn05) · Preenchimento Condicional pelo Objetivo Central:** O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é **opcional** por atividade. O preenchimento deve respeitar o foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual). Essa condição é aplicada por **decisão do usuário (autonomia metodológica da equipe técnica) apoiada por orientação ao técnico**, e não por validação restritiva ou bloqueio automático do sistema, permitindo que a comissão técnica selecione livremente apenas as categorias correspondentes ao objetivo central planejado para a atividade.
 
 **Requisitos Não Funcionais Associados**
 
@@ -505,7 +504,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf11" markdown>
-<summary>RF11 · Editar princípio tático<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 08</span><span>Produto: CP01</span></span></summary>
+<summary>RF11 · Editar princípio tático<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 08</span><span>Produto: CP01</span></span></summary>
 
 
 
@@ -529,7 +528,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 
 **Regras de Negócio Associadas**
 
-- **[RN05](#rn05) · Preenchimento Condicional pelo Objetivo Central:** O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é **opcional** por atividade. O preenchimento deve ser restrito ao foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual).
+- **[RN05](#rn05) · Preenchimento Condicional pelo Objetivo Central:** O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é **opcional** por atividade. O preenchimento deve respeitar o foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual). Essa condição é aplicada por **decisão do usuário (autonomia metodológica da equipe técnica) apoiada por orientação ao técnico**, e não por validação restritiva ou bloqueio automático do sistema, permitindo que a comissão técnica selecione livremente apenas as categorias correspondentes ao objetivo central planejado para a atividade.
 
 **Requisitos Não Funcionais Associados**
 
@@ -550,7 +549,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf12" markdown>
-<summary>RF12 · Excluir comportamento<span class='rf-summary-status'><span>Entrega: Escopo Adicional</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: N&atilde;o definida</span><span>Produto: CP01</span></span></summary>
+<summary>RF12 · Excluir comportamento<span class='rf-summary-status'><span>Entrega: Escopo Adicional</span><span>Situação: Não iniciado</span><span>Itera&ccedil;&atilde;o: N&atilde;o definida</span><span>Produto: CP01</span></span></summary>
 
 
 
@@ -567,10 +566,6 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 
 </div>
 
-**Critérios de Aceitação**
-
-- *Cenários de aceitação a definir.*
-
 **Regras de Negócio Associadas**
 
 - Nenhuma regra de negócio associada a este requisito.
@@ -582,15 +577,15 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 **Definition of Ready (DoR)**
 
 - [x] A estrutura da User Story está bem definida
-- [ ] A User Story está rastreável
-- [x] A User Story está mensurável
+- [x] A User Story está rastreável
+- [ ] A User Story está mensurável
 - [ ] A User Story foi prototipada
 - [ ] A User Story foi validada com o cliente
 
 </details>
 
 <details id="rf13" markdown>
-<summary>RF13 · Cadastrar atividade na sessão<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 08</span><span>Produto: CP01</span></span></summary>
+<summary>RF13 · Cadastrar atividade na sessão<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 08</span><span>Produto: CP01</span></span></summary>
 
 
 
@@ -618,9 +613,9 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 **Regras de Negócio Associadas**
 
 - **[RN01](#rn01) · Cálculo da Área por Jogador:** A área por jogador em metros quadrados é calculada pela fórmula:<br><br><code>Área (m²/jogador) = (Comprimento × Largura) ÷ Nº de Jogadores</code><br><br>Obrigatório para atividades com orientação de **Aquisição**, **Aplicação** e **Equilíbrio de Carga**. Dispensado para atividades de **PDI** (Proposta de Desenvolvimento Individual), nas quais comprimento, largura e jogadores são opcionais.
-- **[RN02](#rn02) · Classificação Automática da Dimensão do Espaço:** A dimensão do espaço não é digitada pelo usuário, sendo classificada automaticamente pelo sistema a partir do resultado da cálculo da área por jogador:<br>• <strong>≤ 100 m²:</strong> Espaço Reduzido (Pequeno)<br>• <strong>101 a 200 m²:</strong> Espaço Médio<br>• <strong>> 200 m²:</strong> Espaço Amplo (Grande)<br>• <strong>Sem dimensões delimitadas (ex.: PDI):</strong> Não Definido
-- **[RN03](#rn03) · Simultaneidade e Contagem de Tempo da Sessão:** Atividades cadastradas com o mesmo número no campo **ordem** dentro de uma sessão (ex.: duas atividades com Ordem = 1) ocorrem de forma **simultânea** (elenco dividido em subgrupos). No cálculo da duração líquida da sessão, o tempo de atividades simultâneas é contabilizado **uma única vez** (ex.: duas atividades de 20 minutos com mesma ordem somam 20 minutos à sessão, e não 40). No contador de execuções, o par (Sessão + Ordem) conta como 1 execução.
-- **[RN05](#rn05) · Preenchimento Condicional pelo Objetivo Central:** O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é **opcional** por atividade. O preenchimento deve ser restrito ao foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual).
+- **[RN02](#rn02) · Classificação Automática da Dimensão do Espaço:** A dimensão do espaço não é digitada pelo usuário, sendo classificada automaticamente pelo sistema a partir do resultado do cálculo da área por jogador (em <code>m²/jogador</code>, considerando valores inteiros ou decimais em intervalos contínuos):<br>• <strong>≤ 100,0 m²/jogador:</strong> Espaço Reduzido (Pequeno)<br>• <strong>> 100,0 e ≤ 200,0 m²/jogador:</strong> Espaço Médio (inclui valores decimais entre 100 e 101 m²/jogador, como 100,5 m²/jogador)<br>• <strong>> 200,0 m²/jogador:</strong> Espaço Amplo (Grande)<br>• <strong>Sem dimensões delimitadas (ex.: PDI):</strong> Não Definido
+- **[RN03](#rn03) · Simultaneidade e Contagem de Tempo da Sessão:** Atividades cadastradas com o mesmo número no campo **ordem** dentro de uma sessão (ex.: duas atividades com Ordem = 1) ocorrem de forma **simultânea** (elenco dividido em subgrupos). No cálculo da duração líquida da sessão, dos indicadores acumulados do dashboard e do relatório em PDF, o tempo de atividades simultâneas é contabilizado **uma única vez** pelo **maior tempo de duração (`max(tempo)`)** registrado naquela ordem: quando tiverem a mesma duração (ex.: duas atividades de 20 min com Ordem = 1), somam-se 20 min à sessão (e não 40 min); quando tiverem durações diferentes (ex.: uma atividade de 15 min e outra de 25 min com Ordem = 1), prevalece a maior duração (25 min) no tempo líquido da sessão, mantendo nas estatísticas individuais por categoria o tempo real de cada atividade. No contador de execuções, o par (Sessão + Ordem) conta como 1 execução.
+- **[RN05](#rn05) · Preenchimento Condicional pelo Objetivo Central:** O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é **opcional** por atividade. O preenchimento deve respeitar o foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual). Essa condição é aplicada por **decisão do usuário (autonomia metodológica da equipe técnica) apoiada por orientação ao técnico**, e não por validação restritiva ou bloqueio automático do sistema, permitindo que a comissão técnica selecione livremente apenas as categorias correspondentes ao objetivo central planejado para a atividade.
 
 **Requisitos Não Funcionais Associados**
 
@@ -642,7 +637,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf14" markdown>
-<summary>RF14 · Editar atividade na sessão<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 09</span><span>Produto: CP01</span></span></summary>
+<summary>RF14 · Editar atividade na sessão<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 09</span><span>Produto: CP01</span></span></summary>
 
 
 
@@ -668,9 +663,9 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 **Regras de Negócio Associadas**
 
 - **[RN01](#rn01) · Cálculo da Área por Jogador:** A área por jogador em metros quadrados é calculada pela fórmula:<br><br><code>Área (m²/jogador) = (Comprimento × Largura) ÷ Nº de Jogadores</code><br><br>Obrigatório para atividades com orientação de **Aquisição**, **Aplicação** e **Equilíbrio de Carga**. Dispensado para atividades de **PDI** (Proposta de Desenvolvimento Individual), nas quais comprimento, largura e jogadores são opcionais.
-- **[RN02](#rn02) · Classificação Automática da Dimensão do Espaço:** A dimensão do espaço não é digitada pelo usuário, sendo classificada automaticamente pelo sistema a partir do resultado da cálculo da área por jogador:<br>• <strong>≤ 100 m²:</strong> Espaço Reduzido (Pequeno)<br>• <strong>101 a 200 m²:</strong> Espaço Médio<br>• <strong>> 200 m²:</strong> Espaço Amplo (Grande)<br>• <strong>Sem dimensões delimitadas (ex.: PDI):</strong> Não Definido
-- **[RN03](#rn03) · Simultaneidade e Contagem de Tempo da Sessão:** Atividades cadastradas com o mesmo número no campo **ordem** dentro de uma sessão (ex.: duas atividades com Ordem = 1) ocorrem de forma **simultânea** (elenco dividido em subgrupos). No cálculo da duração líquida da sessão, o tempo de atividades simultâneas é contabilizado **uma única vez** (ex.: duas atividades de 20 minutos com mesma ordem somam 20 minutos à sessão, e não 40). No contador de execuções, o par (Sessão + Ordem) conta como 1 execução.
-- **[RN05](#rn05) · Preenchimento Condicional pelo Objetivo Central:** O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é **opcional** por atividade. O preenchimento deve ser restrito ao foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual).
+- **[RN02](#rn02) · Classificação Automática da Dimensão do Espaço:** A dimensão do espaço não é digitada pelo usuário, sendo classificada automaticamente pelo sistema a partir do resultado do cálculo da área por jogador (em <code>m²/jogador</code>, considerando valores inteiros ou decimais em intervalos contínuos):<br>• <strong>≤ 100,0 m²/jogador:</strong> Espaço Reduzido (Pequeno)<br>• <strong>> 100,0 e ≤ 200,0 m²/jogador:</strong> Espaço Médio (inclui valores decimais entre 100 e 101 m²/jogador, como 100,5 m²/jogador)<br>• <strong>> 200,0 m²/jogador:</strong> Espaço Amplo (Grande)<br>• <strong>Sem dimensões delimitadas (ex.: PDI):</strong> Não Definido
+- **[RN03](#rn03) · Simultaneidade e Contagem de Tempo da Sessão:** Atividades cadastradas com o mesmo número no campo **ordem** dentro de uma sessão (ex.: duas atividades com Ordem = 1) ocorrem de forma **simultânea** (elenco dividido em subgrupos). No cálculo da duração líquida da sessão, dos indicadores acumulados do dashboard e do relatório em PDF, o tempo de atividades simultâneas é contabilizado **uma única vez** pelo **maior tempo de duração (`max(tempo)`)** registrado naquela ordem: quando tiverem a mesma duração (ex.: duas atividades de 20 min com Ordem = 1), somam-se 20 min à sessão (e não 40 min); quando tiverem durações diferentes (ex.: uma atividade de 15 min e outra de 25 min com Ordem = 1), prevalece a maior duração (25 min) no tempo líquido da sessão, mantendo nas estatísticas individuais por categoria o tempo real de cada atividade. No contador de execuções, o par (Sessão + Ordem) conta como 1 execução.
+- **[RN05](#rn05) · Preenchimento Condicional pelo Objetivo Central:** O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é **opcional** por atividade. O preenchimento deve respeitar o foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual). Essa condição é aplicada por **decisão do usuário (autonomia metodológica da equipe técnica) apoiada por orientação ao técnico**, e não por validação restritiva ou bloqueio automático do sistema, permitindo que a comissão técnica selecione livremente apenas as categorias correspondentes ao objetivo central planejado para a atividade.
 
 **Requisitos Não Funcionais Associados**
 
@@ -691,7 +686,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf15" markdown>
-<summary>RF15 · Excluir atividade na sessão<span class='rf-summary-status'><span>Entrega: Escopo Adicional</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: N&atilde;o definida</span><span>Produto: CP01</span></span></summary>
+<summary>RF15 · Excluir atividade na sessão<span class='rf-summary-status'><span>Entrega: Escopo Adicional</span><span>Situação: Não iniciado</span><span>Itera&ccedil;&atilde;o: N&atilde;o definida</span><span>Produto: CP01</span></span></summary>
 
 
 
@@ -709,10 +704,6 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 
 </div>
 
-**Critérios de Aceitação**
-
-- *Cenários de aceitação a definir.*
-
 **Regras de Negócio Associadas**
 
 - Nenhuma regra de negócio associada a este requisito.
@@ -724,15 +715,15 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 **Definition of Ready (DoR)**
 
 - [x] A estrutura da User Story está bem definida
-- [ ] A User Story está rastreável
-- [x] A User Story está mensurável
+- [x] A User Story está rastreável
+- [ ] A User Story está mensurável
 - [ ] A User Story foi prototipada
 - [ ] A User Story foi validada com o cliente
 
 </details>
 
 <details id="rf16" markdown>
-<summary>RF16 · Cadastrar sessão<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 08</span><span>Produto: CP01</span></span></summary>
+<summary>RF16 · Cadastrar sessão<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 08</span><span>Produto: CP01</span></span></summary>
 
 
 
@@ -758,7 +749,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 
 **Regras de Negócio Associadas**
 
-- **[RN03](#rn03) · Simultaneidade e Contagem de Tempo da Sessão:** Atividades cadastradas com o mesmo número no campo **ordem** dentro de uma sessão (ex.: duas atividades com Ordem = 1) ocorrem de forma **simultânea** (elenco dividido em subgrupos). No cálculo da duração líquida da sessão, o tempo de atividades simultâneas é contabilizado **uma única vez** (ex.: duas atividades de 20 minutos com mesma ordem somam 20 minutos à sessão, e não 40). No contador de execuções, o par (Sessão + Ordem) conta como 1 execução.
+- **[RN03](#rn03) · Simultaneidade e Contagem de Tempo da Sessão:** Atividades cadastradas com o mesmo número no campo **ordem** dentro de uma sessão (ex.: duas atividades com Ordem = 1) ocorrem de forma **simultânea** (elenco dividido em subgrupos). No cálculo da duração líquida da sessão, dos indicadores acumulados do dashboard e do relatório em PDF, o tempo de atividades simultâneas é contabilizado **uma única vez** pelo **maior tempo de duração (`max(tempo)`)** registrado naquela ordem: quando tiverem a mesma duração (ex.: duas atividades de 20 min com Ordem = 1), somam-se 20 min à sessão (e não 40 min); quando tiverem durações diferentes (ex.: uma atividade de 15 min e outra de 25 min com Ordem = 1), prevalece a maior duração (25 min) no tempo líquido da sessão, mantendo nas estatísticas individuais por categoria o tempo real de cada atividade. No contador de execuções, o par (Sessão + Ordem) conta como 1 execução.
 - **[RN04](#rn04) · Hierarquia e Integridade da Periodização:** A estrutura esportiva organiza-se estritamente na árvore hierárquica:<br><br><code>Macrociclo (Temporada) ⊃ Mesociclo ⊃ Microciclo (Semana) ⊃ Sessão (Treino) ⊃ Atividades</code><br><br>Nenhum registro subordinado pode ser persistido sem vínculo obrigatório a um elemento pai válido. Não é permitido excluir elementos pais que possuam ciclos ou treinos associados sem validação prévia de integridade.
 
 **Requisitos Não Funcionais Associados**
@@ -782,7 +773,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf17" markdown>
-<summary>RF17 · Editar sessão<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 08</span><span>Produto: CP01</span></span></summary>
+<summary>RF17 · Editar sessão<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 08</span><span>Produto: CP01</span></span></summary>
 
 
 
@@ -807,7 +798,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 
 **Regras de Negócio Associadas**
 
-- **[RN03](#rn03) · Simultaneidade e Contagem de Tempo da Sessão:** Atividades cadastradas com o mesmo número no campo **ordem** dentro de uma sessão (ex.: duas atividades com Ordem = 1) ocorrem de forma **simultânea** (elenco dividido em subgrupos). No cálculo da duração líquida da sessão, o tempo de atividades simultâneas é contabilizado **uma única vez** (ex.: duas atividades de 20 minutos com mesma ordem somam 20 minutos à sessão, e não 40). No contador de execuções, o par (Sessão + Ordem) conta como 1 execução.
+- **[RN03](#rn03) · Simultaneidade e Contagem de Tempo da Sessão:** Atividades cadastradas com o mesmo número no campo **ordem** dentro de uma sessão (ex.: duas atividades com Ordem = 1) ocorrem de forma **simultânea** (elenco dividido em subgrupos). No cálculo da duração líquida da sessão, dos indicadores acumulados do dashboard e do relatório em PDF, o tempo de atividades simultâneas é contabilizado **uma única vez** pelo **maior tempo de duração (`max(tempo)`)** registrado naquela ordem: quando tiverem a mesma duração (ex.: duas atividades de 20 min com Ordem = 1), somam-se 20 min à sessão (e não 40 min); quando tiverem durações diferentes (ex.: uma atividade de 15 min e outra de 25 min com Ordem = 1), prevalece a maior duração (25 min) no tempo líquido da sessão, mantendo nas estatísticas individuais por categoria o tempo real de cada atividade. No contador de execuções, o par (Sessão + Ordem) conta como 1 execução.
 - **[RN04](#rn04) · Hierarquia e Integridade da Periodização:** A estrutura esportiva organiza-se estritamente na árvore hierárquica:<br><br><code>Macrociclo (Temporada) ⊃ Mesociclo ⊃ Microciclo (Semana) ⊃ Sessão (Treino) ⊃ Atividades</code><br><br>Nenhum registro subordinado pode ser persistido sem vínculo obrigatório a um elemento pai válido. Não é permitido excluir elementos pais que possuam ciclos ou treinos associados sem validação prévia de integridade.
 
 **Requisitos Não Funcionais Associados**
@@ -830,7 +821,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf18" markdown>
-<summary>RF18 · Excluir sessão<span class='rf-summary-status'><span>Entrega: Escopo Adicional</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: N&atilde;o definida</span><span>Produto: CP01</span></span></summary>
+<summary>RF18 · Excluir sessão<span class='rf-summary-status'><span>Entrega: Escopo Adicional</span><span>Situação: Não iniciado</span><span>Itera&ccedil;&atilde;o: N&atilde;o definida</span><span>Produto: CP01</span></span></summary>
 
 
 
@@ -848,10 +839,6 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 
 </div>
 
-**Critérios de Aceitação**
-
-- *Cenários de aceitação a definir.*
-
 **Regras de Negócio Associadas**
 
 - **[RN04](#rn04) · Hierarquia e Integridade da Periodização:** A estrutura esportiva organiza-se estritamente na árvore hierárquica:<br><br><code>Macrociclo (Temporada) ⊃ Mesociclo ⊃ Microciclo (Semana) ⊃ Sessão (Treino) ⊃ Atividades</code><br><br>Nenhum registro subordinado pode ser persistido sem vínculo obrigatório a um elemento pai válido. Não é permitido excluir elementos pais que possuam ciclos ou treinos associados sem validação prévia de integridade.
@@ -864,15 +851,15 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 **Definition of Ready (DoR)**
 
 - [x] A estrutura da User Story está bem definida
-- [] A User Story está rastreável
-- [x] A User Story está mensurável
-- [] A User Story foi prototipada
-- [] A User Story foi validada com o cliente
+- [x] A User Story está rastreável
+- [ ] A User Story está mensurável
+- [ ] A User Story foi prototipada
+- [ ] A User Story foi validada com o cliente
 
 </details>
 
 <details id="rf19" markdown>
-<summary>RF19 · Cadastrar atividade na biblioteca<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 08</span><span>Produto: CP01</span></span></summary>
+<summary>RF19 · Cadastrar atividade na biblioteca<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 08</span><span>Produto: CP01</span></span></summary>
 
 
 
@@ -898,8 +885,8 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 **Regras de Negócio Associadas**
 
 - **[RN01](#rn01) · Cálculo da Área por Jogador:** A área por jogador em metros quadrados é calculada pela fórmula:<br><br><code>Área (m²/jogador) = (Comprimento × Largura) ÷ Nº de Jogadores</code><br><br>Obrigatório para atividades com orientação de **Aquisição**, **Aplicação** e **Equilíbrio de Carga**. Dispensado para atividades de **PDI** (Proposta de Desenvolvimento Individual), nas quais comprimento, largura e jogadores são opcionais.
-- **[RN02](#rn02) · Classificação Automática da Dimensão do Espaço:** A dimensão do espaço não é digitada pelo usuário, sendo classificada automaticamente pelo sistema a partir do resultado da cálculo da área por jogador:<br>• <strong>≤ 100 m²:</strong> Espaço Reduzido (Pequeno)<br>• <strong>101 a 200 m²:</strong> Espaço Médio<br>• <strong>> 200 m²:</strong> Espaço Amplo (Grande)<br>• <strong>Sem dimensões delimitadas (ex.: PDI):</strong> Não Definido
-- **[RN05](#rn05) · Preenchimento Condicional pelo Objetivo Central:** O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é **opcional** por atividade. O preenchimento deve ser restrito ao foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual).
+- **[RN02](#rn02) · Classificação Automática da Dimensão do Espaço:** A dimensão do espaço não é digitada pelo usuário, sendo classificada automaticamente pelo sistema a partir do resultado do cálculo da área por jogador (em <code>m²/jogador</code>, considerando valores inteiros ou decimais em intervalos contínuos):<br>• <strong>≤ 100,0 m²/jogador:</strong> Espaço Reduzido (Pequeno)<br>• <strong>> 100,0 e ≤ 200,0 m²/jogador:</strong> Espaço Médio (inclui valores decimais entre 100 e 101 m²/jogador, como 100,5 m²/jogador)<br>• <strong>> 200,0 m²/jogador:</strong> Espaço Amplo (Grande)<br>• <strong>Sem dimensões delimitadas (ex.: PDI):</strong> Não Definido
+- **[RN05](#rn05) · Preenchimento Condicional pelo Objetivo Central:** O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é **opcional** por atividade. O preenchimento deve respeitar o foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual). Essa condição é aplicada por **decisão do usuário (autonomia metodológica da equipe técnica) apoiada por orientação ao técnico**, e não por validação restritiva ou bloqueio automático do sistema, permitindo que a comissão técnica selecione livremente apenas as categorias correspondentes ao objetivo central planejado para a atividade.
 
 **Requisitos Não Funcionais Associados**
 
@@ -920,7 +907,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf20" markdown>
-<summary>RF20 · Editar atividade na biblioteca<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 08</span><span>Produto: CP01</span></span></summary>
+<summary>RF20 · Editar atividade na biblioteca<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 08</span><span>Produto: CP01</span></span></summary>
 
 
 
@@ -946,8 +933,8 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 **Regras de Negócio Associadas**
 
 - **[RN01](#rn01) · Cálculo da Área por Jogador:** A área por jogador em metros quadrados é calculada pela fórmula:<br><br><code>Área (m²/jogador) = (Comprimento × Largura) ÷ Nº de Jogadores</code><br><br>Obrigatório para atividades com orientação de **Aquisição**, **Aplicação** e **Equilíbrio de Carga**. Dispensado para atividades de **PDI** (Proposta de Desenvolvimento Individual), nas quais comprimento, largura e jogadores são opcionais.
-- **[RN02](#rn02) · Classificação Automática da Dimensão do Espaço:** A dimensão do espaço não é digitada pelo usuário, sendo classificada automaticamente pelo sistema a partir do resultado da cálculo da área por jogador:<br>• <strong>≤ 100 m²:</strong> Espaço Reduzido (Pequeno)<br>• <strong>101 a 200 m²:</strong> Espaço Médio<br>• <strong>> 200 m²:</strong> Espaço Amplo (Grande)<br>• <strong>Sem dimensões delimitadas (ex.: PDI):</strong> Não Definido
-- **[RN05](#rn05) · Preenchimento Condicional pelo Objetivo Central:** O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é **opcional** por atividade. O preenchimento deve ser restrito ao foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual).
+- **[RN02](#rn02) · Classificação Automática da Dimensão do Espaço:** A dimensão do espaço não é digitada pelo usuário, sendo classificada automaticamente pelo sistema a partir do resultado do cálculo da área por jogador (em <code>m²/jogador</code>, considerando valores inteiros ou decimais em intervalos contínuos):<br>• <strong>≤ 100,0 m²/jogador:</strong> Espaço Reduzido (Pequeno)<br>• <strong>> 100,0 e ≤ 200,0 m²/jogador:</strong> Espaço Médio (inclui valores decimais entre 100 e 101 m²/jogador, como 100,5 m²/jogador)<br>• <strong>> 200,0 m²/jogador:</strong> Espaço Amplo (Grande)<br>• <strong>Sem dimensões delimitadas (ex.: PDI):</strong> Não Definido
+- **[RN05](#rn05) · Preenchimento Condicional pelo Objetivo Central:** O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é **opcional** por atividade. O preenchimento deve respeitar o foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual). Essa condição é aplicada por **decisão do usuário (autonomia metodológica da equipe técnica) apoiada por orientação ao técnico**, e não por validação restritiva ou bloqueio automático do sistema, permitindo que a comissão técnica selecione livremente apenas as categorias correspondentes ao objetivo central planejado para a atividade.
 
 **Requisitos Não Funcionais Associados**
 
@@ -968,7 +955,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf21" markdown>
-<summary>RF21 · Excluir atividade na biblioteca<span class='rf-summary-status'><span>Entrega: Escopo Adicional</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: N&atilde;o definida</span><span>Produto: CP01</span></span></summary>
+<summary>RF21 · Excluir atividade na biblioteca<span class='rf-summary-status'><span>Entrega: Escopo Adicional</span><span>Situação: Não iniciado</span><span>Itera&ccedil;&atilde;o: N&atilde;o definida</span><span>Produto: CP01</span></span></summary>
 
 
 
@@ -986,10 +973,6 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 
 </div>
 
-**Critérios de Aceitação**
-
-- *Cenários de aceitação a definir.*
-
 **Regras de Negócio Associadas**
 
 - Nenhuma regra de negócio associada a este requisito.
@@ -1001,15 +984,15 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 **Definition of Ready (DoR)**
 
 - [x] A estrutura da User Story está bem definida
-- [ ] A User Story está rastreável
-- [x] A User Story está mensurável
+- [x] A User Story está rastreável
+- [ ] A User Story está mensurável
 - [ ] A User Story foi prototipada
 - [ ] A User Story foi validada com o cliente
 
 </details>
 
 <details id="rf22" markdown>
-<summary>RF22 · Exibir indicador de treino<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 09</span><span>Produto: CP03</span></span></summary>
+<summary>RF22 · Exibir indicador de treino<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 09</span><span>Produto: CP03</span></span></summary>
 
 
 
@@ -1035,7 +1018,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 
 **Regras de Negócio Associadas**
 
-- **[RN03](#rn03) · Simultaneidade e Contagem de Tempo da Sessão:** Atividades cadastradas com o mesmo número no campo **ordem** dentro de uma sessão (ex.: duas atividades com Ordem = 1) ocorrem de forma **simultânea** (elenco dividido em subgrupos). No cálculo da duração líquida da sessão, o tempo de atividades simultâneas é contabilizado **uma única vez** (ex.: duas atividades de 20 minutos com mesma ordem somam 20 minutos à sessão, e não 40). No contador de execuções, o par (Sessão + Ordem) conta como 1 execução.
+- **[RN03](#rn03) · Simultaneidade e Contagem de Tempo da Sessão:** Atividades cadastradas com o mesmo número no campo **ordem** dentro de uma sessão (ex.: duas atividades com Ordem = 1) ocorrem de forma **simultânea** (elenco dividido em subgrupos). No cálculo da duração líquida da sessão, dos indicadores acumulados do dashboard e do relatório em PDF, o tempo de atividades simultâneas é contabilizado **uma única vez** pelo **maior tempo de duração (`max(tempo)`)** registrado naquela ordem: quando tiverem a mesma duração (ex.: duas atividades de 20 min com Ordem = 1), somam-se 20 min à sessão (e não 40 min); quando tiverem durações diferentes (ex.: uma atividade de 15 min e outra de 25 min com Ordem = 1), prevalece a maior duração (25 min) no tempo líquido da sessão, mantendo nas estatísticas individuais por categoria o tempo real de cada atividade. No contador de execuções, o par (Sessão + Ordem) conta como 1 execução.
 - **[RN06](#rn06) · Cálculo da Variabilidade de Treinos:** O índice percentual de rotatividade de exercícios em um determinado período é calculado por:<br><br><code>Variabilidade (%) = (Atividades Distintas no Período ÷ Total de Execuções no Período) × 100</code><br><br>Faixa de referência metodológica estipulada pelo treinador: entre 50% e 70% (cada atividade repetida em média de 1 a 2 vezes no ciclo).
 - **[RN07](#rn07) · Tratamento e Estabilidade em Consultas com Resultado Vazio:** Ao filtrar consultas (indicadores, listas de atividades, dimensões de treino e gráficos comparativos) sem dados no período selecionado, o sistema não deve acusar erros ou disparar exceções de divisão por zero: mantém os filtros ativos, exibe valores neutros (`0 sessões`, `0 min`, `0%`) e apresenta mensagem orientadora ao usuário, conforme o detalhamento da tabela abaixo.
 
@@ -1059,7 +1042,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf23" markdown>
-<summary>RF23 · Reutilizar atividade cadastrada<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 08</span><span>Produto: CP01</span></span></summary>
+<summary>RF23 · Reutilizar atividade cadastrada<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 08</span><span>Produto: CP01</span></span></summary>
 
 
 
@@ -1085,7 +1068,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 **Regras de Negócio Associadas**
 
 - **[RN01](#rn01) · Cálculo da Área por Jogador:** A área por jogador em metros quadrados é calculada pela fórmula:<br><br><code>Área (m²/jogador) = (Comprimento × Largura) ÷ Nº de Jogadores</code><br><br>Obrigatório para atividades com orientação de **Aquisição**, **Aplicação** e **Equilíbrio de Carga**. Dispensado para atividades de **PDI** (Proposta de Desenvolvimento Individual), nas quais comprimento, largura e jogadores são opcionais.
-- **[RN02](#rn02) · Classificação Automática da Dimensão do Espaço:** A dimensão do espaço não é digitada pelo usuário, sendo classificada automaticamente pelo sistema a partir do resultado da cálculo da área por jogador:<br>• <strong>≤ 100 m²:</strong> Espaço Reduzido (Pequeno)<br>• <strong>101 a 200 m²:</strong> Espaço Médio<br>• <strong>> 200 m²:</strong> Espaço Amplo (Grande)<br>• <strong>Sem dimensões delimitadas (ex.: PDI):</strong> Não Definido
+- **[RN02](#rn02) · Classificação Automática da Dimensão do Espaço:** A dimensão do espaço não é digitada pelo usuário, sendo classificada automaticamente pelo sistema a partir do resultado do cálculo da área por jogador (em <code>m²/jogador</code>, considerando valores inteiros ou decimais em intervalos contínuos):<br>• <strong>≤ 100,0 m²/jogador:</strong> Espaço Reduzido (Pequeno)<br>• <strong>> 100,0 e ≤ 200,0 m²/jogador:</strong> Espaço Médio (inclui valores decimais entre 100 e 101 m²/jogador, como 100,5 m²/jogador)<br>• <strong>> 200,0 m²/jogador:</strong> Espaço Amplo (Grande)<br>• <strong>Sem dimensões delimitadas (ex.: PDI):</strong> Não Definido
 
 **Requisitos Não Funcionais Associados**
 
@@ -1108,7 +1091,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf24" markdown>
-<summary>RF24 · Consultar informação de atividade do treino<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 09</span><span>Produto: CP03</span></span></summary>
+<summary>RF24 · Consultar informação de atividade do treino<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 09</span><span>Produto: CP03</span></span></summary>
 
 
 
@@ -1146,7 +1129,8 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 - [x] A User Story está rastreável
 - [x] A User Story está mensurável
 - [x] A User Story foi prototipada
-- [x] A User Story foi validada com o cliente
+- [ ] A User Story foi validada com o cliente *(protótipo enviado em 12/11; entrada em construção registrada como exceção [EXC-03](dor-dod.md#914-registro-de-excecoes-do-definition-of-ready-dor))*
+
 
 **Evidências**
 
@@ -1155,7 +1139,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf25" markdown>
-<summary>RF25 · Gerar relatório de treino<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 10</span><span>Produto: CP04</span></span></summary>
+<summary>RF25 · Gerar relatório de treino<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 10</span><span>Produto: CP04</span></span></summary>
 
 
 
@@ -1180,8 +1164,8 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 
 **Regras de Negócio Associadas**
 
-- **[RN02](#rn02) · Classificação Automática da Dimensão do Espaço:** A dimensão do espaço não é digitada pelo usuário, sendo classificada automaticamente pelo sistema a partir do resultado da cálculo da área por jogador:<br>• <strong>≤ 100 m²:</strong> Espaço Reduzido (Pequeno)<br>• <strong>101 a 200 m²:</strong> Espaço Médio<br>• <strong>> 200 m²:</strong> Espaço Amplo (Grande)<br>• <strong>Sem dimensões delimitadas (ex.: PDI):</strong> Não Definido
-- **[RN03](#rn03) · Simultaneidade e Contagem de Tempo da Sessão:** Atividades cadastradas com o mesmo número no campo **ordem** dentro de uma sessão (ex.: duas atividades com Ordem = 1) ocorrem de forma **simultânea** (elenco dividido em subgrupos). No cálculo da duração líquida da sessão, o tempo de atividades simultâneas é contabilizado **uma única vez** (ex.: duas atividades de 20 minutos com mesma ordem somam 20 minutos à sessão, e não 40). No contador de execuções, o par (Sessão + Ordem) conta como 1 execução.
+- **[RN02](#rn02) · Classificação Automática da Dimensão do Espaço:** A dimensão do espaço não é digitada pelo usuário, sendo classificada automaticamente pelo sistema a partir do resultado do cálculo da área por jogador (em <code>m²/jogador</code>, considerando valores inteiros ou decimais em intervalos contínuos):<br>• <strong>≤ 100,0 m²/jogador:</strong> Espaço Reduzido (Pequeno)<br>• <strong>> 100,0 e ≤ 200,0 m²/jogador:</strong> Espaço Médio (inclui valores decimais entre 100 e 101 m²/jogador, como 100,5 m²/jogador)<br>• <strong>> 200,0 m²/jogador:</strong> Espaço Amplo (Grande)<br>• <strong>Sem dimensões delimitadas (ex.: PDI):</strong> Não Definido
+- **[RN03](#rn03) · Simultaneidade e Contagem de Tempo da Sessão:** Atividades cadastradas com o mesmo número no campo **ordem** dentro de uma sessão (ex.: duas atividades com Ordem = 1) ocorrem de forma **simultânea** (elenco dividido em subgrupos). No cálculo da duração líquida da sessão, dos indicadores acumulados do dashboard e do relatório em PDF, o tempo de atividades simultâneas é contabilizado **uma única vez** pelo **maior tempo de duração (`max(tempo)`)** registrado naquela ordem: quando tiverem a mesma duração (ex.: duas atividades de 20 min com Ordem = 1), somam-se 20 min à sessão (e não 40 min); quando tiverem durações diferentes (ex.: uma atividade de 15 min e outra de 25 min com Ordem = 1), prevalece a maior duração (25 min) no tempo líquido da sessão, mantendo nas estatísticas individuais por categoria o tempo real de cada atividade. No contador de execuções, o par (Sessão + Ordem) conta como 1 execução.
 - **[RN07](#rn07) · Tratamento e Estabilidade em Consultas com Resultado Vazio:** Ao filtrar consultas (indicadores, listas de atividades, dimensões de treino e gráficos comparativos) sem dados no período selecionado, o sistema não deve acusar erros ou disparar exceções de divisão por zero: mantém os filtros ativos, exibe valores neutros (`0 sessões`, `0 min`, `0%`) e apresenta mensagem orientadora ao usuário, conforme o detalhamento da tabela abaixo.
 
 **Requisitos Não Funcionais Associados**
@@ -1194,7 +1178,8 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 - [x] A User Story está rastreável
 - [x] A User Story está mensurável
 - [x] A User Story foi prototipada
-- [x] A User Story foi validada com o cliente
+- [ ] A User Story foi validada com o cliente *(protótipo enviado em 12/11; entrada em construção registrada como exceção [EXC-04](dor-dod.md#914-registro-de-excecoes-do-definition-of-ready-dor))*
+
 
 **Evidências**
 
@@ -1203,7 +1188,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf26" markdown>
-<summary>RF26 · Alternar unidade de tempo<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 10</span><span>Produto: CP03</span></span></summary>
+<summary>RF26 · Alternar unidade de tempo<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em desenvolvimento</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 10</span><span>Produto: CP03</span></span></summary>
 
 
 
@@ -1229,7 +1214,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 
 **Regras de Negócio Associadas**
 
-- **[RN03](#rn03) · Simultaneidade e Contagem de Tempo da Sessão:** Atividades cadastradas com o mesmo número no campo **ordem** dentro de uma sessão (ex.: duas atividades com Ordem = 1) ocorrem de forma **simultânea** (elenco dividido em subgrupos). No cálculo da duração líquida da sessão, o tempo de atividades simultâneas é contabilizado **uma única vez** (ex.: duas atividades de 20 minutos com mesma ordem somam 20 minutos à sessão, e não 40). No contador de execuções, o par (Sessão + Ordem) conta como 1 execução.
+- **[RN03](#rn03) · Simultaneidade e Contagem de Tempo da Sessão:** Atividades cadastradas com o mesmo número no campo **ordem** dentro de uma sessão (ex.: duas atividades com Ordem = 1) ocorrem de forma **simultânea** (elenco dividido em subgrupos). No cálculo da duração líquida da sessão, dos indicadores acumulados do dashboard e do relatório em PDF, o tempo de atividades simultâneas é contabilizado **uma única vez** pelo **maior tempo de duração (`max(tempo)`)** registrado naquela ordem: quando tiverem a mesma duração (ex.: duas atividades de 20 min com Ordem = 1), somam-se 20 min à sessão (e não 40 min); quando tiverem durações diferentes (ex.: uma atividade de 15 min e outra de 25 min com Ordem = 1), prevalece a maior duração (25 min) no tempo líquido da sessão, mantendo nas estatísticas individuais por categoria o tempo real de cada atividade. No contador de execuções, o par (Sessão + Ordem) conta como 1 execução.
 
 **Requisitos Não Funcionais Associados**
 
@@ -1251,7 +1236,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf27" markdown>
-<summary>RF27 · Criar conta<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 09</span><span>Produto: CP05</span></span></summary>
+<summary>RF27 · Criar conta<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 09</span><span>Produto: CP05</span></span></summary>
 
 
 
@@ -1298,7 +1283,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf28" markdown>
-<summary>RF28 · Fazer login<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 09</span><span>Produto: CP05</span></span></summary>
+<summary>RF28 · Fazer login<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 09</span><span>Produto: CP05</span></span></summary>
 
 
 
@@ -1345,7 +1330,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf29" markdown>
-<summary>RF29 · Anexar imagem à atividade<span class='rf-summary-status'><span>Entrega: Escopo Adicional</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: N&atilde;o definida</span><span>Produto: CP01</span></span></summary>
+<summary>RF29 · Anexar imagem à atividade<span class='rf-summary-status'><span>Entrega: Escopo Adicional</span><span>Situação: Não iniciado</span><span>Itera&ccedil;&atilde;o: N&atilde;o definida</span><span>Produto: CP01</span></span></summary>
 
 
 
@@ -1363,10 +1348,6 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 
 </div>
 
-**Critérios de Aceitação**
-
-- *Cenários de aceitação a definir.*
-
 **Regras de Negócio Associadas**
 
 - Nenhuma regra de negócio associada a este requisito.
@@ -1378,15 +1359,15 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 **Definition of Ready (DoR)**
 
 - [x] A estrutura da User Story está bem definida
-- [ ] A User Story está rastreável
-- [x] A User Story está mensurável
+- [x] A User Story está rastreável
+- [ ] A User Story está mensurável
 - [ ] A User Story foi prototipada
 - [ ] A User Story foi validada com o cliente
 
 </details>
 
 <details id="rf30" markdown>
-<summary>RF30 · Registrar pontuação da atividade<span class='rf-summary-status'><span>Entrega: Escopo Adicional</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: N&atilde;o definida</span><span>Produto: CP03</span></span></summary>
+<summary>RF30 · Registrar pontuação da atividade<span class='rf-summary-status'><span>Entrega: Escopo Adicional</span><span>Situação: Não iniciado</span><span>Itera&ccedil;&atilde;o: N&atilde;o definida</span><span>Produto: CP03</span></span></summary>
 
 
 
@@ -1404,10 +1385,6 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 
 </div>
 
-**Critérios de Aceitação**
-
-- *Cenários de aceitação a definir.*
-
 **Regras de Negócio Associadas**
 
 - Nenhuma regra de negócio associada a este requisito.
@@ -1421,15 +1398,15 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 **Definition of Ready (DoR)**
 
 - [x] A estrutura da User Story está bem definida
-- [ ] A User Story está rastreável
-- [x] A User Story está mensurável
+- [x] A User Story está rastreável
+- [ ] A User Story está mensurável
 - [ ] A User Story foi prototipada
 - [ ] A User Story foi validada com o cliente
 
 </details>
 
 <details id="rf31" markdown>
-<summary>RF31 · Gerar análise textual do treino<span class='rf-summary-status'><span>Entrega: Escopo Adicional</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: N&atilde;o definida</span><span>Produto: CP03</span></span></summary>
+<summary>RF31 · Gerar análise textual do treino<span class='rf-summary-status'><span>Entrega: Escopo Adicional</span><span>Situação: Não iniciado</span><span>Itera&ccedil;&atilde;o: N&atilde;o definida</span><span>Produto: CP03</span></span></summary>
 
 
 
@@ -1447,10 +1424,6 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 
 </div>
 
-**Critérios de Aceitação**
-
-- *Cenários de aceitação a definir.*
-
 **Regras de Negócio Associadas**
 
 - Nenhuma regra de negócio associada a este requisito.
@@ -1463,15 +1436,15 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 **Definition of Ready (DoR)**
 
 - [x] A estrutura da User Story está bem definida
-- [ ] A User Story está rastreável
-- [x] A User Story está mensurável
+- [x] A User Story está rastreável
+- [ ] A User Story está mensurável
 - [ ] A User Story foi prototipada
 - [ ] A User Story foi validada com o cliente
 
 </details>
 
 <details id="rf32" markdown>
-<summary>RF32 · Registrar atributo técnico da atividade<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 10</span><span>Produto: CP01</span></span></summary>
+<summary>RF32 · Registrar atributo técnico da atividade<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em desenvolvimento</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 10</span><span>Produto: CP01</span></span></summary>
 
 
 
@@ -1496,7 +1469,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 
 **Regras de Negócio Associadas**
 
-- **[RN05](#rn05) · Preenchimento Condicional pelo Objetivo Central:** O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é **opcional** por atividade. O preenchimento deve ser restrito ao foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual).
+- **[RN05](#rn05) · Preenchimento Condicional pelo Objetivo Central:** O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é **opcional** por atividade. O preenchimento deve respeitar o foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual). Essa condição é aplicada por **decisão do usuário (autonomia metodológica da equipe técnica) apoiada por orientação ao técnico**, e não por validação restritiva ou bloqueio automático do sistema, permitindo que a comissão técnica selecione livremente apenas as categorias correspondentes ao objetivo central planejado para a atividade.
 
 **Requisitos Não Funcionais Associados**
 
@@ -1508,7 +1481,8 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 - [x] A User Story está rastreável
 - [x] A User Story está mensurável
 - [x] A User Story foi prototipada
-- [x] A User Story foi validada com o cliente
+- [ ] A User Story foi validada com o cliente *(protótipo enviado em 12/11; entrada em construção registrada como exceção [EXC-04](dor-dod.md#914-registro-de-excecoes-do-definition-of-ready-dor))*
+
 
 **Evidências**
 
@@ -1517,7 +1491,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf33" markdown>
-<summary>RF33 · Editar atributo técnico da atividade<span class='rf-summary-status'><span>Entrega: Escopo Adicional</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: N&atilde;o definida</span><span>Produto: CP01</span></span></summary>
+<summary>RF33 · Editar atributo técnico da atividade<span class='rf-summary-status'><span>Entrega: Escopo Adicional</span><span>Situação: Não iniciado</span><span>Itera&ccedil;&atilde;o: N&atilde;o definida</span><span>Produto: CP01</span></span></summary>
 
 
 
@@ -1535,13 +1509,9 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 
 </div>
 
-**Critérios de Aceitação**
-
-- *Cenários de aceitação a definir.*
-
 **Regras de Negócio Associadas**
 
-- **[RN05](#rn05) · Preenchimento Condicional pelo Objetivo Central:** O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é **opcional** por atividade. O preenchimento deve ser restrito ao foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual).
+- **[RN05](#rn05) · Preenchimento Condicional pelo Objetivo Central:** O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é **opcional** por atividade. O preenchimento deve respeitar o foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual). Essa condição é aplicada por **decisão do usuário (autonomia metodológica da equipe técnica) apoiada por orientação ao técnico**, e não por validação restritiva ou bloqueio automático do sistema, permitindo que a comissão técnica selecione livremente apenas as categorias correspondentes ao objetivo central planejado para a atividade.
 
 **Requisitos Não Funcionais Associados**
 
@@ -1550,15 +1520,15 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 **Definition of Ready (DoR)**
 
 - [x] A estrutura da User Story está bem definida
-- [ ] A User Story está rastreável
-- [x] A User Story está mensurável
+- [x] A User Story está rastreável
+- [ ] A User Story está mensurável
 - [ ] A User Story foi prototipada
 - [ ] A User Story foi validada com o cliente
 
 </details>
 
 <details id="rf34" markdown>
-<summary>RF34 · Excluir atributo técnico da atividade<span class='rf-summary-status'><span>Entrega: Escopo Adicional</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: N&atilde;o definida</span><span>Produto: CP01</span></span></summary>
+<summary>RF34 · Excluir atributo técnico da atividade<span class='rf-summary-status'><span>Entrega: Escopo Adicional</span><span>Situação: Não iniciado</span><span>Itera&ccedil;&atilde;o: N&atilde;o definida</span><span>Produto: CP01</span></span></summary>
 
 
 
@@ -1576,13 +1546,9 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 
 </div>
 
-**Critérios de Aceitação**
-
-- *Cenários de aceitação a definir.*
-
 **Regras de Negócio Associadas**
 
-- **[RN05](#rn05) · Preenchimento Condicional pelo Objetivo Central:** O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é **opcional** por atividade. O preenchimento deve ser restrito ao foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual).
+- **[RN05](#rn05) · Preenchimento Condicional pelo Objetivo Central:** O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é **opcional** por atividade. O preenchimento deve respeitar o foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual). Essa condição é aplicada por **decisão do usuário (autonomia metodológica da equipe técnica) apoiada por orientação ao técnico**, e não por validação restritiva ou bloqueio automático do sistema, permitindo que a comissão técnica selecione livremente apenas as categorias correspondentes ao objetivo central planejado para a atividade.
 
 **Requisitos Não Funcionais Associados**
 
@@ -1591,15 +1557,15 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 **Definition of Ready (DoR)**
 
 - [x] A estrutura da User Story está bem definida
-- [ ] A User Story está rastreável
-- [x] A User Story está mensurável
+- [x] A User Story está rastreável
+- [ ] A User Story está mensurável
 - [ ] A User Story foi prototipada
 - [ ] A User Story foi validada com o cliente
 
 </details>
 
 <details id="rf35" markdown>
-<summary>RF35 · Consultar informação de espaço do treino<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 10</span><span>Produto: CP03</span></span></summary>
+<summary>RF35 · Consultar informação de espaço do treino<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 10</span><span>Produto: CP03</span></span></summary>
 
 
 
@@ -1625,7 +1591,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 **Regras de Negócio Associadas**
 
 - **[RN01](#rn01) · Cálculo da Área por Jogador:** A área por jogador em metros quadrados é calculada pela fórmula:<br><br><code>Área (m²/jogador) = (Comprimento × Largura) ÷ Nº de Jogadores</code><br><br>Obrigatório para atividades com orientação de **Aquisição**, **Aplicação** e **Equilíbrio de Carga**. Dispensado para atividades de **PDI** (Proposta de Desenvolvimento Individual), nas quais comprimento, largura e jogadores são opcionais.
-- **[RN02](#rn02) · Classificação Automática da Dimensão do Espaço:** A dimensão do espaço não é digitada pelo usuário, sendo classificada automaticamente pelo sistema a partir do resultado da cálculo da área por jogador:<br>• <strong>≤ 100 m²:</strong> Espaço Reduzido (Pequeno)<br>• <strong>101 a 200 m²:</strong> Espaço Médio<br>• <strong>> 200 m²:</strong> Espaço Amplo (Grande)<br>• <strong>Sem dimensões delimitadas (ex.: PDI):</strong> Não Definido
+- **[RN02](#rn02) · Classificação Automática da Dimensão do Espaço:** A dimensão do espaço não é digitada pelo usuário, sendo classificada automaticamente pelo sistema a partir do resultado do cálculo da área por jogador (em <code>m²/jogador</code>, considerando valores inteiros ou decimais em intervalos contínuos):<br>• <strong>≤ 100,0 m²/jogador:</strong> Espaço Reduzido (Pequeno)<br>• <strong>> 100,0 e ≤ 200,0 m²/jogador:</strong> Espaço Médio (inclui valores decimais entre 100 e 101 m²/jogador, como 100,5 m²/jogador)<br>• <strong>> 200,0 m²/jogador:</strong> Espaço Amplo (Grande)<br>• <strong>Sem dimensões delimitadas (ex.: PDI):</strong> Não Definido
 - **[RN07](#rn07) · Tratamento e Estabilidade em Consultas com Resultado Vazio:** Ao filtrar consultas (indicadores, listas de atividades, dimensões de treino e gráficos comparativos) sem dados no período selecionado, o sistema não deve acusar erros ou disparar exceções de divisão por zero: mantém os filtros ativos, exibe valores neutros (`0 sessões`, `0 min`, `0%`) e apresenta mensagem orientadora ao usuário, conforme o detalhamento da tabela abaixo.
 
 **Requisitos Não Funcionais Associados**
@@ -1639,7 +1605,8 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 - [x] A User Story está rastreável
 - [x] A User Story está mensurável
 - [x] A User Story foi prototipada
-- [x] A User Story foi validada com o cliente
+- [ ] A User Story foi validada com o cliente *(protótipo enviado em 12/11; entrada em construção registrada como exceção [EXC-04](dor-dod.md#914-registro-de-excecoes-do-definition-of-ready-dor))*
+
 
 **Evidências**
 
@@ -1648,7 +1615,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf36" markdown>
-<summary>RF36 · Consultar informação de momento do jogo do treino<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 11</span><span>Produto: CP03</span></span></summary>
+<summary>RF36 · Consultar informação de momento do jogo do treino<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 11</span><span>Produto: CP03</span></span></summary>
 
 
 
@@ -1673,7 +1640,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 
 **Regras de Negócio Associadas**
 
-- **[RN05](#rn05) · Preenchimento Condicional pelo Objetivo Central:** O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é **opcional** por atividade. O preenchimento deve ser restrito ao foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual).
+- **[RN05](#rn05) · Preenchimento Condicional pelo Objetivo Central:** O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é **opcional** por atividade. O preenchimento deve respeitar o foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual). Essa condição é aplicada por **decisão do usuário (autonomia metodológica da equipe técnica) apoiada por orientação ao técnico**, e não por validação restritiva ou bloqueio automático do sistema, permitindo que a comissão técnica selecione livremente apenas as categorias correspondentes ao objetivo central planejado para a atividade.
 - **[RN07](#rn07) · Tratamento e Estabilidade em Consultas com Resultado Vazio:** Ao filtrar consultas (indicadores, listas de atividades, dimensões de treino e gráficos comparativos) sem dados no período selecionado, o sistema não deve acusar erros ou disparar exceções de divisão por zero: mantém os filtros ativos, exibe valores neutros (`0 sessões`, `0 min`, `0%`) e apresenta mensagem orientadora ao usuário, conforme o detalhamento da tabela abaixo.
 
 **Requisitos Não Funcionais Associados**
@@ -1684,10 +1651,11 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 **Definition of Ready (DoR)**
 
 - [x] A estrutura da User Story está bem definida
-- [ ] A User Story está rastreável
+- [x] A User Story está rastreável
 - [x] A User Story está mensurável
-- [ ] A User Story foi prototipada
-- [ ] A User Story foi validada com o cliente
+- [x] A User Story foi prototipada
+- [ ] A User Story foi validada com o cliente *(protótipo elaborado em EV_C5; construção antecipada registrada como exceção [EXC-05](dor-dod.md#914-registro-de-excecoes-do-definition-of-ready-dor))*
+
 
 **Evidências**
 
@@ -1696,7 +1664,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf37" markdown>
-<summary>RF37 · Consultar informação de fase do jogo do treino<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 11</span><span>Produto: CP03</span></span></summary>
+<summary>RF37 · Consultar informação de fase do jogo do treino<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 11</span><span>Produto: CP03</span></span></summary>
 
 
 
@@ -1721,7 +1689,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 
 **Regras de Negócio Associadas**
 
-- **[RN05](#rn05) · Preenchimento Condicional pelo Objetivo Central:** O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é **opcional** por atividade. O preenchimento deve ser restrito ao foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual).
+- **[RN05](#rn05) · Preenchimento Condicional pelo Objetivo Central:** O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é **opcional** por atividade. O preenchimento deve respeitar o foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual). Essa condição é aplicada por **decisão do usuário (autonomia metodológica da equipe técnica) apoiada por orientação ao técnico**, e não por validação restritiva ou bloqueio automático do sistema, permitindo que a comissão técnica selecione livremente apenas as categorias correspondentes ao objetivo central planejado para a atividade.
 - **[RN07](#rn07) · Tratamento e Estabilidade em Consultas com Resultado Vazio:** Ao filtrar consultas (indicadores, listas de atividades, dimensões de treino e gráficos comparativos) sem dados no período selecionado, o sistema não deve acusar erros ou disparar exceções de divisão por zero: mantém os filtros ativos, exibe valores neutros (`0 sessões`, `0 min`, `0%`) e apresenta mensagem orientadora ao usuário, conforme o detalhamento da tabela abaixo.
 
 **Requisitos Não Funcionais Associados**
@@ -1732,10 +1700,11 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 **Definition of Ready (DoR)**
 
 - [x] A estrutura da User Story está bem definida
-- [ ] A User Story está rastreável
+- [x] A User Story está rastreável
 - [x] A User Story está mensurável
-- [ ] A User Story foi prototipada
-- [ ] A User Story foi validada com o cliente
+- [x] A User Story foi prototipada
+- [ ] A User Story foi validada com o cliente *(protótipo elaborado em EV_C5; construção antecipada registrada como exceção [EXC-05](dor-dod.md#914-registro-de-excecoes-do-definition-of-ready-dor))*
+
 
 **Evidências**
 
@@ -1744,7 +1713,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf38" markdown>
-<summary>RF38 · Consultar informação de comportamento do treino<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 10</span><span>Produto: CP03</span></span></summary>
+<summary>RF38 · Consultar informação de comportamento do treino<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em desenvolvimento</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 10</span><span>Produto: CP03</span></span></summary>
 
 
 
@@ -1769,7 +1738,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 
 **Regras de Negócio Associadas**
 
-- **[RN05](#rn05) · Preenchimento Condicional pelo Objetivo Central:** O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é **opcional** por atividade. O preenchimento deve ser restrito ao foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual).
+- **[RN05](#rn05) · Preenchimento Condicional pelo Objetivo Central:** O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é **opcional** por atividade. O preenchimento deve respeitar o foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual). Essa condição é aplicada por **decisão do usuário (autonomia metodológica da equipe técnica) apoiada por orientação ao técnico**, e não por validação restritiva ou bloqueio automático do sistema, permitindo que a comissão técnica selecione livremente apenas as categorias correspondentes ao objetivo central planejado para a atividade.
 - **[RN07](#rn07) · Tratamento e Estabilidade em Consultas com Resultado Vazio:** Ao filtrar consultas (indicadores, listas de atividades, dimensões de treino e gráficos comparativos) sem dados no período selecionado, o sistema não deve acusar erros ou disparar exceções de divisão por zero: mantém os filtros ativos, exibe valores neutros (`0 sessões`, `0 min`, `0%`) e apresenta mensagem orientadora ao usuário, conforme o detalhamento da tabela abaixo.
 
 **Requisitos Não Funcionais Associados**
@@ -1783,7 +1752,8 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 - [x] A User Story está rastreável
 - [x] A User Story está mensurável
 - [x] A User Story foi prototipada
-- [x] A User Story foi validada com o cliente
+- [ ] A User Story foi validada com o cliente *(protótipo enviado em 12/11; entrada em construção registrada como exceção [EXC-04](dor-dod.md#914-registro-de-excecoes-do-definition-of-ready-dor))*
+
 
 **Evidências**
 
@@ -1792,7 +1762,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf39" markdown>
-<summary>RF39 · Consultar informação de atributo técnico do treino<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 11</span><span>Produto: CP03</span></span></summary>
+<summary>RF39 · Consultar informação de atributo técnico do treino<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Prototipado</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 11</span><span>Produto: CP03</span></span></summary>
 
 
 
@@ -1817,7 +1787,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 
 **Regras de Negócio Associadas**
 
-- **[RN05](#rn05) · Preenchimento Condicional pelo Objetivo Central:** O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é **opcional** por atividade. O preenchimento deve ser restrito ao foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual).
+- **[RN05](#rn05) · Preenchimento Condicional pelo Objetivo Central:** O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é **opcional** por atividade. O preenchimento deve respeitar o foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual). Essa condição é aplicada por **decisão do usuário (autonomia metodológica da equipe técnica) apoiada por orientação ao técnico**, e não por validação restritiva ou bloqueio automático do sistema, permitindo que a comissão técnica selecione livremente apenas as categorias correspondentes ao objetivo central planejado para a atividade.
 - **[RN07](#rn07) · Tratamento e Estabilidade em Consultas com Resultado Vazio:** Ao filtrar consultas (indicadores, listas de atividades, dimensões de treino e gráficos comparativos) sem dados no período selecionado, o sistema não deve acusar erros ou disparar exceções de divisão por zero: mantém os filtros ativos, exibe valores neutros (`0 sessões`, `0 min`, `0%`) e apresenta mensagem orientadora ao usuário, conforme o detalhamento da tabela abaixo.
 
 **Requisitos Não Funcionais Associados**
@@ -1828,10 +1798,11 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 **Definition of Ready (DoR)**
 
 - [x] A estrutura da User Story está bem definida
-- [ ] A User Story está rastreável
+- [x] A User Story está rastreável
 - [x] A User Story está mensurável
-- [ ] A User Story foi prototipada
-- [ ] A User Story foi validada com o cliente
+- [x] A User Story foi prototipada
+- [ ] A User Story foi validada com o cliente *(protótipo elaborado em EV_C5; aguardando validação com o cliente)*
+
 
 **Evidências**
 
@@ -1840,7 +1811,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf40" markdown>
-<summary>RF40 · Consultar análise comparativa por periodização<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 11</span><span>Produto: CP03</span></span></summary>
+<summary>RF40 · Consultar análise comparativa por periodização<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Prototipado</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 11</span><span>Produto: CP03</span></span></summary>
 
 
 
@@ -1879,10 +1850,11 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 **Definition of Ready (DoR)**
 
 - [x] A estrutura da User Story está bem definida
-- [ ] A User Story está rastreável
+- [x] A User Story está rastreável
 - [x] A User Story está mensurável
-- [ ] A User Story foi prototipada
-- [ ] A User Story foi validada com o cliente
+- [x] A User Story foi prototipada
+- [ ] A User Story foi validada com o cliente *(protótipo elaborado em EV_C5; aguardando validação com o cliente)*
+
 
 **Evidências**
 
@@ -1896,7 +1868,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 
 | Identificador | Descrição | Regras de Negócio | CP de origem |
 |:---|:---|:---:|:---:|
-| **RF01** | **Cadastrar macrociclo:** o sistema deve permitir que a equipe técnica cadastrem um novo macrociclo, informando campos como nome e data de início para organizar a periodização dos treinos. | [RN04](#rn04) | CP02 |
+| **RF01** | **Cadastrar macrociclo:** o sistema deve permitir que a equipe técnica cadastre um novo macrociclo, informando campos como nome, data de início e data de fim para organizar a periodização dos treinos. | [RN04](#rn04) | CP02 |
 | **RF02** | **Editar macrociclo:** o sistema deve permitir que a equipe técnica editem os dados de um macrociclo anteriormente cadastrado. | [RN04](#rn04) | CP02 |
 | **RF03** | **Excluir macrociclo:** o sistema deve permitir que a equipe técnica excluam um macrociclo cadastrado, validando a integridade referencial com os ciclos subordinados. | [RN04](#rn04) | CP02 |
 | **RF04** | **Cadastrar mesociclo:** o sistema deve permitir que a equipe técnica cadastrem um novo mesociclo vinculado obrigatoriamente a um macrociclo existente, informando o nome do mesociclo. | [RN04](#rn04) | CP02 |
@@ -2067,10 +2039,10 @@ As Regras de Negócio (RNs) definem a lógica de domínio esportivo do treinador
 | ID | Regra de Negócio | Categoria | Descrição / Fórmula de Negócio | Requisitos Relacionados |
 | :---: | :--- | :---: | :--- | :---: |
 | <a id="rn01"></a>**RN01** | **Cálculo da Área por Jogador** | Cálculo Esportivo | A área por jogador em metros quadrados é calculada pela fórmula:<br><br><code>Área (m²/jogador) = (Comprimento × Largura) ÷ Nº de Jogadores</code><br><br>Obrigatório para atividades com orientação de **Aquisição**, **Aplicação** e **Equilíbrio de Carga**. Dispensado para atividades de **PDI** (Proposta de Desenvolvimento Individual), nas quais comprimento, largura e jogadores são opcionais. | [RF13](#rf13), [RF14](#rf14), [RF19](#rf19), [RF20](#rf20), [RF23](#rf23), [RF35](#rf35) |
-| <a id="rn02"></a>**RN02** | **Classificação Automática da Dimensão do Espaço** | Validação Automática | A dimensão do espaço não é digitada pelo usuário, sendo classificada automaticamente pelo sistema a partir do resultado da [RN01](#rn01):<br>• <strong>≤ 100 m²:</strong> Espaço Reduzido (Pequeno)<br>• <strong>101 a 200 m²:</strong> Espaço Médio<br>• <strong>> 200 m²:</strong> Espaço Amplo (Grande)<br>• <strong>Sem dimensões delimitadas (ex.: PDI):</strong> Não Definido | [RF13](#rf13), [RF14](#rf14), [RF19](#rf19), [RF20](#rf20), [RF25](#rf25), [RF35](#rf35) |
-| <a id="rn03"></a>**RN03** | **Simultaneidade e Contagem de Tempo da Sessão** | Cálculo Esportivo | Atividades cadastradas com o mesmo número no campo **ordem** dentro de uma sessão (ex.: duas atividades com Ordem = 1) ocorrem de forma **simultânea** (elenco dividido em subgrupos). No cálculo da duração líquida da sessão, o tempo de atividades simultâneas é contabilizado **uma única vez** (ex.: duas atividades de 20 minutos com mesma ordem somam 20 minutos à sessão, e não 40). No contador de execuções, o par (Sessão + Ordem) conta como 1 execução. | [RF13](#rf13), [RF14](#rf14), [RF16](#rf16), [RF17](#rf17), [RF22](#rf22), [RF25](#rf25), [RF26](#rf26) |
+| <a id="rn02"></a>**RN02** | **Classificação Automática da Dimensão do Espaço** | Validação Automática | A dimensão do espaço não é digitada pelo usuário, sendo classificada automaticamente pelo sistema a partir do resultado da [RN01](#rn01) (em <code>m²/jogador</code>, considerando valores inteiros ou decimais em intervalos contínuos):<br>• <strong>≤ 100,0 m²/jogador:</strong> Espaço Reduzido (Pequeno)<br>• <strong>> 100,0 e ≤ 200,0 m²/jogador:</strong> Espaço Médio (inclui valores decimais entre 100 e 101 m²/jogador, como 100,5 m²/jogador)<br>• <strong>> 200,0 m²/jogador:</strong> Espaço Amplo (Grande)<br>• <strong>Sem dimensões delimitadas (ex.: PDI):</strong> Não Definido | [RF13](#rf13), [RF14](#rf14), [RF19](#rf19), [RF20](#rf20), [RF25](#rf25), [RF35](#rf35) |
+| <a id="rn03"></a>**RN03** | **Simultaneidade e Contagem de Tempo da Sessão** | Cálculo Esportivo | Atividades cadastradas com o mesmo número no campo **ordem** dentro de uma sessão (ex.: duas atividades com Ordem = 1) ocorrem de forma **simultânea** (elenco dividido em subgrupos). No cálculo da duração líquida da sessão, dos indicadores acumulados do dashboard e do relatório em PDF, o tempo de atividades simultâneas é contabilizado **uma única vez** pelo **maior tempo de duração (`max(tempo)`)** registrado naquela ordem: quando tiverem a mesma duração (ex.: duas atividades de 20 min com Ordem = 1), somam-se 20 min à sessão (e não 40 min); quando tiverem durações diferentes (ex.: uma atividade de 15 min e outra de 25 min com Ordem = 1), prevalece a maior duração (25 min) no tempo líquido da sessão, mantendo nas estatísticas individuais por categoria o tempo real de cada atividade. No contador de execuções, o par (Sessão + Ordem) conta como 1 execução. | [RF13](#rf13), [RF14](#rf14), [RF16](#rf16), [RF17](#rf17), [RF22](#rf22), [RF25](#rf25), [RF26](#rf26) |
 | <a id="rn04"></a>**RN04** | **Hierarquia e Integridade da Periodização** | Integridade Estrutural | A estrutura esportiva organiza-se estritamente na árvore hierárquica:<br><br><code>Macrociclo (Temporada) ⊃ Mesociclo ⊃ Microciclo (Semana) ⊃ Sessão (Treino) ⊃ Atividades</code><br><br>Nenhum registro subordinado pode ser persistido sem vínculo obrigatório a um elemento pai válido. Não é permitido excluir elementos pais que possuam ciclos ou treinos associados sem validação prévia de integridade. | [RF01](#rf01) a [RF09](#rf09), [RF16](#rf16), [RF18](#rf18), [RF40](#rf40) |
-| <a id="rn05"></a>**RN05** | **Preenchimento Condicional pelo Objetivo Central** | Validação de Entrada | O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é **opcional** por atividade. O preenchimento deve ser restrito ao foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual). | [RF13](#rf13), [RF14](#rf14), [RF19](#rf19), [RF20](#rf20), [RF32](#rf32), [RF36](#rf36) a [RF39](#rf39) |
+| <a id="rn05"></a>**RN05** | **Preenchimento Condicional pelo Objetivo Central** | Validação de Entrada | O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é **opcional** por atividade. O preenchimento deve respeitar o foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual). Essa condição é aplicada por **decisão do usuário (autonomia metodológica da equipe técnica) apoiada por orientação ao técnico**, e não por validação restritiva ou bloqueio automático do sistema, permitindo que a comissão técnica selecione livremente apenas as categorias correspondentes ao objetivo central planejado para a atividade. | [RF13](#rf13), [RF14](#rf14), [RF19](#rf19), [RF20](#rf20), [RF32](#rf32), [RF36](#rf36) a [RF39](#rf39) |
 | <a id="rn06"></a>**RN06** | **Cálculo da Variabilidade de Treinos** | Cálculo Esportivo | O índice percentual de rotatividade de exercícios em um determinado período é calculado por:<br><br><code>Variabilidade (%) = (Atividades Distintas no Período ÷ Total de Execuções no Período) × 100</code><br><br>Faixa de referência metodológica estipulada pelo treinador: entre 50% e 70% (cada atividade repetida em média de 1 a 2 vezes no ciclo). | [RF22](#rf22), [RF25](#rf25) |
 | <a id="rn07"></a>**RN07** | **Tratamento e Estabilidade em Consultas com Resultado Vazio** | Comportamento do Sistema | Ao filtrar consultas (indicadores, listas de atividades, dimensões de treino e gráficos comparativos) sem dados no período selecionado, o sistema não deve acusar erros ou disparar exceções de divisão por zero: mantém os filtros ativos, exibe valores neutros (`0 sessões`, `0 min`, `0%`) e apresenta mensagem orientadora ao usuário, conforme o detalhamento da tabela abaixo. | [RF22](#rf22), [RF24](#rf24), [RF25](#rf25), [RF35](#rf35) a [RF40](#rf40) |
 
