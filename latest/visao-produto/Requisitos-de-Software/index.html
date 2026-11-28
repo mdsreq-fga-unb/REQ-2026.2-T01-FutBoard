@@ -1454,6 +1454,16 @@
 <li><strong>CP04</strong> — Geração Automática de Relatórios</li>
 <li><strong>CP05</strong> — Controle de Perfis de Acesso</li>
 </ul>
+<blockquote>
+<p><strong>Nota sobre a Situação dos Requisitos e o Status das Iterações:</strong> No <a href="../cronogramas-entregas/">Cronograma</a>, uma iteração marcada como <em>Finalizada</em> indica o encerramento da janela temporal daquele ciclo semanal. Já a <strong>Situação</strong> de cada Requisito Funcional no catálogo abaixo reflete seu estágio real de desenvolvimento e verificação frente ao <a href="../dor-dod/#92-definition-of-done-dod">Definition of Done (DoD)</a> e às branches do repositório:</p>
+<ul>
+<li><strong>Concluído:</strong> 100% dos critérios do DoD comprovados e código integrado na branch <code>main</code>.</li>
+<li><strong>Em verificação:</strong> Funcionalidade implementada (front-end e back-end) e integrada na branch <code>staging</code> via Pull Request aprovado, em etapa de comprovação final do checklist do DoD (publicação de resultados de testes/RNFs, validação da funcionalidade executável com o cliente e integração na <code>main</code>).</li>
+<li><strong>Em desenvolvimento:</strong> Requisito em construção ativa em branch de feature ou com Pull Request aberto em revisão para a <code>staging</code>.</li>
+<li><strong>Prototipado:</strong> Requisito do MVP com critérios de aceitação, regras de negócio e protótipo de baixa fidelidade elaborados, aguardando codificação.</li>
+<li><strong>Não iniciado:</strong> Requisito pertencente ao Escopo Adicional (fora do MVP), mantido com detalhamento proporcional para evolução futura.</li>
+</ul>
+</blockquote>
 <div class="rf-filter">
 <p><strong>Filtrar requisitos</strong></p>
 <div class="rf-filter-dropdowns">
@@ -1465,7 +1475,10 @@
 <details class="rf-filter-dropdown" open="open">
 <summary>Situação</summary>
 <label><input type="checkbox" name="rf-situation" value="Concluído"> Concluído</label>
-<label><input type="checkbox" name="rf-situation" value="Não concluído"> Não concluído</label>
+<label><input type="checkbox" name="rf-situation" value="Em verificação"> Em verificação</label>
+<label><input type="checkbox" name="rf-situation" value="Em desenvolvimento"> Em desenvolvimento</label>
+<label><input type="checkbox" name="rf-situation" value="Prototipado"> Prototipado</label>
+<label><input type="checkbox" name="rf-situation" value="Não iniciado"> Não iniciado</label>
 </details>
 <details class="rf-filter-dropdown" open="open">
 <summary>Iteração de desenvolvimento</summary>
@@ -1491,9 +1504,9 @@
 </div>
 <div class="rf-cards">
 <details id="rf01">
-<summary>RF01 · Cadastrar macrociclo<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 07</span><span>Produto: CP02</span></span></summary>
+<summary>RF01 · Cadastrar macrociclo<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 07</span><span>Produto: CP02</span></span></summary>
 <p><strong>Declaração RF:</strong> <strong>Cadastrar macrociclo:</strong> o sistema deve permitir que a equipe técnica cadastre um novo macrociclo, informando campos como nome, data de início e data de fim para organizar a periodização dos treinos.</p>
-<p><strong>Declaração US:</strong> Como membro da equipe técnica, eu quero cadastrar um novo macrociclo com nome e data de início, para organizar o planejamento geral da periodização dos treinos.</p>
+<p><strong>Declaração US:</strong> Como membro da equipe técnica, eu quero cadastrar um novo macrociclo informando nome, data de início e data de fim, para organizar o planejamento geral da periodização dos treinos.</p>
 <div class="rf-meta">
 <p><strong>CPs e OEs relacionadas:</strong> <a href="../solucao-proposta/#cp02"><strong>CP02</strong></a> | <a href="../solucao-proposta/#oe2"><strong>OE2</strong></a>, <a href="../solucao-proposta/#oe3"><strong>OE3</strong></a></p>
 <p><strong>Priorização:</strong> Valor: 4,00 | Frequência: 2,00 | Esforço: 2,00 | Complexidade: 2,00 | Conhecimento: 2,00 | Esforço Técnico: 2,00 → Q2 Alto valor / Baixa carga técnica</p>
@@ -1526,7 +1539,7 @@
 </ul>
 </details>
 <details id="rf02">
-<summary>RF02 · Editar macrociclo<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 07</span><span>Produto: CP02</span></span></summary>
+<summary>RF02 · Editar macrociclo<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 07</span><span>Produto: CP02</span></span></summary>
 <p><strong>Declaração RF:</strong> <strong>Editar macrociclo:</strong> o sistema deve permitir que a equipe técnica edite os dados de um macrociclo anteriormente cadastrado.</p>
 <p><strong>Declaração US:</strong> Como membro da equipe técnica, eu quero editar os dados de um macrociclo, para corrigir informações ou atualizar o planejamento geral.</p>
 <div class="rf-meta">
@@ -1560,17 +1573,13 @@
 </ul>
 </details>
 <details id="rf03">
-<summary>RF03 · Excluir macrociclo<span class='rf-summary-status'><span>Entrega: Escopo Adicional</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: N&atilde;o definida</span><span>Produto: CP02</span></span></summary>
+<summary>RF03 · Excluir macrociclo<span class='rf-summary-status'><span>Entrega: Escopo Adicional</span><span>Situação: Não iniciado</span><span>Itera&ccedil;&atilde;o: N&atilde;o definida</span><span>Produto: CP02</span></span></summary>
 <p><strong>Declaração RF:</strong> <strong>Excluir macrociclo:</strong> o sistema deve permitir que a equipe técnica exclua um macrociclo cadastrado, removendo-o da estrutura de periodização.</p>
 <p><strong>Declaração US:</strong> Como membro da equipe técnica, eu quero excluir um macrociclo, para remover estruturas de periodização que não serão mais utilizadas.</p>
 <div class="rf-meta">
 <p><strong>CPs e OEs relacionadas:</strong> <a href="../solucao-proposta/#cp02"><strong>CP02</strong></a> | <a href="../solucao-proposta/#oe2"><strong>OE2</strong></a>, <a href="../solucao-proposta/#oe3"><strong>OE3</strong></a></p>
 <p><strong>Priorização:</strong> Valor: 4,00 | Frequência: 2,00 | Esforço: 2,00 | Complexidade: 2,00 | Conhecimento: 2,00 | Esforço Técnico: 2,00 → Q2 Alto valor / Baixa carga técnica</p>
 </div>
-<p><strong>Critérios de Aceitação</strong></p>
-<ul>
-<li><em>Cenários de aceitação a definir.</em></li>
-</ul>
 <p><strong>Regras de Negócio Associadas</strong></p>
 <ul>
 <li><strong><a href="#rn04">RN04</a> · Hierarquia e Integridade da Periodização:</strong> A estrutura esportiva organiza-se estritamente na árvore hierárquica:<br><br><code>Macrociclo (Temporada) ⊃ Mesociclo ⊃ Microciclo (Semana) ⊃ Sessão (Treino) ⊃ Atividades</code><br><br>Nenhum registro subordinado pode ser persistido sem vínculo obrigatório a um elemento pai válido. Não é permitido excluir elementos pais que possuam ciclos ou treinos associados sem validação prévia de integridade.</li>
@@ -1582,14 +1591,14 @@
 <p><strong>Definition of Ready (DoR)</strong></p>
 <ul>
 <li>[x] A estrutura da User Story está bem definida</li>
-<li>[] A User Story está rastreável</li>
-<li>[x] A User Story está mensurável</li>
-<li>[] A User Story foi prototipada</li>
-<li>[] A User Story foi validada com o cliente</li>
+<li>[x] A User Story está rastreável</li>
+<li>[ ] A User Story está mensurável</li>
+<li>[ ] A User Story foi prototipada</li>
+<li>[ ] A User Story foi validada com o cliente</li>
 </ul>
 </details>
 <details id="rf04">
-<summary>RF04 · Cadastrar mesociclo<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 07</span><span>Produto: CP02</span></span></summary>
+<summary>RF04 · Cadastrar mesociclo<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 07</span><span>Produto: CP02</span></span></summary>
 <p><strong>Declaração RF:</strong> <strong>Cadastrar mesociclo:</strong> o sistema deve permitir que a equipe técnica cadastre um novo mesociclo vinculado a um macrociclo existente, informando o nome, data de inicio e data de fim do mesociclo.</p>
 <p><strong>Declaração US:</strong> Como membro da equipe técnica, eu quero cadastrar um novo mesociclo vinculado a um macrociclo, para estruturar as fases intermediárias da periodização esportiva.</p>
 <div class="rf-meta">
@@ -1623,7 +1632,7 @@
 </ul>
 </details>
 <details id="rf05">
-<summary>RF05 · Editar mesociclo<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 07</span><span>Produto: CP02</span></span></summary>
+<summary>RF05 · Editar mesociclo<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 07</span><span>Produto: CP02</span></span></summary>
 <p><strong>Declaração RF:</strong> <strong>Editar mesociclo:</strong> o sistema deve permitir que a equipe técnica edite os dados de um mesociclo anteriormente cadastrado.</p>
 <p><strong>Declaração US:</strong> Como membro da equipe técnica, eu quero editar os dados de um mesociclo, para manter as fases do planejamento atualizadas.</p>
 <div class="rf-meta">
@@ -1657,17 +1666,13 @@
 </ul>
 </details>
 <details id="rf06">
-<summary>RF06 · Excluir mesociclo<span class='rf-summary-status'><span>Entrega: Escopo Adicional</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: N&atilde;o definida</span><span>Produto: CP02</span></span></summary>
+<summary>RF06 · Excluir mesociclo<span class='rf-summary-status'><span>Entrega: Escopo Adicional</span><span>Situação: Não iniciado</span><span>Itera&ccedil;&atilde;o: N&atilde;o definida</span><span>Produto: CP02</span></span></summary>
 <p><strong>Declaração RF:</strong> <strong>Excluir mesociclo:</strong> o sistema deve permitir que a equipe técnica exclua um mesociclo cadastrado.</p>
 <p><strong>Declaração US:</strong> Como membro da equipe técnica, eu quero Excluir mesociclo, para remover fases da periodização que foram canceladas.</p>
 <div class="rf-meta">
 <p><strong>CPs e OEs relacionadas:</strong> <a href="../solucao-proposta/#cp02"><strong>CP02</strong></a> | <a href="../solucao-proposta/#oe2"><strong>OE2</strong></a>, <a href="../solucao-proposta/#oe3"><strong>OE3</strong></a></p>
 <p><strong>Priorização:</strong> Valor: 4,00 | Frequência: 2,00 | Esforço: 2,00 | Complexidade: 2,00 | Conhecimento: 2,00 | Esforço Técnico: 2,00 → Q2 Alto valor / Baixa carga técnica</p>
 </div>
-<p><strong>Critérios de Aceitação</strong></p>
-<ul>
-<li><em>Cenários de aceitação a definir.</em></li>
-</ul>
 <p><strong>Regras de Negócio Associadas</strong></p>
 <ul>
 <li><strong><a href="#rn04">RN04</a> · Hierarquia e Integridade da Periodização:</strong> A estrutura esportiva organiza-se estritamente na árvore hierárquica:<br><br><code>Macrociclo (Temporada) ⊃ Mesociclo ⊃ Microciclo (Semana) ⊃ Sessão (Treino) ⊃ Atividades</code><br><br>Nenhum registro subordinado pode ser persistido sem vínculo obrigatório a um elemento pai válido. Não é permitido excluir elementos pais que possuam ciclos ou treinos associados sem validação prévia de integridade.</li>
@@ -1679,14 +1684,14 @@
 <p><strong>Definition of Ready (DoR)</strong></p>
 <ul>
 <li>[x] A estrutura da User Story está bem definida</li>
-<li>[] A User Story está rastreável</li>
-<li>[x] A User Story está mensurável</li>
-<li>[] A User Story foi prototipada</li>
-<li>[] A User Story foi validada com o cliente</li>
+<li>[x] A User Story está rastreável</li>
+<li>[ ] A User Story está mensurável</li>
+<li>[ ] A User Story foi prototipada</li>
+<li>[ ] A User Story foi validada com o cliente</li>
 </ul>
 </details>
 <details id="rf07">
-<summary>RF07 · Cadastrar microciclo<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 07</span><span>Produto: CP02</span></span></summary>
+<summary>RF07 · Cadastrar microciclo<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 07</span><span>Produto: CP02</span></span></summary>
 <p><strong>Declaração RF:</strong> <strong>Cadastrar microciclo:</strong> o sistema deve permitir que a equipe técnica cadastre um novo microciclo vinculado a um mesociclo existente, informando o nome do microciclo, data de inicio e data de fim.</p>
 <p><strong>Declaração US:</strong> Como membro da equipe técnica, eu quero cadastrar um novo microciclo vinculado a um mesociclo, para organizar a rotina de treinos.</p>
 <div class="rf-meta">
@@ -1721,7 +1726,7 @@
 </ul>
 </details>
 <details id="rf08">
-<summary>RF08 · Editar microciclo<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 07</span><span>Produto: CP02</span></span></summary>
+<summary>RF08 · Editar microciclo<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 07</span><span>Produto: CP02</span></span></summary>
 <p><strong>Declaração RF:</strong> <strong>Editar microciclo:</strong> o sistema deve permitir que a equipe técnica edite os dados de um microciclo anteriormente cadastrado.</p>
 <p><strong>Declaração US:</strong> Como membro da equipe técnica, eu quero editar um microciclo, para ajustar o planejamento de curto prazo conforme a necessidade da equipe.</p>
 <div class="rf-meta">
@@ -1754,17 +1759,13 @@
 </ul>
 </details>
 <details id="rf09">
-<summary>RF09 · Excluir microciclo<span class='rf-summary-status'><span>Entrega: Escopo Adicional</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: N&atilde;o definida</span><span>Produto: CP02</span></span></summary>
+<summary>RF09 · Excluir microciclo<span class='rf-summary-status'><span>Entrega: Escopo Adicional</span><span>Situação: Não iniciado</span><span>Itera&ccedil;&atilde;o: N&atilde;o definida</span><span>Produto: CP02</span></span></summary>
 <p><strong>Declaração RF:</strong> <strong>Excluir microciclo:</strong> o sistema deve permitir que a equipe técnica exclua um microciclo cadastrado.</p>
 <p><strong>Declaração US:</strong> Como membro da equipe técnica,eu quero excluir um microciclo, para descartar planejamentos inválidos.</p>
 <div class="rf-meta">
 <p><strong>CPs e OEs relacionadas:</strong> <a href="../solucao-proposta/#cp02"><strong>CP02</strong></a> | <a href="../solucao-proposta/#oe2"><strong>OE2</strong></a>, <a href="../solucao-proposta/#oe3"><strong>OE3</strong></a></p>
 <p><strong>Priorização:</strong> Valor: 4,00 | Frequência: 2,00 | Esforço: 2,00 | Complexidade: 2,00 | Conhecimento: 2,00 | Esforço Técnico: 2,00 → Q2 Alto valor / Baixa carga técnica</p>
 </div>
-<p><strong>Critérios de Aceitação</strong></p>
-<ul>
-<li><em>Cenários de aceitação a definir.</em></li>
-</ul>
 <p><strong>Regras de Negócio Associadas</strong></p>
 <ul>
 <li><strong><a href="#rn04">RN04</a> · Hierarquia e Integridade da Periodização:</strong> A estrutura esportiva organiza-se estritamente na árvore hierárquica:<br><br><code>Macrociclo (Temporada) ⊃ Mesociclo ⊃ Microciclo (Semana) ⊃ Sessão (Treino) ⊃ Atividades</code><br><br>Nenhum registro subordinado pode ser persistido sem vínculo obrigatório a um elemento pai válido. Não é permitido excluir elementos pais que possuam ciclos ou treinos associados sem validação prévia de integridade.</li>
@@ -1776,14 +1777,14 @@
 <p><strong>Definition of Ready (DoR)</strong></p>
 <ul>
 <li>[x] A estrutura da User Story está bem definida</li>
-<li>[ ] A User Story está rastreável</li>
-<li>[x] A User Story está mensurável</li>
+<li>[x] A User Story está rastreável</li>
+<li>[ ] A User Story está mensurável</li>
 <li>[ ] A User Story foi prototipada</li>
 <li>[ ] A User Story foi validada com o cliente</li>
 </ul>
 </details>
 <details id="rf10">
-<summary>RF10 · Cadastrar princípio tático<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 08</span><span>Produto: CP01</span></span></summary>
+<summary>RF10 · Cadastrar princípio tático<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 08</span><span>Produto: CP01</span></span></summary>
 <p><strong>Declaração RF:</strong> <strong>Cadastrar princípio tático:</strong> o sistema deve permitir que a equipe técnica cadastre um princípio tático (ex: ofensivo, defensivo), para uso nas atividades.</p>
 <p><strong>Declaração US:</strong> Como membro da equipe técnica, eu quero cadastrar um princípio tático (ex: ofensivo, defensivo), para vinculá-lo às atividades.</p>
 <div class="rf-meta">
@@ -1797,7 +1798,7 @@
 </ul>
 <p><strong>Regras de Negócio Associadas</strong></p>
 <ul>
-<li><strong><a href="#rn05">RN05</a> · Preenchimento Condicional pelo Objetivo Central:</strong> O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é <strong>opcional</strong> por atividade. O preenchimento deve ser restrito ao foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual).</li>
+<li><strong><a href="#rn05">RN05</a> · Preenchimento Condicional pelo Objetivo Central:</strong> O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é <strong>opcional</strong> por atividade. O preenchimento deve respeitar o foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual). Essa condição é aplicada por <strong>decisão do usuário (autonomia metodológica da equipe técnica) apoiada por orientação ao técnico</strong>, e não por validação restritiva ou bloqueio automático do sistema, permitindo que a comissão técnica selecione livremente apenas as categorias correspondentes ao objetivo central planejado para a atividade.</li>
 </ul>
 <p><strong>Requisitos Não Funcionais Associados</strong></p>
 <ul>
@@ -1817,7 +1818,7 @@
 </ul>
 </details>
 <details id="rf11">
-<summary>RF11 · Editar princípio tático<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 08</span><span>Produto: CP01</span></span></summary>
+<summary>RF11 · Editar princípio tático<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 08</span><span>Produto: CP01</span></span></summary>
 <p><strong>Declaração RF:</strong> <strong>Editar princípio tático:</strong> o sistema deve permitir que a equipe técnica edite um princípio tático já cadastrado.</p>
 <p><strong>Declaração US:</strong> Como membro da equipe técnica, eu quero editar um princípio tático, para corrigir sua nomenclatura ou ajustar os detalhes técnicos.</p>
 <div class="rf-meta">
@@ -1830,7 +1831,7 @@
 </ul>
 <p><strong>Regras de Negócio Associadas</strong></p>
 <ul>
-<li><strong><a href="#rn05">RN05</a> · Preenchimento Condicional pelo Objetivo Central:</strong> O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é <strong>opcional</strong> por atividade. O preenchimento deve ser restrito ao foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual).</li>
+<li><strong><a href="#rn05">RN05</a> · Preenchimento Condicional pelo Objetivo Central:</strong> O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é <strong>opcional</strong> por atividade. O preenchimento deve respeitar o foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual). Essa condição é aplicada por <strong>decisão do usuário (autonomia metodológica da equipe técnica) apoiada por orientação ao técnico</strong>, e não por validação restritiva ou bloqueio automático do sistema, permitindo que a comissão técnica selecione livremente apenas as categorias correspondentes ao objetivo central planejado para a atividade.</li>
 </ul>
 <p><strong>Requisitos Não Funcionais Associados</strong></p>
 <ul>
@@ -1850,17 +1851,13 @@
 </ul>
 </details>
 <details id="rf12">
-<summary>RF12 · Excluir comportamento<span class='rf-summary-status'><span>Entrega: Escopo Adicional</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: N&atilde;o definida</span><span>Produto: CP01</span></span></summary>
+<summary>RF12 · Excluir comportamento<span class='rf-summary-status'><span>Entrega: Escopo Adicional</span><span>Situação: Não iniciado</span><span>Itera&ccedil;&atilde;o: N&atilde;o definida</span><span>Produto: CP01</span></span></summary>
 <p><strong>Declaração RF:</strong> <strong>Excluir comportamento:</strong> o sistema deve permitir que a equipe técnica exclua um princípio tático cadastrado.</p>
 <p><strong>Declaração US:</strong> Como membro da equipe técnica, eu quero excluir um princípio tático, para remover opções obsoletas.</p>
 <div class="rf-meta">
 <p><strong>CPs e OEs relacionadas:</strong> <a href="../solucao-proposta/#cp01"><strong>CP01</strong></a> | <a href="../solucao-proposta/#oe1"><strong>OE1</strong></a>, <a href="../solucao-proposta/#oe4"><strong>OE4</strong></a></p>
 <p><strong>Priorização:</strong> Valor: 4,00 | Frequência: 2,00 | Esforço: 2,00 | Complexidade: 2,00 | Conhecimento: 2,00 | Esforço Técnico: 2,00 → Q2 Alto valor / Baixa carga técnica</p>
 </div>
-<p><strong>Critérios de Aceitação</strong></p>
-<ul>
-<li><em>Cenários de aceitação a definir.</em></li>
-</ul>
 <p><strong>Regras de Negócio Associadas</strong></p>
 <ul>
 <li>Nenhuma regra de negócio associada a este requisito.</li>
@@ -1872,14 +1869,14 @@
 <p><strong>Definition of Ready (DoR)</strong></p>
 <ul>
 <li>[x] A estrutura da User Story está bem definida</li>
-<li>[ ] A User Story está rastreável</li>
-<li>[x] A User Story está mensurável</li>
+<li>[x] A User Story está rastreável</li>
+<li>[ ] A User Story está mensurável</li>
 <li>[ ] A User Story foi prototipada</li>
 <li>[ ] A User Story foi validada com o cliente</li>
 </ul>
 </details>
 <details id="rf13">
-<summary>RF13 · Cadastrar atividade na sessão<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 08</span><span>Produto: CP01</span></span></summary>
+<summary>RF13 · Cadastrar atividade na sessão<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 08</span><span>Produto: CP01</span></span></summary>
 <p><strong>Declaração RF:</strong> <strong>Cadastrar atividade na sessão:</strong> o sistema deve permitir que a equipe técnica cadastre uma nova atividade diretamente em uma sessão, sem necessidade de ela já existir na biblioteca, informando seus dados invariáveis (tipologia e tipo de SSP) e, de forma opcional, o espaço, a orientação, o comportamento, e o momento e fase do jogo trabalhados.</p>
 <p><strong>Declaração US:</strong> Como membro da equipe técnica, eu quero cadastrar uma nova atividade informando sua tipologia e tipo de SSP, para estruturar os exercícios da equipe.</p>
 <div class="rf-meta">
@@ -1896,9 +1893,9 @@
 <p><strong>Regras de Negócio Associadas</strong></p>
 <ul>
 <li><strong><a href="#rn01">RN01</a> · Cálculo da Área por Jogador:</strong> A área por jogador em metros quadrados é calculada pela fórmula:<br><br><code>Área (m²/jogador) = (Comprimento × Largura) ÷ Nº de Jogadores</code><br><br>Obrigatório para atividades com orientação de <strong>Aquisição</strong>, <strong>Aplicação</strong> e <strong>Equilíbrio de Carga</strong>. Dispensado para atividades de <strong>PDI</strong> (Proposta de Desenvolvimento Individual), nas quais comprimento, largura e jogadores são opcionais.</li>
-<li><strong><a href="#rn02">RN02</a> · Classificação Automática da Dimensão do Espaço:</strong> A dimensão do espaço não é digitada pelo usuário, sendo classificada automaticamente pelo sistema a partir do resultado da cálculo da área por jogador:<br>• <strong>≤ 100 m²:</strong> Espaço Reduzido (Pequeno)<br>• <strong>101 a 200 m²:</strong> Espaço Médio<br>• <strong>&gt; 200 m²:</strong> Espaço Amplo (Grande)<br>• <strong>Sem dimensões delimitadas (ex.: PDI):</strong> Não Definido</li>
-<li><strong><a href="#rn03">RN03</a> · Simultaneidade e Contagem de Tempo da Sessão:</strong> Atividades cadastradas com o mesmo número no campo <strong>ordem</strong> dentro de uma sessão (ex.: duas atividades com Ordem = 1) ocorrem de forma <strong>simultânea</strong> (elenco dividido em subgrupos). No cálculo da duração líquida da sessão, o tempo de atividades simultâneas é contabilizado <strong>uma única vez</strong> (ex.: duas atividades de 20 minutos com mesma ordem somam 20 minutos à sessão, e não 40). No contador de execuções, o par (Sessão + Ordem) conta como 1 execução.</li>
-<li><strong><a href="#rn05">RN05</a> · Preenchimento Condicional pelo Objetivo Central:</strong> O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é <strong>opcional</strong> por atividade. O preenchimento deve ser restrito ao foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual).</li>
+<li><strong><a href="#rn02">RN02</a> · Classificação Automática da Dimensão do Espaço:</strong> A dimensão do espaço não é digitada pelo usuário, sendo classificada automaticamente pelo sistema a partir do resultado do cálculo da área por jogador (em <code>m²/jogador</code>, considerando valores inteiros ou decimais em intervalos contínuos):<br>• <strong>≤ 100,0 m²/jogador:</strong> Espaço Reduzido (Pequeno)<br>• <strong>&gt; 100,0 e ≤ 200,0 m²/jogador:</strong> Espaço Médio (inclui valores decimais entre 100 e 101 m²/jogador, como 100,5 m²/jogador)<br>• <strong>&gt; 200,0 m²/jogador:</strong> Espaço Amplo (Grande)<br>• <strong>Sem dimensões delimitadas (ex.: PDI):</strong> Não Definido</li>
+<li><strong><a href="#rn03">RN03</a> · Simultaneidade e Contagem de Tempo da Sessão:</strong> Atividades cadastradas com o mesmo número no campo <strong>ordem</strong> dentro de uma sessão (ex.: duas atividades com Ordem = 1) ocorrem de forma <strong>simultânea</strong> (elenco dividido em subgrupos). No cálculo da duração líquida da sessão, dos indicadores acumulados do dashboard e do relatório em PDF, o tempo de atividades simultâneas é contabilizado <strong>uma única vez</strong> pelo <strong>maior tempo de duração (<code>max(tempo)</code>)</strong> registrado naquela ordem: quando tiverem a mesma duração (ex.: duas atividades de 20 min com Ordem = 1), somam-se 20 min à sessão (e não 40 min); quando tiverem durações diferentes (ex.: uma atividade de 15 min e outra de 25 min com Ordem = 1), prevalece a maior duração (25 min) no tempo líquido da sessão, mantendo nas estatísticas individuais por categoria o tempo real de cada atividade. No contador de execuções, o par (Sessão + Ordem) conta como 1 execução.</li>
+<li><strong><a href="#rn05">RN05</a> · Preenchimento Condicional pelo Objetivo Central:</strong> O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é <strong>opcional</strong> por atividade. O preenchimento deve respeitar o foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual). Essa condição é aplicada por <strong>decisão do usuário (autonomia metodológica da equipe técnica) apoiada por orientação ao técnico</strong>, e não por validação restritiva ou bloqueio automático do sistema, permitindo que a comissão técnica selecione livremente apenas as categorias correspondentes ao objetivo central planejado para a atividade.</li>
 </ul>
 <p><strong>Requisitos Não Funcionais Associados</strong></p>
 <ul>
@@ -1919,7 +1916,7 @@
 </ul>
 </details>
 <details id="rf14">
-<summary>RF14 · Editar atividade na sessão<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 09</span><span>Produto: CP01</span></span></summary>
+<summary>RF14 · Editar atividade na sessão<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 09</span><span>Produto: CP01</span></span></summary>
 <p><strong>Declaração RF:</strong> <strong>Editar atividade na sessão:</strong> o sistema deve permitir que a equipe técnica edite os dados de uma atividade incluída em uma sessão, sem alterar a atividade correspondente na biblioteca.</p>
 <p><strong>Declaração US:</strong> Como membro da equipe técnica, eu quero editar os dados invariáveis de uma atividade, para corrigir e atualizar detalhes do exercício.</p>
 <div class="rf-meta">
@@ -1934,9 +1931,9 @@
 <p><strong>Regras de Negócio Associadas</strong></p>
 <ul>
 <li><strong><a href="#rn01">RN01</a> · Cálculo da Área por Jogador:</strong> A área por jogador em metros quadrados é calculada pela fórmula:<br><br><code>Área (m²/jogador) = (Comprimento × Largura) ÷ Nº de Jogadores</code><br><br>Obrigatório para atividades com orientação de <strong>Aquisição</strong>, <strong>Aplicação</strong> e <strong>Equilíbrio de Carga</strong>. Dispensado para atividades de <strong>PDI</strong> (Proposta de Desenvolvimento Individual), nas quais comprimento, largura e jogadores são opcionais.</li>
-<li><strong><a href="#rn02">RN02</a> · Classificação Automática da Dimensão do Espaço:</strong> A dimensão do espaço não é digitada pelo usuário, sendo classificada automaticamente pelo sistema a partir do resultado da cálculo da área por jogador:<br>• <strong>≤ 100 m²:</strong> Espaço Reduzido (Pequeno)<br>• <strong>101 a 200 m²:</strong> Espaço Médio<br>• <strong>&gt; 200 m²:</strong> Espaço Amplo (Grande)<br>• <strong>Sem dimensões delimitadas (ex.: PDI):</strong> Não Definido</li>
-<li><strong><a href="#rn03">RN03</a> · Simultaneidade e Contagem de Tempo da Sessão:</strong> Atividades cadastradas com o mesmo número no campo <strong>ordem</strong> dentro de uma sessão (ex.: duas atividades com Ordem = 1) ocorrem de forma <strong>simultânea</strong> (elenco dividido em subgrupos). No cálculo da duração líquida da sessão, o tempo de atividades simultâneas é contabilizado <strong>uma única vez</strong> (ex.: duas atividades de 20 minutos com mesma ordem somam 20 minutos à sessão, e não 40). No contador de execuções, o par (Sessão + Ordem) conta como 1 execução.</li>
-<li><strong><a href="#rn05">RN05</a> · Preenchimento Condicional pelo Objetivo Central:</strong> O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é <strong>opcional</strong> por atividade. O preenchimento deve ser restrito ao foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual).</li>
+<li><strong><a href="#rn02">RN02</a> · Classificação Automática da Dimensão do Espaço:</strong> A dimensão do espaço não é digitada pelo usuário, sendo classificada automaticamente pelo sistema a partir do resultado do cálculo da área por jogador (em <code>m²/jogador</code>, considerando valores inteiros ou decimais em intervalos contínuos):<br>• <strong>≤ 100,0 m²/jogador:</strong> Espaço Reduzido (Pequeno)<br>• <strong>&gt; 100,0 e ≤ 200,0 m²/jogador:</strong> Espaço Médio (inclui valores decimais entre 100 e 101 m²/jogador, como 100,5 m²/jogador)<br>• <strong>&gt; 200,0 m²/jogador:</strong> Espaço Amplo (Grande)<br>• <strong>Sem dimensões delimitadas (ex.: PDI):</strong> Não Definido</li>
+<li><strong><a href="#rn03">RN03</a> · Simultaneidade e Contagem de Tempo da Sessão:</strong> Atividades cadastradas com o mesmo número no campo <strong>ordem</strong> dentro de uma sessão (ex.: duas atividades com Ordem = 1) ocorrem de forma <strong>simultânea</strong> (elenco dividido em subgrupos). No cálculo da duração líquida da sessão, dos indicadores acumulados do dashboard e do relatório em PDF, o tempo de atividades simultâneas é contabilizado <strong>uma única vez</strong> pelo <strong>maior tempo de duração (<code>max(tempo)</code>)</strong> registrado naquela ordem: quando tiverem a mesma duração (ex.: duas atividades de 20 min com Ordem = 1), somam-se 20 min à sessão (e não 40 min); quando tiverem durações diferentes (ex.: uma atividade de 15 min e outra de 25 min com Ordem = 1), prevalece a maior duração (25 min) no tempo líquido da sessão, mantendo nas estatísticas individuais por categoria o tempo real de cada atividade. No contador de execuções, o par (Sessão + Ordem) conta como 1 execução.</li>
+<li><strong><a href="#rn05">RN05</a> · Preenchimento Condicional pelo Objetivo Central:</strong> O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é <strong>opcional</strong> por atividade. O preenchimento deve respeitar o foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual). Essa condição é aplicada por <strong>decisão do usuário (autonomia metodológica da equipe técnica) apoiada por orientação ao técnico</strong>, e não por validação restritiva ou bloqueio automático do sistema, permitindo que a comissão técnica selecione livremente apenas as categorias correspondentes ao objetivo central planejado para a atividade.</li>
 </ul>
 <p><strong>Requisitos Não Funcionais Associados</strong></p>
 <ul>
@@ -1956,17 +1953,13 @@
 </ul>
 </details>
 <details id="rf15">
-<summary>RF15 · Excluir atividade na sessão<span class='rf-summary-status'><span>Entrega: Escopo Adicional</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: N&atilde;o definida</span><span>Produto: CP01</span></span></summary>
+<summary>RF15 · Excluir atividade na sessão<span class='rf-summary-status'><span>Entrega: Escopo Adicional</span><span>Situação: Não iniciado</span><span>Itera&ccedil;&atilde;o: N&atilde;o definida</span><span>Produto: CP01</span></span></summary>
 <p><strong>Declaração RF:</strong> <strong>Excluir atividade na sessão:</strong> o sistema deve permitir que a equipe técnica exclua uma atividade de uma sessão, sem afetar o registro dela na biblioteca.</p>
 <p><strong>Declaração US:</strong> Como membro da equipe técnica, eu quero excluir uma atividade cadastrada, para manter o banco de exercícios organizado.</p>
 <div class="rf-meta">
 <p><strong>CPs e OEs relacionadas:</strong> <a href="../solucao-proposta/#cp01"><strong>CP01</strong></a> | <a href="../solucao-proposta/#oe1"><strong>OE1</strong></a>, <a href="../solucao-proposta/#oe4"><strong>OE4</strong></a></p>
 <p><strong>Priorização:</strong> Valor: 4,00 | Frequência: 2,00 | Esforço: 2,00 | Complexidade: 2,00 | Conhecimento: 2,00 | Esforço Técnico: 2,00 → Q2 Alto valor / Baixa carga técnica</p>
 </div>
-<p><strong>Critérios de Aceitação</strong></p>
-<ul>
-<li><em>Cenários de aceitação a definir.</em></li>
-</ul>
 <p><strong>Regras de Negócio Associadas</strong></p>
 <ul>
 <li>Nenhuma regra de negócio associada a este requisito.</li>
@@ -1978,14 +1971,14 @@
 <p><strong>Definition of Ready (DoR)</strong></p>
 <ul>
 <li>[x] A estrutura da User Story está bem definida</li>
-<li>[ ] A User Story está rastreável</li>
-<li>[x] A User Story está mensurável</li>
+<li>[x] A User Story está rastreável</li>
+<li>[ ] A User Story está mensurável</li>
 <li>[ ] A User Story foi prototipada</li>
 <li>[ ] A User Story foi validada com o cliente</li>
 </ul>
 </details>
 <details id="rf16">
-<summary>RF16 · Cadastrar sessão<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 08</span><span>Produto: CP01</span></span></summary>
+<summary>RF16 · Cadastrar sessão<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 08</span><span>Produto: CP01</span></span></summary>
 <p><strong>Declaração RF:</strong> <strong>Cadastrar sessão:</strong> o sistema deve permitir que a equipe técnica cadastre uma nova sessão de treino vinculada à periodização (macrociclo, mesociclo e microciclo), contendo a data e o número sequencial da sessão.</p>
 <p><strong>Declaração US:</strong> Como membro da equipe técnica, eu quero cadastrar uma nova sessão de treino vinculada à periodização com data e sequência, para cadastrar as atividades de um dia específico.</p>
 <div class="rf-meta">
@@ -2000,7 +1993,7 @@
 </ul>
 <p><strong>Regras de Negócio Associadas</strong></p>
 <ul>
-<li><strong><a href="#rn03">RN03</a> · Simultaneidade e Contagem de Tempo da Sessão:</strong> Atividades cadastradas com o mesmo número no campo <strong>ordem</strong> dentro de uma sessão (ex.: duas atividades com Ordem = 1) ocorrem de forma <strong>simultânea</strong> (elenco dividido em subgrupos). No cálculo da duração líquida da sessão, o tempo de atividades simultâneas é contabilizado <strong>uma única vez</strong> (ex.: duas atividades de 20 minutos com mesma ordem somam 20 minutos à sessão, e não 40). No contador de execuções, o par (Sessão + Ordem) conta como 1 execução.</li>
+<li><strong><a href="#rn03">RN03</a> · Simultaneidade e Contagem de Tempo da Sessão:</strong> Atividades cadastradas com o mesmo número no campo <strong>ordem</strong> dentro de uma sessão (ex.: duas atividades com Ordem = 1) ocorrem de forma <strong>simultânea</strong> (elenco dividido em subgrupos). No cálculo da duração líquida da sessão, dos indicadores acumulados do dashboard e do relatório em PDF, o tempo de atividades simultâneas é contabilizado <strong>uma única vez</strong> pelo <strong>maior tempo de duração (<code>max(tempo)</code>)</strong> registrado naquela ordem: quando tiverem a mesma duração (ex.: duas atividades de 20 min com Ordem = 1), somam-se 20 min à sessão (e não 40 min); quando tiverem durações diferentes (ex.: uma atividade de 15 min e outra de 25 min com Ordem = 1), prevalece a maior duração (25 min) no tempo líquido da sessão, mantendo nas estatísticas individuais por categoria o tempo real de cada atividade. No contador de execuções, o par (Sessão + Ordem) conta como 1 execução.</li>
 <li><strong><a href="#rn04">RN04</a> · Hierarquia e Integridade da Periodização:</strong> A estrutura esportiva organiza-se estritamente na árvore hierárquica:<br><br><code>Macrociclo (Temporada) ⊃ Mesociclo ⊃ Microciclo (Semana) ⊃ Sessão (Treino) ⊃ Atividades</code><br><br>Nenhum registro subordinado pode ser persistido sem vínculo obrigatório a um elemento pai válido. Não é permitido excluir elementos pais que possuam ciclos ou treinos associados sem validação prévia de integridade.</li>
 </ul>
 <p><strong>Requisitos Não Funcionais Associados</strong></p>
@@ -2023,7 +2016,7 @@
 </ul>
 </details>
 <details id="rf17">
-<summary>RF17 · Editar sessão<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 08</span><span>Produto: CP01</span></span></summary>
+<summary>RF17 · Editar sessão<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 08</span><span>Produto: CP01</span></span></summary>
 <p><strong>Declaração RF:</strong> <strong>Editar sessão:</strong> o sistema deve permitir que a equipe técnica edite os dados de uma sessão de treino já cadastrada.</p>
 <p><strong>Declaração US:</strong> Como membro da equipe técnica, eu quero editar os dados de uma sessão de treino, para ajustar a data ou numeração do treino caso haja mudanças.</p>
 <div class="rf-meta">
@@ -2037,7 +2030,7 @@
 </ul>
 <p><strong>Regras de Negócio Associadas</strong></p>
 <ul>
-<li><strong><a href="#rn03">RN03</a> · Simultaneidade e Contagem de Tempo da Sessão:</strong> Atividades cadastradas com o mesmo número no campo <strong>ordem</strong> dentro de uma sessão (ex.: duas atividades com Ordem = 1) ocorrem de forma <strong>simultânea</strong> (elenco dividido em subgrupos). No cálculo da duração líquida da sessão, o tempo de atividades simultâneas é contabilizado <strong>uma única vez</strong> (ex.: duas atividades de 20 minutos com mesma ordem somam 20 minutos à sessão, e não 40). No contador de execuções, o par (Sessão + Ordem) conta como 1 execução.</li>
+<li><strong><a href="#rn03">RN03</a> · Simultaneidade e Contagem de Tempo da Sessão:</strong> Atividades cadastradas com o mesmo número no campo <strong>ordem</strong> dentro de uma sessão (ex.: duas atividades com Ordem = 1) ocorrem de forma <strong>simultânea</strong> (elenco dividido em subgrupos). No cálculo da duração líquida da sessão, dos indicadores acumulados do dashboard e do relatório em PDF, o tempo de atividades simultâneas é contabilizado <strong>uma única vez</strong> pelo <strong>maior tempo de duração (<code>max(tempo)</code>)</strong> registrado naquela ordem: quando tiverem a mesma duração (ex.: duas atividades de 20 min com Ordem = 1), somam-se 20 min à sessão (e não 40 min); quando tiverem durações diferentes (ex.: uma atividade de 15 min e outra de 25 min com Ordem = 1), prevalece a maior duração (25 min) no tempo líquido da sessão, mantendo nas estatísticas individuais por categoria o tempo real de cada atividade. No contador de execuções, o par (Sessão + Ordem) conta como 1 execução.</li>
 <li><strong><a href="#rn04">RN04</a> · Hierarquia e Integridade da Periodização:</strong> A estrutura esportiva organiza-se estritamente na árvore hierárquica:<br><br><code>Macrociclo (Temporada) ⊃ Mesociclo ⊃ Microciclo (Semana) ⊃ Sessão (Treino) ⊃ Atividades</code><br><br>Nenhum registro subordinado pode ser persistido sem vínculo obrigatório a um elemento pai válido. Não é permitido excluir elementos pais que possuam ciclos ou treinos associados sem validação prévia de integridade.</li>
 </ul>
 <p><strong>Requisitos Não Funcionais Associados</strong></p>
@@ -2059,17 +2052,13 @@
 </ul>
 </details>
 <details id="rf18">
-<summary>RF18 · Excluir sessão<span class='rf-summary-status'><span>Entrega: Escopo Adicional</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: N&atilde;o definida</span><span>Produto: CP01</span></span></summary>
+<summary>RF18 · Excluir sessão<span class='rf-summary-status'><span>Entrega: Escopo Adicional</span><span>Situação: Não iniciado</span><span>Itera&ccedil;&atilde;o: N&atilde;o definida</span><span>Produto: CP01</span></span></summary>
 <p><strong>Declaração RF:</strong> <strong>Excluir sessão:</strong> o sistema deve permitir que a equipe técnica exclua uma sessão de treino cadastrada.</p>
 <p><strong>Declaração US:</strong> Como membro da equipe técnica, eu quero excluir uma sessão de treino, para remover um treino que foi cancelado ou registrado incorretamente.</p>
 <div class="rf-meta">
 <p><strong>CPs e OEs relacionadas:</strong> <a href="../solucao-proposta/#cp01"><strong>CP01</strong></a> | <a href="../solucao-proposta/#oe1"><strong>OE1</strong></a>, <a href="../solucao-proposta/#oe4"><strong>OE4</strong></a></p>
 <p><strong>Priorização:</strong> Valor: 4,00 | Frequência: 2,00 | Esforço: 2,00 | Complexidade: 2,00 | Conhecimento: 2,00 | Esforço Técnico: 2,00 → Q2 Alto valor / Baixa carga técnica</p>
 </div>
-<p><strong>Critérios de Aceitação</strong></p>
-<ul>
-<li><em>Cenários de aceitação a definir.</em></li>
-</ul>
 <p><strong>Regras de Negócio Associadas</strong></p>
 <ul>
 <li><strong><a href="#rn04">RN04</a> · Hierarquia e Integridade da Periodização:</strong> A estrutura esportiva organiza-se estritamente na árvore hierárquica:<br><br><code>Macrociclo (Temporada) ⊃ Mesociclo ⊃ Microciclo (Semana) ⊃ Sessão (Treino) ⊃ Atividades</code><br><br>Nenhum registro subordinado pode ser persistido sem vínculo obrigatório a um elemento pai válido. Não é permitido excluir elementos pais que possuam ciclos ou treinos associados sem validação prévia de integridade.</li>
@@ -2082,14 +2071,14 @@
 <p><strong>Definition of Ready (DoR)</strong></p>
 <ul>
 <li>[x] A estrutura da User Story está bem definida</li>
-<li>[] A User Story está rastreável</li>
-<li>[x] A User Story está mensurável</li>
-<li>[] A User Story foi prototipada</li>
-<li>[] A User Story foi validada com o cliente</li>
+<li>[x] A User Story está rastreável</li>
+<li>[ ] A User Story está mensurável</li>
+<li>[ ] A User Story foi prototipada</li>
+<li>[ ] A User Story foi validada com o cliente</li>
 </ul>
 </details>
 <details id="rf19">
-<summary>RF19 · Cadastrar atividade na biblioteca<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 08</span><span>Produto: CP01</span></span></summary>
+<summary>RF19 · Cadastrar atividade na biblioteca<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 08</span><span>Produto: CP01</span></span></summary>
 <p><strong>Declaração RF:</strong> <strong>Cadastrar atividade na biblioteca:</strong> o sistema deve permitir que a equipe técnica cadastre uma atividade na biblioteca de treinos, independentemente do cadastro em uma sessão específica, para que ela fique disponível para reutilização futura, informando seus dados invariáveis (tipologia e tipo de SSP) e, de forma opcional, o espaço, a orientação, o comportamento, e o momento e fase do jogo trabalhados.</p>
 <p><strong>Declaração US:</strong> Como membro da equipe técnica, eu quero cadastrar atividades diretamente na biblioteca de treinos, para deixá-las disponíveis para reutilização futura sem precisar atrelá-las imediatamente a uma sessão.</p>
 <div class="rf-meta">
@@ -2104,8 +2093,8 @@
 <p><strong>Regras de Negócio Associadas</strong></p>
 <ul>
 <li><strong><a href="#rn01">RN01</a> · Cálculo da Área por Jogador:</strong> A área por jogador em metros quadrados é calculada pela fórmula:<br><br><code>Área (m²/jogador) = (Comprimento × Largura) ÷ Nº de Jogadores</code><br><br>Obrigatório para atividades com orientação de <strong>Aquisição</strong>, <strong>Aplicação</strong> e <strong>Equilíbrio de Carga</strong>. Dispensado para atividades de <strong>PDI</strong> (Proposta de Desenvolvimento Individual), nas quais comprimento, largura e jogadores são opcionais.</li>
-<li><strong><a href="#rn02">RN02</a> · Classificação Automática da Dimensão do Espaço:</strong> A dimensão do espaço não é digitada pelo usuário, sendo classificada automaticamente pelo sistema a partir do resultado da cálculo da área por jogador:<br>• <strong>≤ 100 m²:</strong> Espaço Reduzido (Pequeno)<br>• <strong>101 a 200 m²:</strong> Espaço Médio<br>• <strong>&gt; 200 m²:</strong> Espaço Amplo (Grande)<br>• <strong>Sem dimensões delimitadas (ex.: PDI):</strong> Não Definido</li>
-<li><strong><a href="#rn05">RN05</a> · Preenchimento Condicional pelo Objetivo Central:</strong> O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é <strong>opcional</strong> por atividade. O preenchimento deve ser restrito ao foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual).</li>
+<li><strong><a href="#rn02">RN02</a> · Classificação Automática da Dimensão do Espaço:</strong> A dimensão do espaço não é digitada pelo usuário, sendo classificada automaticamente pelo sistema a partir do resultado do cálculo da área por jogador (em <code>m²/jogador</code>, considerando valores inteiros ou decimais em intervalos contínuos):<br>• <strong>≤ 100,0 m²/jogador:</strong> Espaço Reduzido (Pequeno)<br>• <strong>&gt; 100,0 e ≤ 200,0 m²/jogador:</strong> Espaço Médio (inclui valores decimais entre 100 e 101 m²/jogador, como 100,5 m²/jogador)<br>• <strong>&gt; 200,0 m²/jogador:</strong> Espaço Amplo (Grande)<br>• <strong>Sem dimensões delimitadas (ex.: PDI):</strong> Não Definido</li>
+<li><strong><a href="#rn05">RN05</a> · Preenchimento Condicional pelo Objetivo Central:</strong> O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é <strong>opcional</strong> por atividade. O preenchimento deve respeitar o foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual). Essa condição é aplicada por <strong>decisão do usuário (autonomia metodológica da equipe técnica) apoiada por orientação ao técnico</strong>, e não por validação restritiva ou bloqueio automático do sistema, permitindo que a comissão técnica selecione livremente apenas as categorias correspondentes ao objetivo central planejado para a atividade.</li>
 </ul>
 <p><strong>Requisitos Não Funcionais Associados</strong></p>
 <ul>
@@ -2125,7 +2114,7 @@
 </ul>
 </details>
 <details id="rf20">
-<summary>RF20 · Editar atividade na biblioteca<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 08</span><span>Produto: CP01</span></span></summary>
+<summary>RF20 · Editar atividade na biblioteca<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 08</span><span>Produto: CP01</span></span></summary>
 <p><strong>Declaração RF:</strong> <strong>Editar atividade na biblioteca:</strong> o sistema deve permitir que a equipe técnica edite uma atividade cadastrada na biblioteca de treinos.</p>
 <p><strong>Declaração US:</strong> Como membro da equipe técnica, eu quero editar uma atividade na biblioteca de treinos, para melhorar ou corrigir a descrição base do exercício.</p>
 <div class="rf-meta">
@@ -2140,8 +2129,8 @@
 <p><strong>Regras de Negócio Associadas</strong></p>
 <ul>
 <li><strong><a href="#rn01">RN01</a> · Cálculo da Área por Jogador:</strong> A área por jogador em metros quadrados é calculada pela fórmula:<br><br><code>Área (m²/jogador) = (Comprimento × Largura) ÷ Nº de Jogadores</code><br><br>Obrigatório para atividades com orientação de <strong>Aquisição</strong>, <strong>Aplicação</strong> e <strong>Equilíbrio de Carga</strong>. Dispensado para atividades de <strong>PDI</strong> (Proposta de Desenvolvimento Individual), nas quais comprimento, largura e jogadores são opcionais.</li>
-<li><strong><a href="#rn02">RN02</a> · Classificação Automática da Dimensão do Espaço:</strong> A dimensão do espaço não é digitada pelo usuário, sendo classificada automaticamente pelo sistema a partir do resultado da cálculo da área por jogador:<br>• <strong>≤ 100 m²:</strong> Espaço Reduzido (Pequeno)<br>• <strong>101 a 200 m²:</strong> Espaço Médio<br>• <strong>&gt; 200 m²:</strong> Espaço Amplo (Grande)<br>• <strong>Sem dimensões delimitadas (ex.: PDI):</strong> Não Definido</li>
-<li><strong><a href="#rn05">RN05</a> · Preenchimento Condicional pelo Objetivo Central:</strong> O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é <strong>opcional</strong> por atividade. O preenchimento deve ser restrito ao foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual).</li>
+<li><strong><a href="#rn02">RN02</a> · Classificação Automática da Dimensão do Espaço:</strong> A dimensão do espaço não é digitada pelo usuário, sendo classificada automaticamente pelo sistema a partir do resultado do cálculo da área por jogador (em <code>m²/jogador</code>, considerando valores inteiros ou decimais em intervalos contínuos):<br>• <strong>≤ 100,0 m²/jogador:</strong> Espaço Reduzido (Pequeno)<br>• <strong>&gt; 100,0 e ≤ 200,0 m²/jogador:</strong> Espaço Médio (inclui valores decimais entre 100 e 101 m²/jogador, como 100,5 m²/jogador)<br>• <strong>&gt; 200,0 m²/jogador:</strong> Espaço Amplo (Grande)<br>• <strong>Sem dimensões delimitadas (ex.: PDI):</strong> Não Definido</li>
+<li><strong><a href="#rn05">RN05</a> · Preenchimento Condicional pelo Objetivo Central:</strong> O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é <strong>opcional</strong> por atividade. O preenchimento deve respeitar o foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual). Essa condição é aplicada por <strong>decisão do usuário (autonomia metodológica da equipe técnica) apoiada por orientação ao técnico</strong>, e não por validação restritiva ou bloqueio automático do sistema, permitindo que a comissão técnica selecione livremente apenas as categorias correspondentes ao objetivo central planejado para a atividade.</li>
 </ul>
 <p><strong>Requisitos Não Funcionais Associados</strong></p>
 <ul>
@@ -2161,17 +2150,13 @@
 </ul>
 </details>
 <details id="rf21">
-<summary>RF21 · Excluir atividade na biblioteca<span class='rf-summary-status'><span>Entrega: Escopo Adicional</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: N&atilde;o definida</span><span>Produto: CP01</span></span></summary>
+<summary>RF21 · Excluir atividade na biblioteca<span class='rf-summary-status'><span>Entrega: Escopo Adicional</span><span>Situação: Não iniciado</span><span>Itera&ccedil;&atilde;o: N&atilde;o definida</span><span>Produto: CP01</span></span></summary>
 <p><strong>Declaração RF:</strong> <strong>Excluir atividade na biblioteca:</strong> o sistema deve permitir que a equipe técnica exclua uma atividade cadastrada na biblioteca de treinos.</p>
 <p><strong>Declaração US:</strong> Como membro da equipe técnica, eu quero excluir uma atividade da biblioteca, para limpar exercícios que não são mais utilizados.</p>
 <div class="rf-meta">
 <p><strong>CPs e OEs relacionadas:</strong> <a href="../solucao-proposta/#cp01"><strong>CP01</strong></a> | <a href="../solucao-proposta/#oe1"><strong>OE1</strong></a>, <a href="../solucao-proposta/#oe4"><strong>OE4</strong></a></p>
 <p><strong>Priorização:</strong> Valor: 4,00 | Frequência: 2,00 | Esforço: 3,00 | Complexidade: 3,00 | Conhecimento: 3,00 | Esforço Técnico: 3,00 → Q1 Alto valor / Alta carga técnica</p>
 </div>
-<p><strong>Critérios de Aceitação</strong></p>
-<ul>
-<li><em>Cenários de aceitação a definir.</em></li>
-</ul>
 <p><strong>Regras de Negócio Associadas</strong></p>
 <ul>
 <li>Nenhuma regra de negócio associada a este requisito.</li>
@@ -2183,14 +2168,14 @@
 <p><strong>Definition of Ready (DoR)</strong></p>
 <ul>
 <li>[x] A estrutura da User Story está bem definida</li>
-<li>[ ] A User Story está rastreável</li>
-<li>[x] A User Story está mensurável</li>
+<li>[x] A User Story está rastreável</li>
+<li>[ ] A User Story está mensurável</li>
 <li>[ ] A User Story foi prototipada</li>
 <li>[ ] A User Story foi validada com o cliente</li>
 </ul>
 </details>
 <details id="rf22">
-<summary>RF22 · Exibir indicador de treino<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 09</span><span>Produto: CP03</span></span></summary>
+<summary>RF22 · Exibir indicador de treino<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 09</span><span>Produto: CP03</span></span></summary>
 <p><strong>Declaração RF:</strong> <strong>Exibir indicador de treino:</strong> o sistema deve exibir, para a equipe técnica, indicadores como número de sessões, minutos totais de treino, variabilidade de exercícios e número de execuções.</p>
 <p><strong>Declaração US:</strong> Como membro da equipe técnica, eu quero visualizar indicadores de treino (número de sessões, minutos totais, variabilidade de exercícios, execuções), para acompanhar rapidamente o volume geral de trabalho.</p>
 <div class="rf-meta">
@@ -2205,7 +2190,7 @@
 </ul>
 <p><strong>Regras de Negócio Associadas</strong></p>
 <ul>
-<li><strong><a href="#rn03">RN03</a> · Simultaneidade e Contagem de Tempo da Sessão:</strong> Atividades cadastradas com o mesmo número no campo <strong>ordem</strong> dentro de uma sessão (ex.: duas atividades com Ordem = 1) ocorrem de forma <strong>simultânea</strong> (elenco dividido em subgrupos). No cálculo da duração líquida da sessão, o tempo de atividades simultâneas é contabilizado <strong>uma única vez</strong> (ex.: duas atividades de 20 minutos com mesma ordem somam 20 minutos à sessão, e não 40). No contador de execuções, o par (Sessão + Ordem) conta como 1 execução.</li>
+<li><strong><a href="#rn03">RN03</a> · Simultaneidade e Contagem de Tempo da Sessão:</strong> Atividades cadastradas com o mesmo número no campo <strong>ordem</strong> dentro de uma sessão (ex.: duas atividades com Ordem = 1) ocorrem de forma <strong>simultânea</strong> (elenco dividido em subgrupos). No cálculo da duração líquida da sessão, dos indicadores acumulados do dashboard e do relatório em PDF, o tempo de atividades simultâneas é contabilizado <strong>uma única vez</strong> pelo <strong>maior tempo de duração (<code>max(tempo)</code>)</strong> registrado naquela ordem: quando tiverem a mesma duração (ex.: duas atividades de 20 min com Ordem = 1), somam-se 20 min à sessão (e não 40 min); quando tiverem durações diferentes (ex.: uma atividade de 15 min e outra de 25 min com Ordem = 1), prevalece a maior duração (25 min) no tempo líquido da sessão, mantendo nas estatísticas individuais por categoria o tempo real de cada atividade. No contador de execuções, o par (Sessão + Ordem) conta como 1 execução.</li>
 <li><strong><a href="#rn06">RN06</a> · Cálculo da Variabilidade de Treinos:</strong> O índice percentual de rotatividade de exercícios em um determinado período é calculado por:<br><br><code>Variabilidade (%) = (Atividades Distintas no Período ÷ Total de Execuções no Período) × 100</code><br><br>Faixa de referência metodológica estipulada pelo treinador: entre 50% e 70% (cada atividade repetida em média de 1 a 2 vezes no ciclo).</li>
 <li><strong><a href="#rn07">RN07</a> · Tratamento e Estabilidade em Consultas com Resultado Vazio:</strong> Ao filtrar consultas (indicadores, listas de atividades, dimensões de treino e gráficos comparativos) sem dados no período selecionado, o sistema não deve acusar erros ou disparar exceções de divisão por zero: mantém os filtros ativos, exibe valores neutros (<code>0 sessões</code>, <code>0 min</code>, <code>0%</code>) e apresenta mensagem orientadora ao usuário, conforme o detalhamento da tabela abaixo.</li>
 </ul>
@@ -2228,7 +2213,7 @@
 </ul>
 </details>
 <details id="rf23">
-<summary>RF23 · Reutilizar atividade cadastrada<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 08</span><span>Produto: CP01</span></span></summary>
+<summary>RF23 · Reutilizar atividade cadastrada<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 08</span><span>Produto: CP01</span></span></summary>
 <p><strong>Declaração RF:</strong> <strong>Reutilizar atividade cadastrada:</strong> o sistema deve permitir que a equipe técnica adicione a uma sessão de treino uma atividade já cadastrada na biblioteca, preenchendo automaticamente, no momento da seleção, os campos inerentes à atividade.</p>
 <p><strong>Declaração US:</strong> Como membro da equipe técnica, eu quero adicionar a uma sessão uma atividade já existente na biblioteca com preenchimento automático de campos inerentes, para agilizar a montagem do treino.</p>
 <div class="rf-meta">
@@ -2243,7 +2228,7 @@
 <p><strong>Regras de Negócio Associadas</strong></p>
 <ul>
 <li><strong><a href="#rn01">RN01</a> · Cálculo da Área por Jogador:</strong> A área por jogador em metros quadrados é calculada pela fórmula:<br><br><code>Área (m²/jogador) = (Comprimento × Largura) ÷ Nº de Jogadores</code><br><br>Obrigatório para atividades com orientação de <strong>Aquisição</strong>, <strong>Aplicação</strong> e <strong>Equilíbrio de Carga</strong>. Dispensado para atividades de <strong>PDI</strong> (Proposta de Desenvolvimento Individual), nas quais comprimento, largura e jogadores são opcionais.</li>
-<li><strong><a href="#rn02">RN02</a> · Classificação Automática da Dimensão do Espaço:</strong> A dimensão do espaço não é digitada pelo usuário, sendo classificada automaticamente pelo sistema a partir do resultado da cálculo da área por jogador:<br>• <strong>≤ 100 m²:</strong> Espaço Reduzido (Pequeno)<br>• <strong>101 a 200 m²:</strong> Espaço Médio<br>• <strong>&gt; 200 m²:</strong> Espaço Amplo (Grande)<br>• <strong>Sem dimensões delimitadas (ex.: PDI):</strong> Não Definido</li>
+<li><strong><a href="#rn02">RN02</a> · Classificação Automática da Dimensão do Espaço:</strong> A dimensão do espaço não é digitada pelo usuário, sendo classificada automaticamente pelo sistema a partir do resultado do cálculo da área por jogador (em <code>m²/jogador</code>, considerando valores inteiros ou decimais em intervalos contínuos):<br>• <strong>≤ 100,0 m²/jogador:</strong> Espaço Reduzido (Pequeno)<br>• <strong>&gt; 100,0 e ≤ 200,0 m²/jogador:</strong> Espaço Médio (inclui valores decimais entre 100 e 101 m²/jogador, como 100,5 m²/jogador)<br>• <strong>&gt; 200,0 m²/jogador:</strong> Espaço Amplo (Grande)<br>• <strong>Sem dimensões delimitadas (ex.: PDI):</strong> Não Definido</li>
 </ul>
 <p><strong>Requisitos Não Funcionais Associados</strong></p>
 <ul>
@@ -2265,7 +2250,7 @@
 </ul>
 </details>
 <details id="rf24">
-<summary>RF24 · Consultar informação de atividade do treino<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 09</span><span>Produto: CP03</span></span></summary>
+<summary>RF24 · Consultar informação de atividade do treino<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 09</span><span>Produto: CP03</span></span></summary>
 <p><strong>Declaração RF:</strong> <strong>Consultar informação de atividade do treino:</strong> o sistema deve permitir que a equipe técnica consulte, em gráfico e por meio de filtro, a informação de atividade, atualizando automaticamente as informações exibidas.</p>
 <p><strong>Declaração US:</strong> Como membro da equipe técnica, eu quero filtrar as informações de atividade do treino, para consultar rapidamente um conjunto de atividades específicas executadas ou planejadas.</p>
 <div class="rf-meta">
@@ -2292,7 +2277,7 @@
 <li>[x] A User Story está rastreável</li>
 <li>[x] A User Story está mensurável</li>
 <li>[x] A User Story foi prototipada</li>
-<li>[x] A User Story foi validada com o cliente</li>
+<li>[ ] A User Story foi validada com o cliente <em>(protótipo enviado em 12/11; entrada em construção registrada como exceção <a href="../dor-dod/#914-registro-de-excecoes-do-definition-of-ready-dor">EXC-03</a>)</em></li>
 </ul>
 <p><strong>Evidências</strong></p>
 <ul>
@@ -2300,7 +2285,7 @@
 </ul>
 </details>
 <details id="rf25">
-<summary>RF25 · Gerar relatório de treino<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 10</span><span>Produto: CP04</span></span></summary>
+<summary>RF25 · Gerar relatório de treino<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 10</span><span>Produto: CP04</span></span></summary>
 <p><strong>Declaração RF:</strong> <strong>Gerar relatório de treino:</strong> o sistema deve permitir que a equipe técnica gere um relatório do treino em formato PDF.</p>
 <p><strong>Declaração US:</strong> Como membro da equipe técnica, eu quero gerar um relatório da sessão em formato PDF, para conseguir compartilhar a análise com a comissão técnica.</p>
 <div class="rf-meta">
@@ -2314,8 +2299,8 @@
 </ul>
 <p><strong>Regras de Negócio Associadas</strong></p>
 <ul>
-<li><strong><a href="#rn02">RN02</a> · Classificação Automática da Dimensão do Espaço:</strong> A dimensão do espaço não é digitada pelo usuário, sendo classificada automaticamente pelo sistema a partir do resultado da cálculo da área por jogador:<br>• <strong>≤ 100 m²:</strong> Espaço Reduzido (Pequeno)<br>• <strong>101 a 200 m²:</strong> Espaço Médio<br>• <strong>&gt; 200 m²:</strong> Espaço Amplo (Grande)<br>• <strong>Sem dimensões delimitadas (ex.: PDI):</strong> Não Definido</li>
-<li><strong><a href="#rn03">RN03</a> · Simultaneidade e Contagem de Tempo da Sessão:</strong> Atividades cadastradas com o mesmo número no campo <strong>ordem</strong> dentro de uma sessão (ex.: duas atividades com Ordem = 1) ocorrem de forma <strong>simultânea</strong> (elenco dividido em subgrupos). No cálculo da duração líquida da sessão, o tempo de atividades simultâneas é contabilizado <strong>uma única vez</strong> (ex.: duas atividades de 20 minutos com mesma ordem somam 20 minutos à sessão, e não 40). No contador de execuções, o par (Sessão + Ordem) conta como 1 execução.</li>
+<li><strong><a href="#rn02">RN02</a> · Classificação Automática da Dimensão do Espaço:</strong> A dimensão do espaço não é digitada pelo usuário, sendo classificada automaticamente pelo sistema a partir do resultado do cálculo da área por jogador (em <code>m²/jogador</code>, considerando valores inteiros ou decimais em intervalos contínuos):<br>• <strong>≤ 100,0 m²/jogador:</strong> Espaço Reduzido (Pequeno)<br>• <strong>&gt; 100,0 e ≤ 200,0 m²/jogador:</strong> Espaço Médio (inclui valores decimais entre 100 e 101 m²/jogador, como 100,5 m²/jogador)<br>• <strong>&gt; 200,0 m²/jogador:</strong> Espaço Amplo (Grande)<br>• <strong>Sem dimensões delimitadas (ex.: PDI):</strong> Não Definido</li>
+<li><strong><a href="#rn03">RN03</a> · Simultaneidade e Contagem de Tempo da Sessão:</strong> Atividades cadastradas com o mesmo número no campo <strong>ordem</strong> dentro de uma sessão (ex.: duas atividades com Ordem = 1) ocorrem de forma <strong>simultânea</strong> (elenco dividido em subgrupos). No cálculo da duração líquida da sessão, dos indicadores acumulados do dashboard e do relatório em PDF, o tempo de atividades simultâneas é contabilizado <strong>uma única vez</strong> pelo <strong>maior tempo de duração (<code>max(tempo)</code>)</strong> registrado naquela ordem: quando tiverem a mesma duração (ex.: duas atividades de 20 min com Ordem = 1), somam-se 20 min à sessão (e não 40 min); quando tiverem durações diferentes (ex.: uma atividade de 15 min e outra de 25 min com Ordem = 1), prevalece a maior duração (25 min) no tempo líquido da sessão, mantendo nas estatísticas individuais por categoria o tempo real de cada atividade. No contador de execuções, o par (Sessão + Ordem) conta como 1 execução.</li>
 <li><strong><a href="#rn07">RN07</a> · Tratamento e Estabilidade em Consultas com Resultado Vazio:</strong> Ao filtrar consultas (indicadores, listas de atividades, dimensões de treino e gráficos comparativos) sem dados no período selecionado, o sistema não deve acusar erros ou disparar exceções de divisão por zero: mantém os filtros ativos, exibe valores neutros (<code>0 sessões</code>, <code>0 min</code>, <code>0%</code>) e apresenta mensagem orientadora ao usuário, conforme o detalhamento da tabela abaixo.</li>
 </ul>
 <p><strong>Requisitos Não Funcionais Associados</strong></p>
@@ -2328,7 +2313,7 @@
 <li>[x] A User Story está rastreável</li>
 <li>[x] A User Story está mensurável</li>
 <li>[x] A User Story foi prototipada</li>
-<li>[x] A User Story foi validada com o cliente</li>
+<li>[ ] A User Story foi validada com o cliente <em>(protótipo enviado em 12/11; entrada em construção registrada como exceção <a href="../dor-dod/#914-registro-de-excecoes-do-definition-of-ready-dor">EXC-04</a>)</em></li>
 </ul>
 <p><strong>Evidências</strong></p>
 <ul>
@@ -2336,7 +2321,7 @@
 </ul>
 </details>
 <details id="rf26">
-<summary>RF26 · Alternar unidade de tempo<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 10</span><span>Produto: CP03</span></span></summary>
+<summary>RF26 · Alternar unidade de tempo<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em desenvolvimento</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 10</span><span>Produto: CP03</span></span></summary>
 <p><strong>Declaração RF:</strong> <strong>Alternar unidade de tempo:</strong> o sistema deve permitir que a equipe técnica alterne, nos gŕaficos, a visualização do tempo das atividades entre tempo absoluto (em minutos) e tempo relativo (em porcentagem do tempo total da sessão).</p>
 <p><strong>Declaração US:</strong> Como membro da equipe técnica, eu quero alternar o tempo da atividade entre valor absoluto (minutos) e relativo (porcentagem), para entender melhor o peso do exercício no contexto geral da sessão.</p>
 <div class="rf-meta">
@@ -2351,7 +2336,7 @@
 </ul>
 <p><strong>Regras de Negócio Associadas</strong></p>
 <ul>
-<li><strong><a href="#rn03">RN03</a> · Simultaneidade e Contagem de Tempo da Sessão:</strong> Atividades cadastradas com o mesmo número no campo <strong>ordem</strong> dentro de uma sessão (ex.: duas atividades com Ordem = 1) ocorrem de forma <strong>simultânea</strong> (elenco dividido em subgrupos). No cálculo da duração líquida da sessão, o tempo de atividades simultâneas é contabilizado <strong>uma única vez</strong> (ex.: duas atividades de 20 minutos com mesma ordem somam 20 minutos à sessão, e não 40). No contador de execuções, o par (Sessão + Ordem) conta como 1 execução.</li>
+<li><strong><a href="#rn03">RN03</a> · Simultaneidade e Contagem de Tempo da Sessão:</strong> Atividades cadastradas com o mesmo número no campo <strong>ordem</strong> dentro de uma sessão (ex.: duas atividades com Ordem = 1) ocorrem de forma <strong>simultânea</strong> (elenco dividido em subgrupos). No cálculo da duração líquida da sessão, dos indicadores acumulados do dashboard e do relatório em PDF, o tempo de atividades simultâneas é contabilizado <strong>uma única vez</strong> pelo <strong>maior tempo de duração (<code>max(tempo)</code>)</strong> registrado naquela ordem: quando tiverem a mesma duração (ex.: duas atividades de 20 min com Ordem = 1), somam-se 20 min à sessão (e não 40 min); quando tiverem durações diferentes (ex.: uma atividade de 15 min e outra de 25 min com Ordem = 1), prevalece a maior duração (25 min) no tempo líquido da sessão, mantendo nas estatísticas individuais por categoria o tempo real de cada atividade. No contador de execuções, o par (Sessão + Ordem) conta como 1 execução.</li>
 </ul>
 <p><strong>Requisitos Não Funcionais Associados</strong></p>
 <ul>
@@ -2372,7 +2357,7 @@
 </ul>
 </details>
 <details id="rf27">
-<summary>RF27 · Criar conta<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 09</span><span>Produto: CP05</span></span></summary>
+<summary>RF27 · Criar conta<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 09</span><span>Produto: CP05</span></span></summary>
 <p><strong>Declaração RF:</strong> <strong>Criar conta:</strong> o sistema deve permitir que a equipe técnica crie uma conta de acesso à aplicação.</p>
 <p><strong>Declaração US:</strong> Como membro da equipe técnica, eu quero criar uma conta de acesso na aplicação, para ter um perfil dedicado e seguro para gerenciar meu planejamento.</p>
 <div class="rf-meta">
@@ -2407,7 +2392,7 @@
 </ul>
 </details>
 <details id="rf28">
-<summary>RF28 · Fazer login<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 09</span><span>Produto: CP05</span></span></summary>
+<summary>RF28 · Fazer login<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 09</span><span>Produto: CP05</span></span></summary>
 <p><strong>Declaração RF:</strong> <strong>Fazer login:</strong> o sistema deve permitir que a equipe técnica se autentique na aplicação a partir de um login e senha de acesso.</p>
 <p><strong>Declaração US:</strong> Como membro da equipe técnica, eu quero fazer login com e-mail e senha, para garantir que os dados sensíveis do time sejam acessados de forma autenticada.</p>
 <div class="rf-meta">
@@ -2442,17 +2427,13 @@
 </ul>
 </details>
 <details id="rf29">
-<summary>RF29 · Anexar imagem à atividade<span class='rf-summary-status'><span>Entrega: Escopo Adicional</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: N&atilde;o definida</span><span>Produto: CP01</span></span></summary>
+<summary>RF29 · Anexar imagem à atividade<span class='rf-summary-status'><span>Entrega: Escopo Adicional</span><span>Situação: Não iniciado</span><span>Itera&ccedil;&atilde;o: N&atilde;o definida</span><span>Produto: CP01</span></span></summary>
 <p><strong>Declaração RF:</strong> <strong>Anexar imagem à atividade:</strong> o sistema deve permitir que a equipe técnica anexe uma imagem a uma atividade cadastrada na biblioteca, exibindo-a junto à atividade na biblioteca e nas sessões de treino em que ela for incluída.</p>
 <p><strong>Declaração US:</strong> Como membro da equipe técnica, eu quero anexar uma imagem à atividade na biblioteca, para reconhecer visualmente o exercício e facilitar sua reutilização.</p>
 <div class="rf-meta">
 <p><strong>CPs e OEs relacionadas:</strong> <a href="../solucao-proposta/#cp01"><strong>CP01</strong></a> | <a href="../solucao-proposta/#oe1"><strong>OE1</strong></a>, <a href="../solucao-proposta/#oe4"><strong>OE4</strong></a></p>
 <p><strong>Priorização:</strong> Valor: 3,00 | Frequência: 5,00 | Esforço: 2,00 | Complexidade: 2,00 | Conhecimento: 2,00 | Esforço Técnico: 2,00 → Q2 Alto valor / Baixa carga técnica</p>
 </div>
-<p><strong>Critérios de Aceitação</strong></p>
-<ul>
-<li><em>Cenários de aceitação a definir.</em></li>
-</ul>
 <p><strong>Regras de Negócio Associadas</strong></p>
 <ul>
 <li>Nenhuma regra de negócio associada a este requisito.</li>
@@ -2464,24 +2445,20 @@
 <p><strong>Definition of Ready (DoR)</strong></p>
 <ul>
 <li>[x] A estrutura da User Story está bem definida</li>
-<li>[ ] A User Story está rastreável</li>
-<li>[x] A User Story está mensurável</li>
+<li>[x] A User Story está rastreável</li>
+<li>[ ] A User Story está mensurável</li>
 <li>[ ] A User Story foi prototipada</li>
 <li>[ ] A User Story foi validada com o cliente</li>
 </ul>
 </details>
 <details id="rf30">
-<summary>RF30 · Registrar pontuação da atividade<span class='rf-summary-status'><span>Entrega: Escopo Adicional</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: N&atilde;o definida</span><span>Produto: CP03</span></span></summary>
+<summary>RF30 · Registrar pontuação da atividade<span class='rf-summary-status'><span>Entrega: Escopo Adicional</span><span>Situação: Não iniciado</span><span>Itera&ccedil;&atilde;o: N&atilde;o definida</span><span>Produto: CP03</span></span></summary>
 <p><strong>Declaração RF:</strong> <strong>Registrar pontuação da atividade:</strong> o sistema deve permitir que a equipe técnica registre, para cada atividade de uma sessão, a pontuação planejada e a pontuação obtida em cada repetição.</p>
 <p><strong>Declaração US:</strong> Como membro da equipe técnica, eu quero registrar a pontuação planejada e a pontuação obtida em cada repetição da atividade, para monitorar a eficácia e o desempenho do grupo na execução.</p>
 <div class="rf-meta">
 <p><strong>CPs e OEs relacionadas:</strong> <a href="../solucao-proposta/#cp03"><strong>CP03</strong></a> | <a href="../solucao-proposta/#oe3"><strong>OE3</strong></a>, <a href="../solucao-proposta/#oe4"><strong>OE4</strong></a></p>
 <p><strong>Priorização:</strong> Valor: 2,00 | Frequência: 5,00 | Esforço: 2,00 | Complexidade: 2,00 | Conhecimento: 2,00 | Esforço Técnico: 2,00 → Q3 Baixo valor / Baixa carga técnica</p>
 </div>
-<p><strong>Critérios de Aceitação</strong></p>
-<ul>
-<li><em>Cenários de aceitação a definir.</em></li>
-</ul>
 <p><strong>Regras de Negócio Associadas</strong></p>
 <ul>
 <li>Nenhuma regra de negócio associada a este requisito.</li>
@@ -2495,24 +2472,20 @@
 <p><strong>Definition of Ready (DoR)</strong></p>
 <ul>
 <li>[x] A estrutura da User Story está bem definida</li>
-<li>[ ] A User Story está rastreável</li>
-<li>[x] A User Story está mensurável</li>
+<li>[x] A User Story está rastreável</li>
+<li>[ ] A User Story está mensurável</li>
 <li>[ ] A User Story foi prototipada</li>
 <li>[ ] A User Story foi validada com o cliente</li>
 </ul>
 </details>
 <details id="rf31">
-<summary>RF31 · Gerar análise textual do treino<span class='rf-summary-status'><span>Entrega: Escopo Adicional</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: N&atilde;o definida</span><span>Produto: CP03</span></span></summary>
+<summary>RF31 · Gerar análise textual do treino<span class='rf-summary-status'><span>Entrega: Escopo Adicional</span><span>Situação: Não iniciado</span><span>Itera&ccedil;&atilde;o: N&atilde;o definida</span><span>Produto: CP03</span></span></summary>
 <p><strong>Declaração RF:</strong> <strong>Gerar análise textual do treino:</strong> o sistema deve permitir que a equipe técnica gere, com inteligência artificial, uma análise textual (insight) sobre as informações do treino.</p>
 <p><strong>Declaração US:</strong> Como membro da equipe técnica, eu quero gerar insights e análises textuais com inteligência artificial, para obter resumos e observações aprofundadas sobre o andamento dos treinos.</p>
 <div class="rf-meta">
 <p><strong>CPs e OEs relacionadas:</strong> <a href="../solucao-proposta/#cp03"><strong>CP03</strong></a> | <a href="../solucao-proposta/#oe3"><strong>OE3</strong></a>, <a href="../solucao-proposta/#oe4"><strong>OE4</strong></a></p>
 <p><strong>Priorização:</strong> Valor: 2,00 | Frequência: 5,00 | Esforço: 3,00 | Complexidade: 4,00 | Conhecimento: 4,00 | Esforço Técnico: 3,67 → Q4 Baixo valor / Alta carga técnica</p>
 </div>
-<p><strong>Critérios de Aceitação</strong></p>
-<ul>
-<li><em>Cenários de aceitação a definir.</em></li>
-</ul>
 <p><strong>Regras de Negócio Associadas</strong></p>
 <ul>
 <li>Nenhuma regra de negócio associada a este requisito.</li>
@@ -2525,14 +2498,14 @@
 <p><strong>Definition of Ready (DoR)</strong></p>
 <ul>
 <li>[x] A estrutura da User Story está bem definida</li>
-<li>[ ] A User Story está rastreável</li>
-<li>[x] A User Story está mensurável</li>
+<li>[x] A User Story está rastreável</li>
+<li>[ ] A User Story está mensurável</li>
 <li>[ ] A User Story foi prototipada</li>
 <li>[ ] A User Story foi validada com o cliente</li>
 </ul>
 </details>
 <details id="rf32">
-<summary>RF32 · Registrar atributo técnico da atividade<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 10</span><span>Produto: CP01</span></span></summary>
+<summary>RF32 · Registrar atributo técnico da atividade<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em desenvolvimento</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 10</span><span>Produto: CP01</span></span></summary>
 <p><strong>Declaração RF:</strong> <strong>Registrar atributo técnico da atividade:</strong> o sistema deve permitir que a equipe técnica registre, de forma opcional, o atributo técnico trabalhado em uma atividade (ex: domínio orientado, cabeceira defensiva).</p>
 <p><strong>Declaração US:</strong> Como membro da equipe técnica, eu quero registrar atributos técnicos em uma atividade (ex: domínio orientado), para mapear as habilidades fundamentais trabalhadas no exercício.</p>
 <div class="rf-meta">
@@ -2546,7 +2519,7 @@
 </ul>
 <p><strong>Regras de Negócio Associadas</strong></p>
 <ul>
-<li><strong><a href="#rn05">RN05</a> · Preenchimento Condicional pelo Objetivo Central:</strong> O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é <strong>opcional</strong> por atividade. O preenchimento deve ser restrito ao foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual).</li>
+<li><strong><a href="#rn05">RN05</a> · Preenchimento Condicional pelo Objetivo Central:</strong> O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é <strong>opcional</strong> por atividade. O preenchimento deve respeitar o foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual). Essa condição é aplicada por <strong>decisão do usuário (autonomia metodológica da equipe técnica) apoiada por orientação ao técnico</strong>, e não por validação restritiva ou bloqueio automático do sistema, permitindo que a comissão técnica selecione livremente apenas as categorias correspondentes ao objetivo central planejado para a atividade.</li>
 </ul>
 <p><strong>Requisitos Não Funcionais Associados</strong></p>
 <ul>
@@ -2558,7 +2531,7 @@
 <li>[x] A User Story está rastreável</li>
 <li>[x] A User Story está mensurável</li>
 <li>[x] A User Story foi prototipada</li>
-<li>[x] A User Story foi validada com o cliente</li>
+<li>[ ] A User Story foi validada com o cliente <em>(protótipo enviado em 12/11; entrada em construção registrada como exceção <a href="../dor-dod/#914-registro-de-excecoes-do-definition-of-ready-dor">EXC-04</a>)</em></li>
 </ul>
 <p><strong>Evidências</strong></p>
 <ul>
@@ -2566,20 +2539,16 @@
 </ul>
 </details>
 <details id="rf33">
-<summary>RF33 · Editar atributo técnico da atividade<span class='rf-summary-status'><span>Entrega: Escopo Adicional</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: N&atilde;o definida</span><span>Produto: CP01</span></span></summary>
+<summary>RF33 · Editar atributo técnico da atividade<span class='rf-summary-status'><span>Entrega: Escopo Adicional</span><span>Situação: Não iniciado</span><span>Itera&ccedil;&atilde;o: N&atilde;o definida</span><span>Produto: CP01</span></span></summary>
 <p><strong>Declaração RF:</strong> <strong>Editar atributo técnico da atividade:</strong> o sistema deve permitir que a equipe técnica edite um atributo técnico registrado em uma atividade.</p>
 <p><strong>Declaração US:</strong> Como membro da equipe técnica, eu quero editar o atributo técnico de uma atividade, para refletir melhor o foco real do exercício.</p>
 <div class="rf-meta">
 <p><strong>CPs e OEs relacionadas:</strong> <a href="../solucao-proposta/#cp01"><strong>CP01</strong></a> | <a href="../solucao-proposta/#oe1"><strong>OE1</strong></a>, <a href="../solucao-proposta/#oe4"><strong>OE4</strong></a></p>
 <p><strong>Priorização:</strong> Valor: 4,00 | Frequência: 2,00 | Esforço: 2,00 | Complexidade: 2,00 | Conhecimento: 2,00 | Esforço Técnico: 2,00 → Q2 Alto valor / Baixa carga técnica</p>
 </div>
-<p><strong>Critérios de Aceitação</strong></p>
-<ul>
-<li><em>Cenários de aceitação a definir.</em></li>
-</ul>
 <p><strong>Regras de Negócio Associadas</strong></p>
 <ul>
-<li><strong><a href="#rn05">RN05</a> · Preenchimento Condicional pelo Objetivo Central:</strong> O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é <strong>opcional</strong> por atividade. O preenchimento deve ser restrito ao foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual).</li>
+<li><strong><a href="#rn05">RN05</a> · Preenchimento Condicional pelo Objetivo Central:</strong> O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é <strong>opcional</strong> por atividade. O preenchimento deve respeitar o foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual). Essa condição é aplicada por <strong>decisão do usuário (autonomia metodológica da equipe técnica) apoiada por orientação ao técnico</strong>, e não por validação restritiva ou bloqueio automático do sistema, permitindo que a comissão técnica selecione livremente apenas as categorias correspondentes ao objetivo central planejado para a atividade.</li>
 </ul>
 <p><strong>Requisitos Não Funcionais Associados</strong></p>
 <ul>
@@ -2588,27 +2557,23 @@
 <p><strong>Definition of Ready (DoR)</strong></p>
 <ul>
 <li>[x] A estrutura da User Story está bem definida</li>
-<li>[ ] A User Story está rastreável</li>
-<li>[x] A User Story está mensurável</li>
+<li>[x] A User Story está rastreável</li>
+<li>[ ] A User Story está mensurável</li>
 <li>[ ] A User Story foi prototipada</li>
 <li>[ ] A User Story foi validada com o cliente</li>
 </ul>
 </details>
 <details id="rf34">
-<summary>RF34 · Excluir atributo técnico da atividade<span class='rf-summary-status'><span>Entrega: Escopo Adicional</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: N&atilde;o definida</span><span>Produto: CP01</span></span></summary>
+<summary>RF34 · Excluir atributo técnico da atividade<span class='rf-summary-status'><span>Entrega: Escopo Adicional</span><span>Situação: Não iniciado</span><span>Itera&ccedil;&atilde;o: N&atilde;o definida</span><span>Produto: CP01</span></span></summary>
 <p><strong>Declaração RF:</strong> <strong>Excluir atributo técnico da atividade:</strong> o sistema deve permitir que a equipe técnica exclua um atributo técnico registrado em uma atividade.</p>
 <p><strong>Declaração US:</strong> Como membro da equipe técnica, eu quero excluir um atributo técnico registrado em uma atividade, para remover classificações que não representam mais o exercício e manter sua análise consistente.</p>
 <div class="rf-meta">
 <p><strong>CPs e OEs relacionadas:</strong> <a href="../solucao-proposta/#cp01"><strong>CP01</strong></a> | <a href="../solucao-proposta/#oe1"><strong>OE1</strong></a>, <a href="../solucao-proposta/#oe4"><strong>OE4</strong></a></p>
 <p><strong>Priorização:</strong> Valor: 4,00 | Frequência: 2,00 | Esforço: 2,00 | Complexidade: 2,00 | Conhecimento: 2,00 | Esforço Técnico: 2,00 → Q2 Alto valor / Baixa carga técnica</p>
 </div>
-<p><strong>Critérios de Aceitação</strong></p>
-<ul>
-<li><em>Cenários de aceitação a definir.</em></li>
-</ul>
 <p><strong>Regras de Negócio Associadas</strong></p>
 <ul>
-<li><strong><a href="#rn05">RN05</a> · Preenchimento Condicional pelo Objetivo Central:</strong> O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é <strong>opcional</strong> por atividade. O preenchimento deve ser restrito ao foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual).</li>
+<li><strong><a href="#rn05">RN05</a> · Preenchimento Condicional pelo Objetivo Central:</strong> O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é <strong>opcional</strong> por atividade. O preenchimento deve respeitar o foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual). Essa condição é aplicada por <strong>decisão do usuário (autonomia metodológica da equipe técnica) apoiada por orientação ao técnico</strong>, e não por validação restritiva ou bloqueio automático do sistema, permitindo que a comissão técnica selecione livremente apenas as categorias correspondentes ao objetivo central planejado para a atividade.</li>
 </ul>
 <p><strong>Requisitos Não Funcionais Associados</strong></p>
 <ul>
@@ -2617,14 +2582,14 @@
 <p><strong>Definition of Ready (DoR)</strong></p>
 <ul>
 <li>[x] A estrutura da User Story está bem definida</li>
-<li>[ ] A User Story está rastreável</li>
-<li>[x] A User Story está mensurável</li>
+<li>[x] A User Story está rastreável</li>
+<li>[ ] A User Story está mensurável</li>
 <li>[ ] A User Story foi prototipada</li>
 <li>[ ] A User Story foi validada com o cliente</li>
 </ul>
 </details>
 <details id="rf35">
-<summary>RF35 · Consultar informação de espaço do treino<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 10</span><span>Produto: CP03</span></span></summary>
+<summary>RF35 · Consultar informação de espaço do treino<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 10</span><span>Produto: CP03</span></span></summary>
 <p><strong>Declaração RF:</strong> <strong>Consultar informação de espaço do treino:</strong> o sistema deve permitir que a equipe técnica consulte, em gráfico e por meio de filtro, a informação de espaço do treino, atualizando automaticamente as informações exibidas.</p>
 <p><strong>Declaração US:</strong> Como membro da equipe técnica, eu quero usar filtros para consultar informações sobre o espaço do treino, através dos gráficos, para comparar a distribuição das atividades pelos locais e apoiar decisões sobre a organização dos treinos.</p>
 <div class="rf-meta">
@@ -2639,7 +2604,7 @@
 <p><strong>Regras de Negócio Associadas</strong></p>
 <ul>
 <li><strong><a href="#rn01">RN01</a> · Cálculo da Área por Jogador:</strong> A área por jogador em metros quadrados é calculada pela fórmula:<br><br><code>Área (m²/jogador) = (Comprimento × Largura) ÷ Nº de Jogadores</code><br><br>Obrigatório para atividades com orientação de <strong>Aquisição</strong>, <strong>Aplicação</strong> e <strong>Equilíbrio de Carga</strong>. Dispensado para atividades de <strong>PDI</strong> (Proposta de Desenvolvimento Individual), nas quais comprimento, largura e jogadores são opcionais.</li>
-<li><strong><a href="#rn02">RN02</a> · Classificação Automática da Dimensão do Espaço:</strong> A dimensão do espaço não é digitada pelo usuário, sendo classificada automaticamente pelo sistema a partir do resultado da cálculo da área por jogador:<br>• <strong>≤ 100 m²:</strong> Espaço Reduzido (Pequeno)<br>• <strong>101 a 200 m²:</strong> Espaço Médio<br>• <strong>&gt; 200 m²:</strong> Espaço Amplo (Grande)<br>• <strong>Sem dimensões delimitadas (ex.: PDI):</strong> Não Definido</li>
+<li><strong><a href="#rn02">RN02</a> · Classificação Automática da Dimensão do Espaço:</strong> A dimensão do espaço não é digitada pelo usuário, sendo classificada automaticamente pelo sistema a partir do resultado do cálculo da área por jogador (em <code>m²/jogador</code>, considerando valores inteiros ou decimais em intervalos contínuos):<br>• <strong>≤ 100,0 m²/jogador:</strong> Espaço Reduzido (Pequeno)<br>• <strong>&gt; 100,0 e ≤ 200,0 m²/jogador:</strong> Espaço Médio (inclui valores decimais entre 100 e 101 m²/jogador, como 100,5 m²/jogador)<br>• <strong>&gt; 200,0 m²/jogador:</strong> Espaço Amplo (Grande)<br>• <strong>Sem dimensões delimitadas (ex.: PDI):</strong> Não Definido</li>
 <li><strong><a href="#rn07">RN07</a> · Tratamento e Estabilidade em Consultas com Resultado Vazio:</strong> Ao filtrar consultas (indicadores, listas de atividades, dimensões de treino e gráficos comparativos) sem dados no período selecionado, o sistema não deve acusar erros ou disparar exceções de divisão por zero: mantém os filtros ativos, exibe valores neutros (<code>0 sessões</code>, <code>0 min</code>, <code>0%</code>) e apresenta mensagem orientadora ao usuário, conforme o detalhamento da tabela abaixo.</li>
 </ul>
 <p><strong>Requisitos Não Funcionais Associados</strong></p>
@@ -2653,7 +2618,7 @@
 <li>[x] A User Story está rastreável</li>
 <li>[x] A User Story está mensurável</li>
 <li>[x] A User Story foi prototipada</li>
-<li>[x] A User Story foi validada com o cliente</li>
+<li>[ ] A User Story foi validada com o cliente <em>(protótipo enviado em 12/11; entrada em construção registrada como exceção <a href="../dor-dod/#914-registro-de-excecoes-do-definition-of-ready-dor">EXC-04</a>)</em></li>
 </ul>
 <p><strong>Evidências</strong></p>
 <ul>
@@ -2661,7 +2626,7 @@
 </ul>
 </details>
 <details id="rf36">
-<summary>RF36 · Consultar informação de momento do jogo do treino<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 11</span><span>Produto: CP03</span></span></summary>
+<summary>RF36 · Consultar informação de momento do jogo do treino<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 11</span><span>Produto: CP03</span></span></summary>
 <p><strong>Declaração RF:</strong> <strong>Consultar informação de momento do jogo do treino:</strong> o sistema deve permitir que a equipe técnica consulte, em gráfico e por meio de filtro, a informação de momento do jogo do treino, atualizando automaticamente as informações exibidas.</p>
 <p><strong>Declaração US:</strong> Como membro da equipe técnica, eu quero filtrar a informação por momento do jogo treinado, através dos gráficos para avaliar quais momentos de jogos foram abordados nos treinos.</p>
 <div class="rf-meta">
@@ -2675,79 +2640,7 @@
 </ul>
 <p><strong>Regras de Negócio Associadas</strong></p>
 <ul>
-<li><strong><a href="#rn05">RN05</a> · Preenchimento Condicional pelo Objetivo Central:</strong> O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é <strong>opcional</strong> por atividade. O preenchimento deve ser restrito ao foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual).</li>
-<li><strong><a href="#rn07">RN07</a> · Tratamento e Estabilidade em Consultas com Resultado Vazio:</strong> Ao filtrar consultas (indicadores, listas de atividades, dimensões de treino e gráficos comparativos) sem dados no período selecionado, o sistema não deve acusar erros ou disparar exceções de divisão por zero: mantém os filtros ativos, exibe valores neutros (<code>0 sessões</code>, <code>0 min</code>, <code>0%</code>) e apresenta mensagem orientadora ao usuário, conforme o detalhamento da tabela abaixo.</li>
-</ul>
-<p><strong>Requisitos Não Funcionais Associados</strong></p>
-<ul>
-<li><strong><a href="#rnf02">RNF02</a> · Interface Responsiva e Adaptável:</strong> A interface do sistema deve ser responsiva, adaptando o layout automaticamente de acordo com a resolução do dispositivo para não prejudicar a visualização dos gráficos na tela.</li>
-<li><strong><a href="#rnf04">RNF04</a> · Atualização em Tempo Real do Dashboard:</strong> Os gráficos e indicadores do dashboard devem ser recalculados e atualizados na interface do usuário em um tempo máximo de 5 segundos após a confirmação de sucesso no cadastro, edição ou exclusão de um treino.</li>
-</ul>
-<p><strong>Definition of Ready (DoR)</strong></p>
-<ul>
-<li>[x] A estrutura da User Story está bem definida</li>
-<li>[ ] A User Story está rastreável</li>
-<li>[x] A User Story está mensurável</li>
-<li>[ ] A User Story foi prototipada</li>
-<li>[ ] A User Story foi validada com o cliente</li>
-</ul>
-<p><strong>Evidências</strong></p>
-<ul>
-<li><a href="../evidencias-ciclos/EV_C5/">Evidências da Iteração 11</a></li>
-</ul>
-</details>
-<details id="rf37">
-<summary>RF37 · Consultar informação de fase do jogo do treino<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 11</span><span>Produto: CP03</span></span></summary>
-<p><strong>Declaração RF:</strong> <strong>Consultar informação de fase do jogo do treino:</strong> o sistema deve permitir que a equipe técnica consulte, em gráfico e por meio de filtro, a informação de fase do jogo do treino, atualizando automaticamente as informações exibidas.</p>
-<p><strong>Declaração US:</strong> Como membro da equipe técnica, eu quero filtrar a informação por fase de jogo, através dos gráficos, para identificar quais fases do jogo foram associadas às atividades.</p>
-<div class="rf-meta">
-<p><strong>CPs e OEs relacionadas:</strong> <a href="../solucao-proposta/#cp03"><strong>CP03</strong></a> | <a href="../solucao-proposta/#oe3"><strong>OE3</strong></a>, <a href="../solucao-proposta/#oe4"><strong>OE4</strong></a></p>
-<p><strong>Priorização:</strong> Valor: 4,00 | Frequência: 5,00 | Esforço: 3,00 | Complexidade: 3,00 | Conhecimento: 3,00 | Esforço Técnico: 3,00 → Q1 Alto valor / Alta carga técnica</p>
-</div>
-<p><strong>Critérios de Aceitação</strong></p>
-<ul>
-<li>O usuário deve conseguir visualizar um gráfico com a distribuição do tempo por fase do jogo e filtrar os dados exibidos conforme os ciclos selecionados.</li>
-<li>Quando não houver registros de fase do jogo para o filtro escolhido, a interface deve exibir um estado vazio orientador preservando os filtros selecionados.</li>
-</ul>
-<p><strong>Regras de Negócio Associadas</strong></p>
-<ul>
-<li><strong><a href="#rn05">RN05</a> · Preenchimento Condicional pelo Objetivo Central:</strong> O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é <strong>opcional</strong> por atividade. O preenchimento deve ser restrito ao foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual).</li>
-<li><strong><a href="#rn07">RN07</a> · Tratamento e Estabilidade em Consultas com Resultado Vazio:</strong> Ao filtrar consultas (indicadores, listas de atividades, dimensões de treino e gráficos comparativos) sem dados no período selecionado, o sistema não deve acusar erros ou disparar exceções de divisão por zero: mantém os filtros ativos, exibe valores neutros (<code>0 sessões</code>, <code>0 min</code>, <code>0%</code>) e apresenta mensagem orientadora ao usuário, conforme o detalhamento da tabela abaixo.</li>
-</ul>
-<p><strong>Requisitos Não Funcionais Associados</strong></p>
-<ul>
-<li><strong><a href="#rnf02">RNF02</a> · Interface Responsiva e Adaptável:</strong> A interface do sistema deve ser responsiva, adaptando o layout automaticamente de acordo com a resolução do dispositivo para não prejudicar a visualização dos gráficos na tela.</li>
-<li><strong><a href="#rnf04">RNF04</a> · Atualização em Tempo Real do Dashboard:</strong> Os gráficos e indicadores do dashboard devem ser recalculados e atualizados na interface do usuário em um tempo máximo de 5 segundos após a confirmação de sucesso no cadastro, edição ou exclusão de um treino.</li>
-</ul>
-<p><strong>Definition of Ready (DoR)</strong></p>
-<ul>
-<li>[x] A estrutura da User Story está bem definida</li>
-<li>[ ] A User Story está rastreável</li>
-<li>[x] A User Story está mensurável</li>
-<li>[ ] A User Story foi prototipada</li>
-<li>[ ] A User Story foi validada com o cliente</li>
-</ul>
-<p><strong>Evidências</strong></p>
-<ul>
-<li><a href="../evidencias-ciclos/EV_C5/">Evidências da Iteração 11</a></li>
-</ul>
-</details>
-<details id="rf38">
-<summary>RF38 · Consultar informação de comportamento do treino<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 10</span><span>Produto: CP03</span></span></summary>
-<p><strong>Declaração RF:</strong> <strong>Consultar informação de comportamento do treino:</strong> o sistema deve permitir que a equipe técnica consulte, em gráfico e por meio de filtro, a informação de comportamento do treino, atualizando automaticamente as informações exibidas.</p>
-<p><strong>Declaração US:</strong> Como membro da equipe técnica, eu quero filtrar as informações de treino por comportamento, através dos gráficos para saber o quanto trabalhei os comportamentos distintos.</p>
-<div class="rf-meta">
-<p><strong>CPs e OEs relacionadas:</strong> <a href="../solucao-proposta/#cp03"><strong>CP03</strong></a> | <a href="../solucao-proposta/#oe3"><strong>OE3</strong></a>, <a href="../solucao-proposta/#oe4"><strong>OE4</strong></a></p>
-<p><strong>Priorização:</strong> Valor: 4,00 | Frequência: 5,00 | Esforço: 3,00 | Complexidade: 3,00 | Conhecimento: 3,00 | Esforço Técnico: 3,00 → Q1 Alto valor / Alta carga técnica</p>
-</div>
-<p><strong>Critérios de Aceitação</strong></p>
-<ul>
-<li>Ao selecionar filtros de ciclo ou período, o sistema deve calcular e exibir nos gráficos a distribuição de minutagem dedicada a cada comportamento tático trabalhado (ex: cobertura, contenção, reação pós-perda, amplitude, quebrar linha, abrir o campo).</li>
-<li>Se o período consultado não possuir treinos com comportamentos associados, o sistema deve apresentar os gráficos com visual neutro (<code>0 min</code> e <code>0%</code>) e exibir a mensagem: <code>"Sem atividades com comportamento no período."</code>, mantendo os filtros ativos.</li>
-</ul>
-<p><strong>Regras de Negócio Associadas</strong></p>
-<ul>
-<li><strong><a href="#rn05">RN05</a> · Preenchimento Condicional pelo Objetivo Central:</strong> O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é <strong>opcional</strong> por atividade. O preenchimento deve ser restrito ao foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual).</li>
+<li><strong><a href="#rn05">RN05</a> · Preenchimento Condicional pelo Objetivo Central:</strong> O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é <strong>opcional</strong> por atividade. O preenchimento deve respeitar o foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual). Essa condição é aplicada por <strong>decisão do usuário (autonomia metodológica da equipe técnica) apoiada por orientação ao técnico</strong>, e não por validação restritiva ou bloqueio automático do sistema, permitindo que a comissão técnica selecione livremente apenas as categorias correspondentes ao objetivo central planejado para a atividade.</li>
 <li><strong><a href="#rn07">RN07</a> · Tratamento e Estabilidade em Consultas com Resultado Vazio:</strong> Ao filtrar consultas (indicadores, listas de atividades, dimensões de treino e gráficos comparativos) sem dados no período selecionado, o sistema não deve acusar erros ou disparar exceções de divisão por zero: mantém os filtros ativos, exibe valores neutros (<code>0 sessões</code>, <code>0 min</code>, <code>0%</code>) e apresenta mensagem orientadora ao usuário, conforme o detalhamento da tabela abaixo.</li>
 </ul>
 <p><strong>Requisitos Não Funcionais Associados</strong></p>
@@ -2761,7 +2654,79 @@
 <li>[x] A User Story está rastreável</li>
 <li>[x] A User Story está mensurável</li>
 <li>[x] A User Story foi prototipada</li>
-<li>[x] A User Story foi validada com o cliente</li>
+<li>[ ] A User Story foi validada com o cliente <em>(protótipo elaborado em EV_C5; construção antecipada registrada como exceção <a href="../dor-dod/#914-registro-de-excecoes-do-definition-of-ready-dor">EXC-05</a>)</em></li>
+</ul>
+<p><strong>Evidências</strong></p>
+<ul>
+<li><a href="../evidencias-ciclos/EV_C5/">Evidências da Iteração 11</a></li>
+</ul>
+</details>
+<details id="rf37">
+<summary>RF37 · Consultar informação de fase do jogo do treino<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 11</span><span>Produto: CP03</span></span></summary>
+<p><strong>Declaração RF:</strong> <strong>Consultar informação de fase do jogo do treino:</strong> o sistema deve permitir que a equipe técnica consulte, em gráfico e por meio de filtro, a informação de fase do jogo do treino, atualizando automaticamente as informações exibidas.</p>
+<p><strong>Declaração US:</strong> Como membro da equipe técnica, eu quero filtrar a informação por fase de jogo, através dos gráficos, para identificar quais fases do jogo foram associadas às atividades.</p>
+<div class="rf-meta">
+<p><strong>CPs e OEs relacionadas:</strong> <a href="../solucao-proposta/#cp03"><strong>CP03</strong></a> | <a href="../solucao-proposta/#oe3"><strong>OE3</strong></a>, <a href="../solucao-proposta/#oe4"><strong>OE4</strong></a></p>
+<p><strong>Priorização:</strong> Valor: 4,00 | Frequência: 5,00 | Esforço: 3,00 | Complexidade: 3,00 | Conhecimento: 3,00 | Esforço Técnico: 3,00 → Q1 Alto valor / Alta carga técnica</p>
+</div>
+<p><strong>Critérios de Aceitação</strong></p>
+<ul>
+<li>O usuário deve conseguir visualizar um gráfico com a distribuição do tempo por fase do jogo e filtrar os dados exibidos conforme os ciclos selecionados.</li>
+<li>Quando não houver registros de fase do jogo para o filtro escolhido, a interface deve exibir um estado vazio orientador preservando os filtros selecionados.</li>
+</ul>
+<p><strong>Regras de Negócio Associadas</strong></p>
+<ul>
+<li><strong><a href="#rn05">RN05</a> · Preenchimento Condicional pelo Objetivo Central:</strong> O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é <strong>opcional</strong> por atividade. O preenchimento deve respeitar o foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual). Essa condição é aplicada por <strong>decisão do usuário (autonomia metodológica da equipe técnica) apoiada por orientação ao técnico</strong>, e não por validação restritiva ou bloqueio automático do sistema, permitindo que a comissão técnica selecione livremente apenas as categorias correspondentes ao objetivo central planejado para a atividade.</li>
+<li><strong><a href="#rn07">RN07</a> · Tratamento e Estabilidade em Consultas com Resultado Vazio:</strong> Ao filtrar consultas (indicadores, listas de atividades, dimensões de treino e gráficos comparativos) sem dados no período selecionado, o sistema não deve acusar erros ou disparar exceções de divisão por zero: mantém os filtros ativos, exibe valores neutros (<code>0 sessões</code>, <code>0 min</code>, <code>0%</code>) e apresenta mensagem orientadora ao usuário, conforme o detalhamento da tabela abaixo.</li>
+</ul>
+<p><strong>Requisitos Não Funcionais Associados</strong></p>
+<ul>
+<li><strong><a href="#rnf02">RNF02</a> · Interface Responsiva e Adaptável:</strong> A interface do sistema deve ser responsiva, adaptando o layout automaticamente de acordo com a resolução do dispositivo para não prejudicar a visualização dos gráficos na tela.</li>
+<li><strong><a href="#rnf04">RNF04</a> · Atualização em Tempo Real do Dashboard:</strong> Os gráficos e indicadores do dashboard devem ser recalculados e atualizados na interface do usuário em um tempo máximo de 5 segundos após a confirmação de sucesso no cadastro, edição ou exclusão de um treino.</li>
+</ul>
+<p><strong>Definition of Ready (DoR)</strong></p>
+<ul>
+<li>[x] A estrutura da User Story está bem definida</li>
+<li>[x] A User Story está rastreável</li>
+<li>[x] A User Story está mensurável</li>
+<li>[x] A User Story foi prototipada</li>
+<li>[ ] A User Story foi validada com o cliente <em>(protótipo elaborado em EV_C5; construção antecipada registrada como exceção <a href="../dor-dod/#914-registro-de-excecoes-do-definition-of-ready-dor">EXC-05</a>)</em></li>
+</ul>
+<p><strong>Evidências</strong></p>
+<ul>
+<li><a href="../evidencias-ciclos/EV_C5/">Evidências da Iteração 11</a></li>
+</ul>
+</details>
+<details id="rf38">
+<summary>RF38 · Consultar informação de comportamento do treino<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em desenvolvimento</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 10</span><span>Produto: CP03</span></span></summary>
+<p><strong>Declaração RF:</strong> <strong>Consultar informação de comportamento do treino:</strong> o sistema deve permitir que a equipe técnica consulte, em gráfico e por meio de filtro, a informação de comportamento do treino, atualizando automaticamente as informações exibidas.</p>
+<p><strong>Declaração US:</strong> Como membro da equipe técnica, eu quero filtrar as informações de treino por comportamento, através dos gráficos para saber o quanto trabalhei os comportamentos distintos.</p>
+<div class="rf-meta">
+<p><strong>CPs e OEs relacionadas:</strong> <a href="../solucao-proposta/#cp03"><strong>CP03</strong></a> | <a href="../solucao-proposta/#oe3"><strong>OE3</strong></a>, <a href="../solucao-proposta/#oe4"><strong>OE4</strong></a></p>
+<p><strong>Priorização:</strong> Valor: 4,00 | Frequência: 5,00 | Esforço: 3,00 | Complexidade: 3,00 | Conhecimento: 3,00 | Esforço Técnico: 3,00 → Q1 Alto valor / Alta carga técnica</p>
+</div>
+<p><strong>Critérios de Aceitação</strong></p>
+<ul>
+<li>Ao selecionar filtros de ciclo ou período, o sistema deve calcular e exibir nos gráficos a distribuição de minutagem dedicada a cada comportamento tático trabalhado (ex: cobertura, contenção, reação pós-perda, amplitude, quebrar linha, abrir o campo).</li>
+<li>Se o período consultado não possuir treinos com comportamentos associados, o sistema deve apresentar os gráficos com visual neutro (<code>0 min</code> e <code>0%</code>) e exibir a mensagem: <code>"Sem atividades com comportamento no período."</code>, mantendo os filtros ativos.</li>
+</ul>
+<p><strong>Regras de Negócio Associadas</strong></p>
+<ul>
+<li><strong><a href="#rn05">RN05</a> · Preenchimento Condicional pelo Objetivo Central:</strong> O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é <strong>opcional</strong> por atividade. O preenchimento deve respeitar o foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual). Essa condição é aplicada por <strong>decisão do usuário (autonomia metodológica da equipe técnica) apoiada por orientação ao técnico</strong>, e não por validação restritiva ou bloqueio automático do sistema, permitindo que a comissão técnica selecione livremente apenas as categorias correspondentes ao objetivo central planejado para a atividade.</li>
+<li><strong><a href="#rn07">RN07</a> · Tratamento e Estabilidade em Consultas com Resultado Vazio:</strong> Ao filtrar consultas (indicadores, listas de atividades, dimensões de treino e gráficos comparativos) sem dados no período selecionado, o sistema não deve acusar erros ou disparar exceções de divisão por zero: mantém os filtros ativos, exibe valores neutros (<code>0 sessões</code>, <code>0 min</code>, <code>0%</code>) e apresenta mensagem orientadora ao usuário, conforme o detalhamento da tabela abaixo.</li>
+</ul>
+<p><strong>Requisitos Não Funcionais Associados</strong></p>
+<ul>
+<li><strong><a href="#rnf02">RNF02</a> · Interface Responsiva e Adaptável:</strong> A interface do sistema deve ser responsiva, adaptando o layout automaticamente de acordo com a resolução do dispositivo para não prejudicar a visualização dos gráficos na tela.</li>
+<li><strong><a href="#rnf04">RNF04</a> · Atualização em Tempo Real do Dashboard:</strong> Os gráficos e indicadores do dashboard devem ser recalculados e atualizados na interface do usuário em um tempo máximo de 5 segundos após a confirmação de sucesso no cadastro, edição ou exclusão de um treino.</li>
+</ul>
+<p><strong>Definition of Ready (DoR)</strong></p>
+<ul>
+<li>[x] A estrutura da User Story está bem definida</li>
+<li>[x] A User Story está rastreável</li>
+<li>[x] A User Story está mensurável</li>
+<li>[x] A User Story foi prototipada</li>
+<li>[ ] A User Story foi validada com o cliente <em>(protótipo enviado em 12/11; entrada em construção registrada como exceção <a href="../dor-dod/#914-registro-de-excecoes-do-definition-of-ready-dor">EXC-04</a>)</em></li>
 </ul>
 <p><strong>Evidências</strong></p>
 <ul>
@@ -2769,7 +2734,7 @@
 </ul>
 </details>
 <details id="rf39">
-<summary>RF39 · Consultar informação de atributo técnico do treino<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 11</span><span>Produto: CP03</span></span></summary>
+<summary>RF39 · Consultar informação de atributo técnico do treino<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Prototipado</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 11</span><span>Produto: CP03</span></span></summary>
 <p><strong>Declaração RF:</strong> <strong>Consultar informação de atributo técnico do treino:</strong> o sistema deve permitir que a equipe técnica consulte, em gráfico e por meio de filtro, a informação de atributo técnico, atualizando automaticamente as informações exibidas.</p>
 <p><strong>Declaração US:</strong> Como membro da equipe técnica, eu quero filtrar informações por atributo técnico, através dos gráficos para saber o quanto trabalhei esse atributo.</p>
 <div class="rf-meta">
@@ -2783,7 +2748,7 @@
 </ul>
 <p><strong>Regras de Negócio Associadas</strong></p>
 <ul>
-<li><strong><a href="#rn05">RN05</a> · Preenchimento Condicional pelo Objetivo Central:</strong> O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é <strong>opcional</strong> por atividade. O preenchimento deve ser restrito ao foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual).</li>
+<li><strong><a href="#rn05">RN05</a> · Preenchimento Condicional pelo Objetivo Central:</strong> O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é <strong>opcional</strong> por atividade. O preenchimento deve respeitar o foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual). Essa condição é aplicada por <strong>decisão do usuário (autonomia metodológica da equipe técnica) apoiada por orientação ao técnico</strong>, e não por validação restritiva ou bloqueio automático do sistema, permitindo que a comissão técnica selecione livremente apenas as categorias correspondentes ao objetivo central planejado para a atividade.</li>
 <li><strong><a href="#rn07">RN07</a> · Tratamento e Estabilidade em Consultas com Resultado Vazio:</strong> Ao filtrar consultas (indicadores, listas de atividades, dimensões de treino e gráficos comparativos) sem dados no período selecionado, o sistema não deve acusar erros ou disparar exceções de divisão por zero: mantém os filtros ativos, exibe valores neutros (<code>0 sessões</code>, <code>0 min</code>, <code>0%</code>) e apresenta mensagem orientadora ao usuário, conforme o detalhamento da tabela abaixo.</li>
 </ul>
 <p><strong>Requisitos Não Funcionais Associados</strong></p>
@@ -2794,10 +2759,10 @@
 <p><strong>Definition of Ready (DoR)</strong></p>
 <ul>
 <li>[x] A estrutura da User Story está bem definida</li>
-<li>[ ] A User Story está rastreável</li>
+<li>[x] A User Story está rastreável</li>
 <li>[x] A User Story está mensurável</li>
-<li>[ ] A User Story foi prototipada</li>
-<li>[ ] A User Story foi validada com o cliente</li>
+<li>[x] A User Story foi prototipada</li>
+<li>[ ] A User Story foi validada com o cliente <em>(protótipo elaborado em EV_C5; aguardando validação com o cliente)</em></li>
 </ul>
 <p><strong>Evidências</strong></p>
 <ul>
@@ -2805,7 +2770,7 @@
 </ul>
 </details>
 <details id="rf40">
-<summary>RF40 · Consultar análise comparativa por periodização<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Não concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 11</span><span>Produto: CP03</span></span></summary>
+<summary>RF40 · Consultar análise comparativa por periodização<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Prototipado</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 11</span><span>Produto: CP03</span></span></summary>
 <p><strong>Declaração RF:</strong> <strong>Consultar análise comparativa por periodização:</strong> o sistema deve permitir que a equipe técnica consulte, em gráfico e por meio de filtro, a análise comparativa por periodização (mesociclo, microciclo, mês e sessão), atualizando automaticamente as informações exibidas.</p>
 <p><strong>Declaração US:</strong> Como membro da equipe técnica, eu quero realizar uma análise comparativa através dos gráficos de periodização (meso, micro, mês, sessão), para identificar diferenças na carga e na distribuição dos treinos e apoiar o planejamento da equipe.</p>
 <div class="rf-meta">
@@ -2833,10 +2798,10 @@
 <p><strong>Definition of Ready (DoR)</strong></p>
 <ul>
 <li>[x] A estrutura da User Story está bem definida</li>
-<li>[ ] A User Story está rastreável</li>
+<li>[x] A User Story está rastreável</li>
 <li>[x] A User Story está mensurável</li>
-<li>[ ] A User Story foi prototipada</li>
-<li>[ ] A User Story foi validada com o cliente</li>
+<li>[x] A User Story foi prototipada</li>
+<li>[ ] A User Story foi validada com o cliente <em>(protótipo elaborado em EV_C5; aguardando validação com o cliente)</em></li>
 </ul>
 <p><strong>Evidências</strong></p>
 <ul>
@@ -2848,7 +2813,7 @@
 
 | Identificador | Descrição | Regras de Negócio | CP de origem |
 |:---|:---|:---:|:---:|
-| **RF01** | **Cadastrar macrociclo:** o sistema deve permitir que a equipe técnica cadastrem um novo macrociclo, informando campos como nome e data de início para organizar a periodização dos treinos. | [RN04](#rn04) | CP02 |
+| **RF01** | **Cadastrar macrociclo:** o sistema deve permitir que a equipe técnica cadastre um novo macrociclo, informando campos como nome, data de início e data de fim para organizar a periodização dos treinos. | [RN04](#rn04) | CP02 |
 | **RF02** | **Editar macrociclo:** o sistema deve permitir que a equipe técnica editem os dados de um macrociclo anteriormente cadastrado. | [RN04](#rn04) | CP02 |
 | **RF03** | **Excluir macrociclo:** o sistema deve permitir que a equipe técnica excluam um macrociclo cadastrado, validando a integridade referencial com os ciclos subordinados. | [RN04](#rn04) | CP02 |
 | **RF04** | **Cadastrar mesociclo:** o sistema deve permitir que a equipe técnica cadastrem um novo mesociclo vinculado obrigatoriamente a um macrociclo existente, informando o nome do mesociclo. | [RN04](#rn04) | CP02 |
@@ -3002,14 +2967,14 @@
 <td style="text-align: center;"><a id="rn02"></a><strong>RN02</strong></td>
 <td style="text-align: left;"><strong>Classificação Automática da Dimensão do Espaço</strong></td>
 <td style="text-align: center;">Validação Automática</td>
-<td style="text-align: left;">A dimensão do espaço não é digitada pelo usuário, sendo classificada automaticamente pelo sistema a partir do resultado da <a href="#rn01">RN01</a>:<br>• <strong>≤ 100 m²:</strong> Espaço Reduzido (Pequeno)<br>• <strong>101 a 200 m²:</strong> Espaço Médio<br>• <strong>&gt; 200 m²:</strong> Espaço Amplo (Grande)<br>• <strong>Sem dimensões delimitadas (ex.: PDI):</strong> Não Definido</td>
+<td style="text-align: left;">A dimensão do espaço não é digitada pelo usuário, sendo classificada automaticamente pelo sistema a partir do resultado da <a href="#rn01">RN01</a> (em <code>m²/jogador</code>, considerando valores inteiros ou decimais em intervalos contínuos):<br>• <strong>≤ 100,0 m²/jogador:</strong> Espaço Reduzido (Pequeno)<br>• <strong>&gt; 100,0 e ≤ 200,0 m²/jogador:</strong> Espaço Médio (inclui valores decimais entre 100 e 101 m²/jogador, como 100,5 m²/jogador)<br>• <strong>&gt; 200,0 m²/jogador:</strong> Espaço Amplo (Grande)<br>• <strong>Sem dimensões delimitadas (ex.: PDI):</strong> Não Definido</td>
 <td style="text-align: center;"><a href="#rf13">RF13</a>, <a href="#rf14">RF14</a>, <a href="#rf19">RF19</a>, <a href="#rf20">RF20</a>, <a href="#rf25">RF25</a>, <a href="#rf35">RF35</a></td>
 </tr>
 <tr>
 <td style="text-align: center;"><a id="rn03"></a><strong>RN03</strong></td>
 <td style="text-align: left;"><strong>Simultaneidade e Contagem de Tempo da Sessão</strong></td>
 <td style="text-align: center;">Cálculo Esportivo</td>
-<td style="text-align: left;">Atividades cadastradas com o mesmo número no campo <strong>ordem</strong> dentro de uma sessão (ex.: duas atividades com Ordem = 1) ocorrem de forma <strong>simultânea</strong> (elenco dividido em subgrupos). No cálculo da duração líquida da sessão, o tempo de atividades simultâneas é contabilizado <strong>uma única vez</strong> (ex.: duas atividades de 20 minutos com mesma ordem somam 20 minutos à sessão, e não 40). No contador de execuções, o par (Sessão + Ordem) conta como 1 execução.</td>
+<td style="text-align: left;">Atividades cadastradas com o mesmo número no campo <strong>ordem</strong> dentro de uma sessão (ex.: duas atividades com Ordem = 1) ocorrem de forma <strong>simultânea</strong> (elenco dividido em subgrupos). No cálculo da duração líquida da sessão, dos indicadores acumulados do dashboard e do relatório em PDF, o tempo de atividades simultâneas é contabilizado <strong>uma única vez</strong> pelo <strong>maior tempo de duração (<code>max(tempo)</code>)</strong> registrado naquela ordem: quando tiverem a mesma duração (ex.: duas atividades de 20 min com Ordem = 1), somam-se 20 min à sessão (e não 40 min); quando tiverem durações diferentes (ex.: uma atividade de 15 min e outra de 25 min com Ordem = 1), prevalece a maior duração (25 min) no tempo líquido da sessão, mantendo nas estatísticas individuais por categoria o tempo real de cada atividade. No contador de execuções, o par (Sessão + Ordem) conta como 1 execução.</td>
 <td style="text-align: center;"><a href="#rf13">RF13</a>, <a href="#rf14">RF14</a>, <a href="#rf16">RF16</a>, <a href="#rf17">RF17</a>, <a href="#rf22">RF22</a>, <a href="#rf25">RF25</a>, <a href="#rf26">RF26</a></td>
 </tr>
 <tr>
@@ -3023,7 +2988,7 @@
 <td style="text-align: center;"><a id="rn05"></a><strong>RN05</strong></td>
 <td style="text-align: left;"><strong>Preenchimento Condicional pelo Objetivo Central</strong></td>
 <td style="text-align: center;">Validação de Entrada</td>
-<td style="text-align: left;">O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é <strong>opcional</strong> por atividade. O preenchimento deve ser restrito ao foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual).</td>
+<td style="text-align: left;">O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é <strong>opcional</strong> por atividade. O preenchimento deve respeitar o foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual). Essa condição é aplicada por <strong>decisão do usuário (autonomia metodológica da equipe técnica) apoiada por orientação ao técnico</strong>, e não por validação restritiva ou bloqueio automático do sistema, permitindo que a comissão técnica selecione livremente apenas as categorias correspondentes ao objetivo central planejado para a atividade.</td>
 <td style="text-align: center;"><a href="#rf13">RF13</a>, <a href="#rf14">RF14</a>, <a href="#rf19">RF19</a>, <a href="#rf20">RF20</a>, <a href="#rf32">RF32</a>, <a href="#rf36">RF36</a> a <a href="#rf39">RF39</a></td>
 </tr>
 <tr>
