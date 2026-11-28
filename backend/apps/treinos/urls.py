@@ -11,6 +11,7 @@ from .views import (
     ComportamentoTaticoListCreateView,
     IndicadoresTreinoView,
     InformacoesAtividadesTreinoView,
+    InformacoesAtributosTecnicosTreinoView,
     InformacoesEspacoTreinoView,
     RelatorioSessaoView,
     SessaoDetailView,
@@ -74,6 +75,11 @@ urlpatterns = [
         "atividades-treino/",
         InformacoesAtividadesTreinoView.as_view(),
         name="informacoes-atividades-treino",
+    ),
+    path(
+        "atributos-tecnicos-treino/",
+        InformacoesAtributosTecnicosTreinoView.as_view(),
+        name="informacoes-atributos-tecnicos-treino",
     ),
     path(
         "espacos/",

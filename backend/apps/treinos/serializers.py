@@ -641,6 +641,24 @@ class InformacoesAtividadesTreinoSerializer(serializers.Serializer):
     mensagem = serializers.CharField(read_only=True, allow_null=True)
 
 
+class InformacaoAtributoTecnicoSerializer(serializers.Serializer):
+    id = serializers.CharField(read_only=True)
+    nome = serializers.CharField(read_only=True)
+    minutos = serializers.IntegerField(read_only=True)
+    percentual_tempo = serializers.FloatField(read_only=True)
+    ocorrencias = serializers.IntegerField(read_only=True)
+
+
+class InformacoesAtributosTecnicosTreinoSerializer(serializers.Serializer):
+    """RF39 (US39): Distribuição do tempo por atributo técnico registrado."""
+
+    total_atributos_distintos = serializers.IntegerField(read_only=True)
+    minutos_totais_liquidos = serializers.IntegerField(read_only=True)
+    atributos = InformacaoAtributoTecnicoSerializer(many=True, read_only=True)
+    estado_vazio = serializers.BooleanField(read_only=True)
+    mensagem = serializers.CharField(read_only=True, allow_null=True)
+
+
 class InformacaoEspacoItemSerializer(serializers.Serializer):
     """Item consolidado por dimensão de espaço (Pequeno, Médio, Grande, Não Definido) — US35."""
 

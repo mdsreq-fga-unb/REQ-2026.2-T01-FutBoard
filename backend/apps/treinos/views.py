@@ -17,6 +17,7 @@ from .models import (
     Sessao,
     calcular_indicadores_treino,
     calcular_informacoes_atividades_treino,
+    calcular_informacoes_atributos_tecnicos_treino,
     calcular_informacoes_espaco_treino,
     gerar_dados_relatorio_sessao,
     normalizar_dimensao_espaco,
@@ -28,6 +29,7 @@ from .serializers import (
     ComportamentoTaticoSerializer,
     IndicadoresTreinoSerializer,
     InformacoesAtividadesTreinoSerializer,
+    InformacoesAtributosTecnicosTreinoSerializer,
     InformacoesEspacoTreinoSerializer,
     RelatorioSessaoSerializer,
     SessaoSerializer,
@@ -175,13 +177,20 @@ def filtrar_atividades_sessao_por_parametros(queryset, query_params):
         if valor not in (None, ""):
             if not str(valor).isdigit():
                 return queryset.none()
-            queryset = queryset.filter(**{lookup: int(valor)})
+            try:
+                identificador = int(valor)
+            except ValueError:
+                return queryset.none()
+            queryset = queryset.filter(**{lookup: identificador})
 
     mes = query_params.get("mes")
     if mes not in (None, ""):
         mes_str = str(mes).strip()
         if mes_str.isdigit():
-            mes_num = int(mes_str)
+            try:
+                mes_num = int(mes_str)
+            except ValueError:
+                return queryset.none()
             if not 1 <= mes_num <= 12:
                 return queryset.none()
             queryset = queryset.filter(sessao__data__month=mes_num)
@@ -310,6 +319,33 @@ class InformacoesAtividadesTreinoView(APIView):
         dados = calcular_informacoes_atividades_treino(queryset_filtrado)
         serializer = InformacoesAtividadesTreinoSerializer(dados)
         return Response(serializer.data)
+
+
+class InformacoesAtributosTecnicosTreinoView(APIView):
+    """US39 (RF39): Consulta o tempo por atributo técnico nas atividades das sessões."""
+
+    def get(self, request):
+        parametros = request.query_params
+        filtros_periodo = {
+            nome: parametros.get(nome)
+            for nome in (
+                "macrociclo",
+                "mesociclo",
+                "microciclo",
+                "mes",
+                "sessao",
+                "data_inicio",
+                "data_termino",
+            )
+        }
+        queryset = AtividadeSessao.objects.only(
+            "sessao", "ordem", "tempo", "atributos_tecnicos"
+        ).order_by("id")
+        atividades = filtrar_atividades_sessao_por_parametros(queryset, filtros_periodo)
+        dados = calcular_informacoes_atributos_tecnicos_treino(
+            atividades.iterator(), atributo_tecnico=parametros.get("atributo_tecnico", "")
+        )
+        return Response(InformacoesAtributosTecnicosTreinoSerializer(dados).data)
 
 
 class InformacoesEspacoTreinoView(APIView):
