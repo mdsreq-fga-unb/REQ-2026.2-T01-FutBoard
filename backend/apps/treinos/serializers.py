@@ -641,6 +641,106 @@ class InformacoesAtividadesTreinoSerializer(serializers.Serializer):
     mensagem = serializers.CharField(read_only=True, allow_null=True)
 
 
+class InformacaoAtributoTecnicoSerializer(serializers.Serializer):
+    id = serializers.CharField(read_only=True)
+    nome = serializers.CharField(read_only=True)
+    minutos = serializers.IntegerField(read_only=True)
+    percentual_tempo = serializers.FloatField(read_only=True)
+    ocorrencias = serializers.IntegerField(read_only=True)
+
+
+class InformacoesAtributosTecnicosTreinoSerializer(serializers.Serializer):
+    """RF39 (US39): Distribuição do tempo por atributo técnico registrado."""
+
+    total_atributos_distintos = serializers.IntegerField(read_only=True)
+    minutos_totais_liquidos = serializers.IntegerField(read_only=True)
+    atributos = InformacaoAtributoTecnicoSerializer(many=True, read_only=True)
+    estado_vazio = serializers.BooleanField(read_only=True)
+    mensagem = serializers.CharField(read_only=True, allow_null=True)
+
+
+class FiltrosAnaliseComparativaSerializer(serializers.Serializer):
+    macrociclo = serializers.RegexField(r"\A[0-9]+\Z", max_length=19)
+    tipologia = serializers.CharField(required=False, allow_blank=True)
+    dimensao_espaco = serializers.CharField(required=False, allow_blank=True)
+    momento_jogo = serializers.CharField(required=False, allow_blank=True)
+    fase_jogo = serializers.CharField(required=False, allow_blank=True)
+    principio_tatico = serializers.CharField(required=False, allow_blank=True)
+    comportamento = serializers.CharField(required=False, allow_blank=True)
+
+    def validate_macrociclo(self, valor):
+        identificador = int(valor)
+        if not 1 <= identificador <= 2**63 - 1:
+            raise serializers.ValidationError("Informe um identificador válido de macrociclo.")
+        return identificador
+
+    def validate(self, attrs):
+        principio = attrs.get("principio_tatico", "")
+        alias = attrs.pop("comportamento", "")
+        if principio and alias and (
+            normalizar_nome_comportamento(principio) != normalizar_nome_comportamento(alias)
+        ):
+            raise serializers.ValidationError({
+                "principio_tatico": "Informe apenas um valor para o princípio tático."
+            })
+        attrs["principio_tatico"] = principio or alias
+        return {campo: valor for campo, valor in attrs.items() if valor}
+
+
+class IdentificacaoPeriodoSerializer(serializers.Serializer):
+    id = serializers.IntegerField(read_only=True)
+    nome = serializers.CharField(read_only=True)
+
+
+class TempoComparativoSerializer(serializers.Serializer):
+    minutos_totais_liquidos = serializers.IntegerField(read_only=True)
+    minutos_filtrados = serializers.IntegerField(read_only=True)
+    percentual_tempo = serializers.FloatField(read_only=True)
+    sem_dados = serializers.BooleanField(read_only=True)
+
+
+class CicloComparativoSerializer(IdentificacaoPeriodoSerializer, TempoComparativoSerializer):
+    pass
+
+
+class MesComparativoSerializer(TempoComparativoSerializer):
+    id = serializers.CharField(read_only=True)
+    nome = serializers.CharField(read_only=True)
+    ano = serializers.IntegerField(read_only=True)
+    mes = serializers.IntegerField(read_only=True)
+
+
+class SessaoComparativaSerializer(CicloComparativoSerializer):
+    sequencia = serializers.IntegerField(read_only=True)
+    data = serializers.DateField(read_only=True)
+    microciclo_id = serializers.IntegerField(read_only=True)
+    mesociclo_id = serializers.IntegerField(read_only=True)
+
+
+class ComparativosTreinoSerializer(serializers.Serializer):
+    mesociclos = CicloComparativoSerializer(many=True, read_only=True)
+    microciclos = CicloComparativoSerializer(many=True, read_only=True)
+    meses = MesComparativoSerializer(many=True, read_only=True)
+    sessoes = SessaoComparativaSerializer(many=True, read_only=True)
+
+
+class IndicadoresComparativosSerializer(serializers.Serializer):
+    numero_sessoes = serializers.IntegerField(read_only=True)
+    minutos_totais_liquidos = serializers.IntegerField(read_only=True)
+    minutos_filtrados = serializers.IntegerField(read_only=True)
+    numero_execucoes = serializers.IntegerField(read_only=True)
+    atividades_distintas = serializers.IntegerField(read_only=True)
+    variabilidade = serializers.FloatField(read_only=True)
+
+
+class AnaliseComparativaTreinoSerializer(serializers.Serializer):
+    macrociclo = IdentificacaoPeriodoSerializer(read_only=True)
+    indicadores = IndicadoresComparativosSerializer(read_only=True)
+    comparativos = ComparativosTreinoSerializer(read_only=True)
+    estado_vazio = serializers.BooleanField(read_only=True)
+    mensagem = serializers.CharField(read_only=True, allow_null=True)
+
+
 class InformacaoEspacoItemSerializer(serializers.Serializer):
     """Item consolidado por dimensão de espaço (Pequeno, Médio, Grande, Não Definido) — US35."""
 

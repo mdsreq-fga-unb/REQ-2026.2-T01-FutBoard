@@ -488,6 +488,10 @@ def identificador_atividade_distinta(atividade):
     return ("manual", tipologia, nome)
 
 
+def _registrar_maior_tempo(tempos, chave, minutos):
+    tempos[chave] = max(tempos.get(chave, minutos), minutos)
+
+
 def calcular_indicadores_treino(sessoes_queryset):
     """RF22 (US22): Calcula os indicadores de treino aplicando RN03, RN06 e RN07."""
     if hasattr(sessoes_queryset, "prefetch_related"):
@@ -609,11 +613,7 @@ def calcular_informacoes_atividades_treino(atividades_queryset):
         minutos_totais_atividades += tempo
 
         chave_ordem = (atv.sessao_id, atv.ordem)
-        if (
-            chave_ordem not in tempos_por_sessao_ordem
-            or tempo > tempos_por_sessao_ordem[chave_ordem]
-        ):
-            tempos_por_sessao_ordem[chave_ordem] = tempo
+        _registrar_maior_tempo(tempos_por_sessao_ordem, chave_ordem, tempo)
 
         chave_atv = identificador_atividade_distinta(atv)
         codigo_exibicao = (atv.codigo or "").strip().upper()
@@ -872,6 +872,70 @@ def calcular_informacoes_atividades_treino(atividades_queryset):
         "execucoes": execucoes_detalhadas,
         "estado_vazio": False,
         "mensagem": None,
+    }
+
+
+MENSAGEM_ATRIBUTOS_TECNICOS_VAZIO = (
+    "Nenhuma atividade com atributo técnico encontrada para os filtros aplicados."
+)
+
+
+def _atributos_tecnicos_por_chave(valores):
+    nomes = {}
+    if not isinstance(valores, list):
+        return nomes
+
+    for valor in valores:
+        # O relatório de sessão também reconhece registros legados com o campo nome.
+        texto = valor.get("nome") if isinstance(valor, dict) else valor
+        if not isinstance(texto, str):
+            continue
+        nome = " ".join(texto.split())
+        chave = normalizar_nome_comportamento(nome)
+        if chave:
+            nomes.setdefault(chave, nome)
+    return nomes
+
+
+def calcular_informacoes_atributos_tecnicos_treino(atividades, atributo_tecnico=""):
+    """US39: consolida atributos explícitos e usa o tempo líquido de todo o recorte.
+
+    Como no relatório de sessão, cada atributo recebe a duração integral da atividade.
+    Uma ocorrência corresponde a uma atividade associada ao atributo. Esta atribuição
+    de tempo, inclusive para atividades simultâneas, ainda requer validação do cliente.
+    """
+    chave_filtro = normalizar_nome_comportamento(atributo_tecnico)
+    tempos_por_sessao_ordem = {}
+    agrupado = {}
+
+    for atividade in atividades:
+        chave_ordem = (atividade.sessao_id, atividade.ordem)
+        _registrar_maior_tempo(tempos_por_sessao_ordem, chave_ordem, atividade.tempo)
+
+        for chave, nome in _atributos_tecnicos_por_chave(atividade.atributos_tecnicos).items():
+            if chave_filtro and chave != chave_filtro:
+                continue
+            item = agrupado.setdefault(
+                chave, {"id": chave, "nome": nome, "minutos": 0, "ocorrencias": 0}
+            )
+            item["minutos"] += atividade.tempo
+            item["ocorrencias"] += 1
+
+    minutos_totais_liquidos = sum(tempos_por_sessao_ordem.values())
+    atributos = sorted(agrupado.values(), key=lambda item: (-item["minutos"], item["id"]))
+    for item in atributos:
+        item["percentual_tempo"] = (
+            round(item["minutos"] * 100 / minutos_totais_liquidos, 2)
+            if minutos_totais_liquidos > 0
+            else 0.0
+        )
+
+    return {
+        "total_atributos_distintos": len(atributos),
+        "minutos_totais_liquidos": minutos_totais_liquidos,
+        "atributos": atributos,
+        "estado_vazio": not atributos,
+        "mensagem": None if atributos else MENSAGEM_ATRIBUTOS_TECNICOS_VAZIO,
     }
 
 
