@@ -977,6 +977,392 @@ class AtividadeSessaoApiTests(UsuarioAprovadoMixin, APITestCase):
         self.assertEqual(self.bib_cf1.dimensao_espaco, "Pequeno")
 
 
+class AtividadeBibliotecaEdicaoUnitTests(SimpleTestCase):
+    """Testes unitários puros (em memória) da US20 / RF20 (Editar atividade na biblioteca)."""
+
+    def _atividade_biblioteca_em_memoria(self):
+        atividade = AtividadeBiblioteca(
+            id=10,
+            codigo="CF1",
+            nome="G2XG",
+            tipologia="Confrontos",
+            tipo_ssp="Especial",
+            orientacao="Aquisição",
+            comprimento=24.0,
+            largura=25.0,
+            numero_jogadores=6,
+            momentos_jogo=["Ataque"],
+            fases_jogo=["Finalização"],
+            comportamentos=["Finalização"],
+            atributos_tecnicos=["Chute"],
+        )
+        atividade.clean()
+        return atividade
+
+    def test_us20_unitario_cenario1_rn01_rn02_recalcula_area_e_reclassifica_espaco(self):
+        """Cenário 1 / RN01 e RN02: Editar medidas recalcula área e reclassifica dimensão."""
+        atividade = self._atividade_biblioteca_em_memoria()
+        self.assertAlmostEqual(atividade.area_por_jogador, 100.0)
+        self.assertEqual(atividade.dimensao_espaco, "Pequeno")
+
+        # Edição parcial de apenas 1 parâmetro (numero_jogadores: 6 -> 4 => 150.0 / Médio)
+        s_medio = AtividadeBibliotecaSerializer(
+            instance=atividade,
+            data={"numero_jogadores": 4},
+            partial=True,
+        )
+        self.assertTrue(s_medio.is_valid(), s_medio.errors)
+        atividade.numero_jogadores = s_medio.validated_data["numero_jogadores"]
+        atividade.clean()
+        self.assertAlmostEqual(atividade.area_por_jogador, 150.0)
+        self.assertEqual(atividade.dimensao_espaco, "Médio")
+
+        # Edição para Grande (52 x 60 / 12 = 260.0)
+        s_grande = AtividadeBibliotecaSerializer(
+            instance=atividade,
+            data={"comprimento": 52, "largura": 60, "numero_jogadores": 12},
+            partial=True,
+        )
+        self.assertTrue(s_grande.is_valid(), s_grande.errors)
+        atividade.comprimento = s_grande.validated_data["comprimento"]
+        atividade.largura = s_grande.validated_data["largura"]
+        atividade.numero_jogadores = s_grande.validated_data["numero_jogadores"]
+        atividade.clean()
+        self.assertAlmostEqual(atividade.area_por_jogador, 260.0)
+        self.assertEqual(atividade.dimensao_espaco, "Grande")
+
+        # Reclassificação de volta para Pequeno (18 x 20 / 6 = 60.0)
+        s_pequeno = AtividadeBibliotecaSerializer(
+            instance=atividade,
+            data={"comprimento": 18, "largura": 20, "numero_jogadores": 6},
+            partial=True,
+        )
+        self.assertTrue(s_pequeno.is_valid(), s_pequeno.errors)
+        atividade.comprimento = s_pequeno.validated_data["comprimento"]
+        atividade.largura = s_pequeno.validated_data["largura"]
+        atividade.numero_jogadores = s_pequeno.validated_data["numero_jogadores"]
+        atividade.clean()
+        self.assertAlmostEqual(atividade.area_por_jogador, 60.0)
+        self.assertEqual(atividade.dimensao_espaco, "Pequeno")
+
+    def test_us20_unitario_cenario1_rn01_rn02_alterna_para_pdi_e_recalcula_ao_sair_de_pdi(self):
+        """Cenário 1 / RN01 e RN02: Alternar para PDI limpa medidas; sair de PDI recalcula."""
+        atividade = self._atividade_biblioteca_em_memoria()
+
+        s_pdi = AtividadeBibliotecaSerializer(
+            instance=atividade,
+            data={"orientacao": "PDI"},
+            partial=True,
+        )
+        self.assertTrue(s_pdi.is_valid(), s_pdi.errors)
+        self.assertIsNone(s_pdi.validated_data["comprimento"])
+        self.assertIsNone(s_pdi.validated_data["largura"])
+        self.assertIsNone(s_pdi.validated_data["numero_jogadores"])
+
+        atividade.orientacao = s_pdi.validated_data["orientacao"]
+        atividade.clean()
+        self.assertIsNone(atividade.area_por_jogador)
+        self.assertEqual(atividade.dimensao_espaco, "Não Definido")
+
+        s_aplicacao = AtividadeBibliotecaSerializer(
+            instance=atividade,
+            data={
+                "orientacao": "Aplicação",
+                "comprimento": 40,
+                "largura": 40,
+                "numero_jogadores": 10,
+            },
+            partial=True,
+        )
+        self.assertTrue(s_aplicacao.is_valid(), s_aplicacao.errors)
+        for campo in ("orientacao", "comprimento", "largura", "numero_jogadores"):
+            setattr(atividade, campo, s_aplicacao.validated_data[campo])
+        atividade.clean()
+        self.assertAlmostEqual(atividade.area_por_jogador, 160.0)
+        self.assertEqual(atividade.dimensao_espaco, "Médio")
+
+    def test_us20_unitario_cenario2_edicao_biblioteca_nao_altera_copia_importada_em_sessao(self):
+        """Cenário 2: Editar atividade na biblioteca não modifica cópia já salva em sessão."""
+        biblioteca = self._atividade_biblioteca_em_memoria()
+        copia_sessao = AtividadeSessao(
+            id=50,
+            atividade_biblioteca=biblioteca,
+            codigo=biblioteca.codigo,
+            nome=biblioteca.nome,
+            tipologia=biblioteca.tipologia,
+            tipo_ssp=biblioteca.tipo_ssp,
+            orientacao=biblioteca.orientacao,
+            ordem=1,
+            tempo=15,
+            comprimento=biblioteca.comprimento,
+            largura=biblioteca.largura,
+            numero_jogadores=biblioteca.numero_jogadores,
+            comportamentos=list(biblioteca.comportamentos),
+        )
+        copia_sessao.clean()
+
+        biblioteca.nome = "G2XG Reformulado"
+        biblioteca.comprimento = 52.0
+        biblioteca.largura = 60.0
+        biblioteca.numero_jogadores = 12
+        biblioteca.comportamentos = ["Amplitude"]
+        biblioteca.clean()
+
+        self.assertEqual(biblioteca.dimensao_espaco, "Grande")
+        self.assertAlmostEqual(biblioteca.area_por_jogador, 260.0)
+
+        copia_sessao.clean()
+        self.assertEqual(copia_sessao.nome, "G2XG")
+        self.assertEqual(copia_sessao.comprimento, 24.0)
+        self.assertEqual(copia_sessao.largura, 25.0)
+        self.assertEqual(copia_sessao.numero_jogadores, 6)
+        self.assertAlmostEqual(copia_sessao.area_por_jogador, 100.0)
+        self.assertEqual(copia_sessao.dimensao_espaco, "Pequeno")
+        self.assertEqual(copia_sessao.comportamentos, ["Finalização"])
+
+    def test_us20_unitario_edita_descricao_base_e_preserva_codigo_quando_em_branco(self):
+        """Edita nome, tipologia e tipo_ssp mantendo o código original quando enviado vazio."""
+        atividade = self._atividade_biblioteca_em_memoria()
+
+        serializer = AtividadeBibliotecaSerializer(
+            instance=atividade,
+            data={
+                "codigo": "",
+                "nome": "  G2XG | Rodízio 30s  ",
+                "tipologia": "JC",
+                "tipo_ssp": "Competitivo",
+            },
+            partial=True,
+        )
+        self.assertTrue(serializer.is_valid(), serializer.errors)
+        self.assertEqual(serializer.validated_data["codigo"], "CF1")
+        self.assertEqual(serializer.validated_data["nome"], "G2XG | Rodízio 30s")
+        self.assertEqual(serializer.validated_data["tipologia"], "Jogo Condicionante")
+        self.assertEqual(serializer.validated_data["tipo_ssp"], "Competitivo")
+
+        for campo in ("codigo", "nome", "tipologia", "tipo_ssp"):
+            setattr(atividade, campo, serializer.validated_data[campo])
+        atividade.clean()
+        self.assertEqual(atividade.atividade_ssp, "JC | G2XG | Rodízio 30s")
+
+    def test_us20_unitario_rn01_rejeita_edicao_com_medidas_parciais_ou_nao_positivas(self):
+        """RN01: Rejeita edição com medidas incompletas ou valores menores ou iguais a zero."""
+        sem_medidas = AtividadeBiblioteca(
+            id=11,
+            codigo="RD1",
+            nome="Rondo Base",
+            tipologia="Rondo",
+            tipo_ssp="Especial",
+        )
+        s_parcial = AtividadeBibliotecaSerializer(
+            instance=sem_medidas,
+            data={"comprimento": 30},
+            partial=True,
+        )
+        self.assertFalse(s_parcial.is_valid())
+        self.assertIn("dimensao_espaco", s_parcial.errors)
+
+        com_medidas = self._atividade_biblioteca_em_memoria()
+        for campo, payload in (
+            ("comprimento", {"comprimento": 0}),
+            ("largura", {"largura": -10}),
+            ("numero_jogadores", {"numero_jogadores": 0}),
+        ):
+            with self.subTest(campo=campo):
+                serializer = AtividadeBibliotecaSerializer(
+                    instance=com_medidas,
+                    data=payload,
+                    partial=True,
+                )
+                self.assertFalse(serializer.is_valid())
+                self.assertIn(campo, serializer.errors)
+
+    def test_us20_unitario_rejeita_edicao_com_nome_vazio_ou_codigo_duplicado(self):
+        """Valida rejeição de nome vazio e unicidade de código excluindo o próprio registro."""
+        atividade = self._atividade_biblioteca_em_memoria()
+
+        for nome_invalido in ("", "   "):
+            with self.subTest(nome=nome_invalido):
+                s_nome = AtividadeBibliotecaSerializer(
+                    instance=atividade,
+                    data={"nome": nome_invalido},
+                    partial=True,
+                )
+                self.assertFalse(s_nome.is_valid())
+                self.assertIn("nome", s_nome.errors)
+
+        with patch.object(AtividadeBiblioteca.objects, "filter") as mock_filter:
+            mock_exclude = mock_filter.return_value.exclude
+            mock_exclude.return_value.exists.return_value = True
+            s_dup = AtividadeBibliotecaSerializer(
+                instance=atividade,
+                data={"codigo": "jc1"},
+                partial=True,
+            )
+            self.assertFalse(s_dup.is_valid())
+            self.assertIn("codigo", s_dup.errors)
+            mock_filter.assert_called_once_with(codigo__iexact="JC1")
+            mock_exclude.assert_called_once_with(pk=10)
+
+        with patch.object(AtividadeBiblioteca.objects, "filter") as mock_filter:
+            mock_exclude = mock_filter.return_value.exclude
+            mock_exclude.return_value.exists.return_value = False
+            s_proprio = AtividadeBibliotecaSerializer(
+                instance=atividade,
+                data={"codigo": "cf1"},
+                partial=True,
+            )
+            self.assertTrue(s_proprio.is_valid(), s_proprio.errors)
+            self.assertEqual(s_proprio.validated_data["codigo"], "CF1")
+            mock_exclude.assert_called_once_with(pk=10)
+
+
+class AtividadeBibliotecaEdicaoApiTests(UsuarioAprovadoMixin, TestCase):
+    """Testes de API complementares da US20 / RF20 (Editar atividade na biblioteca)."""
+
+    list_url = "/api/treinos/biblioteca/"
+
+    def test_us20_api_cenario1_rn01_rn02_recalcula_ao_editar_parametro_individual(self):
+        """Cenário 1 / RN01 e RN02 (API): Editar um único parâmetro reclassifica a dimensão."""
+        atividade = AtividadeBiblioteca.objects.create(
+            nome="G2XG",
+            tipologia="Confrontos",
+            tipo_ssp="Especial",
+            orientacao="Aquisição",
+            comprimento=24,
+            largura=25,
+            numero_jogadores=6,
+        )
+        self.assertEqual(atividade.dimensao_espaco, "Pequeno")
+
+        resp_medio = self.client.patch(
+            f"{self.list_url}{atividade.id}/",
+            {"numero_jogadores": 4},
+            content_type="application/json",
+        )
+        self.assertEqual(resp_medio.status_code, status.HTTP_200_OK)
+        self.assertAlmostEqual(resp_medio.json()["area_por_jogador"], 150.0)
+        self.assertEqual(resp_medio.json()["dimensao_espaco"], "Médio")
+
+        resp_grande = self.client.patch(
+            f"{self.list_url}{atividade.id}/",
+            {"comprimento": 50},
+            content_type="application/json",
+        )
+        self.assertEqual(resp_grande.status_code, status.HTTP_200_OK)
+        self.assertAlmostEqual(resp_grande.json()["area_por_jogador"], 312.5)
+        self.assertEqual(resp_grande.json()["dimensao_espaco"], "Grande")
+
+    def test_us20_api_cenario2_edicao_biblioteca_nao_altera_sessoes_passadas(self):
+        """Cenário 2 (API): Editar atividade na biblioteca não altera sessões já importadas."""
+        bib = AtividadeBiblioteca.objects.create(
+            nome="G2XG",
+            tipologia="Confrontos",
+            tipo_ssp="Especial",
+            orientacao="Aquisição",
+            comprimento=24,
+            largura=25,
+            numero_jogadores=6,
+            comportamentos=["Finalização"],
+        )
+        macro = Macrociclo.objects.create(
+            nome="Temporada 2026",
+            data_inicio="2026-01-01",
+            data_termino="2026-12-31",
+        )
+        meso = Mesociclo.objects.create(
+            macrociclo=macro,
+            nome="Preparatório",
+            data_inicio="2026-02-01",
+            data_termino="2026-06-30",
+        )
+        micro = Microciclo.objects.create(
+            mesociclo=meso,
+            nome="MC1",
+            data_inicio="2026-03-01",
+            data_termino="2026-03-07",
+        )
+        sessao = Sessao.objects.create(
+            microciclo=micro,
+            nome="Sessão Passada",
+            data="2026-03-02",
+        )
+
+        imp_resp = self.client.post(
+            "/api/treinos/atividades-sessao/",
+            {
+                "sessao": sessao.id,
+                "atividade_biblioteca": bib.id,
+                "ordem": 1,
+                "tempo": 15,
+            },
+            content_type="application/json",
+        )
+        self.assertEqual(imp_resp.status_code, status.HTTP_201_CREATED)
+        atv_sessao_id = imp_resp.json()["id"]
+
+        patch_resp = self.client.patch(
+            f"{self.list_url}{bib.id}/",
+            {
+                "nome": "G2XG Reformulado",
+                "tipologia": "Jogo Setorial",
+                "tipo_ssp": "Competitivo",
+                "comprimento": 52,
+                "largura": 60,
+                "numero_jogadores": 12,
+                "comportamentos": ["Amplitude"],
+            },
+            content_type="application/json",
+        )
+        self.assertEqual(patch_resp.status_code, status.HTTP_200_OK)
+        self.assertEqual(patch_resp.json()["dimensao_espaco"], "Grande")
+        self.assertAlmostEqual(patch_resp.json()["area_por_jogador"], 260.0)
+
+        get_sessao_atv = self.client.get(f"/api/treinos/atividades-sessao/{atv_sessao_id}/")
+        self.assertEqual(get_sessao_atv.status_code, status.HTTP_200_OK)
+        dados_sessao = get_sessao_atv.json()
+        self.assertEqual(dados_sessao["nome"], "G2XG")
+        self.assertEqual(dados_sessao["tipologia"], "Confrontos")
+        self.assertEqual(dados_sessao["tipo_ssp"], "Especial")
+        self.assertEqual(dados_sessao["comprimento"], 24.0)
+        self.assertEqual(dados_sessao["largura"], 25.0)
+        self.assertEqual(dados_sessao["numero_jogadores"], 6)
+        self.assertAlmostEqual(dados_sessao["area_por_jogador"], 100.0)
+        self.assertEqual(dados_sessao["dimensao_espaco"], "Pequeno")
+        self.assertEqual(dados_sessao["comportamentos"], ["Finalização"])
+
+    def test_us20_api_rejeita_edicao_invalida_preservando_atividade_na_biblioteca(self):
+        """RN01 (API): Rejeita edição inválida mantendo dados originais intactos no banco."""
+        atividade = AtividadeBiblioteca.objects.create(
+            nome="Posse Base",
+            tipologia="Jogo de Posse",
+            tipo_ssp="Especial",
+            orientacao="Aquisição",
+            comprimento=30,
+            largura=30,
+            numero_jogadores=9,
+        )
+
+        for campo_erro, payload in (
+            ("nome", {"nome": "   "}),
+            ("comprimento", {"comprimento": 0}),
+            ("largura", {"largura": -5}),
+            ("numero_jogadores", {"numero_jogadores": 0}),
+        ):
+            with self.subTest(payload=payload):
+                resp = self.client.patch(
+                    f"{self.list_url}{atividade.id}/",
+                    payload,
+                    content_type="application/json",
+                )
+                self.assertEqual(resp.status_code, status.HTTP_400_BAD_REQUEST)
+                self.assertIn(campo_erro, resp.json())
+                atividade.refresh_from_db()
+                self.assertEqual(atividade.nome, "Posse Base")
+                self.assertEqual(atividade.comprimento, 30.0)
+                self.assertEqual(atividade.dimensao_espaco, "Pequeno")
+
+
 class IndicadoresTreinoApiTests(UsuarioAprovadoMixin, APITestCase):
     """Testes automatizados da US22 / RF22 (Exibir indicador de treino — RN03, RN06 e RN07)."""
 
