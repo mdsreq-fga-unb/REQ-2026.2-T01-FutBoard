@@ -385,6 +385,141 @@ class MesocicloEdicaoUnitTests(SimpleTestCase):
         self.assertIn("nome", serializer.errors)
 
 
+class MicrocicloUnitTests(SimpleTestCase):
+    """Testes unitários puros (em memória) da US07 / RF07 (Cadastrar microciclo)."""
+
+    def _mesociclo_ativo_em_memoria(self):
+        macro = Macrociclo(
+            id=1,
+            codigo="MC-01",
+            nome="Temporada 2026.2",
+            data_inicio=date(2026, 8, 1),
+            data_termino=date(2026, 12, 20),
+        )
+        return Mesociclo(
+            id=10,
+            macrociclo=macro,
+            nome="ME1 - Preparatório",
+            data_inicio=date(2026, 8, 1),
+            data_termino=date(2026, 8, 31),
+        )
+
+    def test_us07_unitario_cenario1_valida_microciclo_com_mesociclo_pai(self):
+        """Cenário 1: Valida microciclo com nome, datas e vínculo ao mesociclo ativo."""
+        meso = self._mesociclo_ativo_em_memoria()
+        microciclo = Microciclo(
+            mesociclo=meso,
+            nome="Semana 1 - Aclimação",
+            data_inicio=date(2026, 8, 3),
+            data_termino=date(2026, 8, 9),
+        )
+        microciclo.clean()
+        self.assertEqual(str(microciclo), "Semana 1 - Aclimação (2026-08-03 - 2026-08-09)")
+
+        attrs = {
+            "mesociclo": meso,
+            "nome": "Semana 1 - Aclimação",
+            "data_inicio": date(2026, 8, 3),
+            "data_termino": date(2026, 8, 9),
+        }
+        validado = MicrocicloSerializer().validate(attrs)
+        self.assertEqual(validado["mesociclo"], meso)
+        self.assertEqual(validado["nome"], "Semana 1 - Aclimação")
+
+    def test_us07_unitario_cenario2_impede_cadastro_sem_mesociclo_pai(self):
+        """Cenário 2 (Erro) / RN04: Impede cadastro sem mesociclo pai (ausente, nulo ou vazio)."""
+        payloads_invalidos = [
+            {
+                "nome": "Semana 1 - Sem Pai",
+                "data_inicio": "2026-08-03",
+                "data_termino": "2026-08-09",
+            },
+            {
+                "mesociclo": None,
+                "nome": "Semana 1 - Pai Nulo",
+                "data_inicio": "2026-08-03",
+                "data_termino": "2026-08-09",
+            },
+            {
+                "mesociclo": "",
+                "nome": "Semana 1 - Pai Vazio",
+                "data_inicio": "2026-08-03",
+                "data_termino": "2026-08-09",
+            },
+        ]
+
+        for payload in payloads_invalidos:
+            with self.subTest(mesociclo=payload.get("mesociclo", "<ausente>")):
+                serializer = MicrocicloSerializer(data=payload)
+                self.assertFalse(serializer.is_valid())
+                self.assertIn("mesociclo", serializer.errors)
+                self.assertTrue(len(serializer.errors["mesociclo"]) > 0)
+
+    def test_us07_unitario_model_impede_microciclo_sem_mesociclo_pai_rn04(self):
+        """RN04: Valida no modelo que um microciclo sem mesociclo pai falha na validação."""
+        microciclo = Microciclo(
+            nome="Semana 1 - Sem Mesociclo",
+            data_inicio=date(2026, 8, 3),
+            data_termino=date(2026, 8, 9),
+        )
+        with self.assertRaises(ValidationError) as ctx:
+            microciclo.clean_fields()
+        self.assertIn("mesociclo", ctx.exception.message_dict)
+
+    def test_us07_unitario_cenario3_rejeita_campos_obrigatorios_nao_preenchidos(self):
+        """Cenário 3 (Erro): Impede cadastro quando nome, início ou fim não são preenchidos."""
+        casos = [
+            ({}, ("nome", "data_inicio", "data_termino")),
+            (
+                {"nome": "", "data_inicio": None, "data_termino": ""},
+                ("nome", "data_inicio", "data_termino"),
+            ),
+            ({"nome": "   ", "data_inicio": "2026-08-03", "data_termino": "2026-08-09"}, ("nome",)),
+            ({"nome": "Semana 1", "data_termino": "2026-08-09"}, ("data_inicio",)),
+            ({"nome": "Semana 1", "data_inicio": "2026-08-03"}, ("data_termino",)),
+        ]
+
+        for payload, campos_esperados in casos:
+            with self.subTest(payload=payload):
+                serializer = MicrocicloSerializer(data=payload)
+                self.assertFalse(serializer.is_valid())
+                for campo in campos_esperados:
+                    self.assertIn(campo, serializer.errors)
+
+    def test_us07_unitario_rejeita_datas_fora_do_mesociclo_ou_invertidas_rn04(self):
+        """RN04: Impede cadastro com datas fora do mesociclo pai ou término < início."""
+        meso = self._mesociclo_ativo_em_memoria()
+
+        micro_fora = Microciclo(
+            mesociclo=meso,
+            nome="Semana Fora do Intervalo",
+            data_inicio=date(2026, 7, 25),
+            data_termino=date(2026, 9, 5),
+        )
+        with self.assertRaises(ValidationError) as ctx:
+            micro_fora.clean()
+        self.assertIn("data_inicio", ctx.exception.message_dict)
+        self.assertIn("data_termino", ctx.exception.message_dict)
+
+        casos_serializer = [
+            ("data_termino", date(2026, 8, 10), date(2026, 8, 3)),
+            ("data_inicio", date(2026, 7, 25), date(2026, 8, 9)),
+            ("data_termino", date(2026, 8, 25), date(2026, 9, 5)),
+        ]
+        for campo_erro, inicio, termino in casos_serializer:
+            with self.subTest(campo_erro=campo_erro, inicio=inicio, termino=termino):
+                with self.assertRaises(DRFValidationError) as ctx_ser:
+                    MicrocicloSerializer().validate(
+                        {
+                            "mesociclo": meso,
+                            "nome": "Semana Inválida",
+                            "data_inicio": inicio,
+                            "data_termino": termino,
+                        }
+                    )
+                self.assertIn(campo_erro, ctx_ser.exception.detail)
+
+
 class MicrocicloEdicaoUnitTests(SimpleTestCase):
     """Testes unitários puros (em memória) da US08 / RF08 (Editar microciclo)."""
 
@@ -814,6 +949,7 @@ class MicrocicloApiTests(UsuarioAprovadoMixin, TestCase):
         }
 
     def test_cadastra_microciclo_associado_ao_mesociclo(self):
+        """Cenário 1 (API): Salva microciclo com nome, datas e mesociclo pai válido."""
         response = self.client.post(
             self.list_url,
             self.dados_validos(),
@@ -822,8 +958,88 @@ class MicrocicloApiTests(UsuarioAprovadoMixin, TestCase):
 
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
         self.assertEqual(Microciclo.objects.count(), 1)
-        self.assertEqual(response.json()["mesociclo"], self.mesociclo.id)
-        self.assertEqual(response.json()["nome"], "Semana 1 - Aclimação")
+        body = response.json()
+        self.assertEqual(body["mesociclo"], self.mesociclo.id)
+        self.assertEqual(body["nome"], "Semana 1 - Aclimação")
+        self.assertEqual(body["data_inicio"], "2026-02-02")
+        self.assertEqual(body["data_termino"], "2026-02-08")
+
+    def test_us07_api_cenario2_impede_cadastro_sem_mesociclo_pai_rn04(self):
+        """Cenário 2 (Erro) / RN04 (API): Impede cadastro sem mesociclo pai válido."""
+        casos = [
+            {
+                "nome": "Semana sem pai",
+                "data_inicio": "2026-02-02",
+                "data_termino": "2026-02-08",
+            },
+            {
+                "mesociclo": None,
+                "nome": "Semana pai nulo",
+                "data_inicio": "2026-02-02",
+                "data_termino": "2026-02-08",
+            },
+            {
+                "mesociclo": 99999,
+                "nome": "Semana pai inexistente",
+                "data_inicio": "2026-02-02",
+                "data_termino": "2026-02-08",
+            },
+        ]
+
+        for payload in casos:
+            with self.subTest(mesociclo=payload.get("mesociclo", "<ausente>")):
+                response = self.client.post(
+                    self.list_url,
+                    payload,
+                    content_type="application/json",
+                )
+                self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+                self.assertIn("mesociclo", response.json())
+                self.assertEqual(Microciclo.objects.count(), 0)
+
+    def test_us07_api_cenario3_impede_cadastro_com_campos_obrigatorios_vazios(self):
+        """Cenário 3 (Erro) (API): Impede cadastro quando nome ou datas não são preenchidos."""
+        casos = [
+            ({"mesociclo": self.mesociclo.id, "nome": ""}, ("nome", "data_inicio", "data_termino")),
+            (
+                {
+                    "mesociclo": self.mesociclo.id,
+                    "nome": "",
+                    "data_inicio": "2026-02-02",
+                    "data_termino": "2026-02-08",
+                },
+                ("nome",),
+            ),
+            (
+                {
+                    "mesociclo": self.mesociclo.id,
+                    "nome": "Semana 1",
+                    "data_termino": "2026-02-08",
+                },
+                ("data_inicio",),
+            ),
+            (
+                {
+                    "mesociclo": self.mesociclo.id,
+                    "nome": "Semana 1",
+                    "data_inicio": "2026-02-02",
+                },
+                ("data_termino",),
+            ),
+        ]
+
+        for payload, campos_esperados in casos:
+            with self.subTest(payload=payload):
+                response = self.client.post(
+                    self.list_url,
+                    payload,
+                    content_type="application/json",
+                )
+                self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+                body = response.json()
+                for campo in campos_esperados:
+                    self.assertIn(campo, body)
+                self.assertEqual(Microciclo.objects.count(), 0)
 
     def test_lista_microciclos(self):
         Microciclo.objects.create(**{**self.dados_validos(), "mesociclo": self.mesociclo})
@@ -860,6 +1076,7 @@ class MicrocicloApiTests(UsuarioAprovadoMixin, TestCase):
 
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
         self.assertIn("data_termino", response.json())
+        self.assertEqual(Microciclo.objects.count(), 0)
 
     def test_rejeita_microciclo_com_data_termino_anterior_a_data_inicio(self):
         dados = self.dados_validos()
@@ -874,6 +1091,7 @@ class MicrocicloApiTests(UsuarioAprovadoMixin, TestCase):
 
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
         self.assertIn("data_termino", response.json())
+        self.assertEqual(Microciclo.objects.count(), 0)
 
     def test_rejeita_alteracao_do_mesociclo_associado(self):
         outro_meso = Mesociclo.objects.create(
