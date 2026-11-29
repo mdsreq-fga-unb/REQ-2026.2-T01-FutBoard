@@ -47,7 +47,7 @@ O cronograma está organizado em iterações semanais distribuídas pelas fases 
 <td>28/09<br>-<br>05/10</td>
 <td>RF35 a RF40 (Dashboard)<br><a href="../Requisitos-de-Software/#82-regras-de-negocio-rns">Regras de Negócio</a></td>
 <td><a href="../../atas-reunioes/reunioes-da-equipe/#reuniao-da-equipe-8">Análise de Feedback</a><br><a href="../../atas-reunioes/reunioes-da-equipe/#reuniao-da-equipe-9">Inspeção de Requisitos</a></td>
-<td>Finalizado (replanejado)</td>
+<td>Finalizado</td>
 </tr>
 
 <tr>
@@ -65,7 +65,7 @@ O cronograma está organizado em iterações semanais distribuídas pelas fases 
 <td>12/10<br>-<br>19/10</td>
 <td>Replanejamento do cronograma por US<br>Fluxo de navegação geral</td>
 <td><a href="../../atas-reunioes/reunioes-cliente/#reuniao-com-o-cliente-4">Validação Cliente</a><br></td>
-<td>Finalizado (replanejado)</td>
+<td>Finalizado</td>
 </tr>
 
 <tr>
@@ -135,3 +135,4 @@ O cronograma está organizado em iterações semanais distribuídas pelas fases 
 </table>
 </div>
 
+> **Observacao:** Todas as US sofreram atraso por dois motivos: a pendência de serem integradas na main e a falta de testes unitários. Todas as US que estavam pendentes foram replanejadas e finalizadas na Iteração 13. Os testes unitários e a integração à main podem ser verificados nos respectivos campos da parte de evidências por iteração.
