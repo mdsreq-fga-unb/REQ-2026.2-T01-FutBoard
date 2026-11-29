@@ -274,6 +274,117 @@ class MesocicloUnitTests(SimpleTestCase):
         self.assertIn("data_termino", ctx_ser.exception.detail)
 
 
+class MesocicloEdicaoUnitTests(SimpleTestCase):
+    """Testes unitários puros (em memória) da US05 / RF05 (Editar mesociclo)."""
+
+    def _macrociclo_em_memoria(self, macro_id=1, codigo="MC-01", nome="Temporada 2026.2"):
+        return Macrociclo(
+            id=macro_id,
+            codigo=codigo,
+            nome=nome,
+            data_inicio=date(2026, 8, 1),
+            data_termino=date(2026, 12, 20),
+        )
+
+    def _mesociclo_em_memoria(self, macro=None):
+        macro_pai = macro or self._macrociclo_em_memoria()
+        return Mesociclo(
+            id=10,
+            macrociclo=macro_pai,
+            nome="ME1 - Preparatório",
+            data_inicio=date(2026, 8, 1),
+            data_termino=date(2026, 8, 31),
+        )
+
+    def test_us05_unitario_cenario1_edita_nome_e_datas_mantendo_macrociclo_pai(self):
+        """Cenário 1: Edita nome e datas do mesociclo mantendo o vínculo ao macrociclo pai."""
+        macro = self._macrociclo_em_memoria()
+        mesociclo = self._mesociclo_em_memoria(macro)
+
+        serializer = MesocicloSerializer(
+            instance=mesociclo,
+            data={
+                "nome": "ME1 - Preparatório Atualizado",
+                "data_inicio": "2026-08-05",
+                "data_termino": "2026-09-10",
+            },
+            partial=True,
+        )
+        self.assertTrue(serializer.is_valid(), serializer.errors)
+        self.assertEqual(serializer.validated_data["nome"], "ME1 - Preparatório Atualizado")
+        self.assertEqual(serializer.validated_data["data_inicio"], date(2026, 8, 5))
+        self.assertEqual(serializer.validated_data["data_termino"], date(2026, 9, 10))
+
+        mesociclo.nome = serializer.validated_data["nome"]
+        mesociclo.data_inicio = serializer.validated_data["data_inicio"]
+        mesociclo.data_termino = serializer.validated_data["data_termino"]
+        mesociclo.clean()
+        self.assertEqual(mesociclo.macrociclo_id, macro.id)
+        self.assertEqual(
+            str(mesociclo),
+            "ME1 - Preparatório Atualizado (2026-08-05 - 2026-09-10)",
+        )
+
+    def test_us05_unitario_cenario2_impede_alterar_macrociclo_pai_rn04(self):
+        """Cenário 2 (Erro) / RN04: Impede trocar o macrociclo pai na edição."""
+        macro_original = self._macrociclo_em_memoria(macro_id=1, codigo="MC-01")
+        outro_macro = self._macrociclo_em_memoria(
+            macro_id=2,
+            codigo="MC-02",
+            nome="Temporada 2027.1",
+        )
+        mesociclo = self._mesociclo_em_memoria(macro_original)
+
+        with self.assertRaises(DRFValidationError) as ctx:
+            MesocicloSerializer(instance=mesociclo).validate({"macrociclo": outro_macro})
+        self.assertIn("macrociclo", ctx.exception.detail)
+
+    def test_us05_unitario_cenario2_impede_desvincular_macrociclo_com_nulo_ou_vazio_rn04(self):
+        """Cenário 2 (Erro) / RN04: Impede desvincular macrociclo pai com nulo ou vazio."""
+        mesociclo = self._mesociclo_em_memoria()
+
+        for valor in (None, ""):
+            with self.subTest(macrociclo=valor):
+                serializer = MesocicloSerializer(
+                    instance=mesociclo,
+                    data={"macrociclo": valor},
+                    partial=True,
+                )
+                self.assertFalse(serializer.is_valid())
+                self.assertIn("macrociclo", serializer.errors)
+
+    def test_us05_unitario_rejeita_edicao_com_datas_fora_do_macrociclo_ou_invertidas_rn04(self):
+        """RN04: Impede edição com datas fora do macrociclo pai ou término < início."""
+        mesociclo = self._mesociclo_em_memoria()
+
+        casos = [
+            ("data_inicio", {"data_inicio": "2026-07-15"}),
+            ("data_termino", {"data_termino": "2026-12-31"}),
+            ("data_termino", {"data_inicio": "2026-09-10", "data_termino": "2026-09-01"}),
+        ]
+
+        for campo_esperado, payload in casos:
+            with self.subTest(payload=payload):
+                serializer = MesocicloSerializer(
+                    instance=mesociclo,
+                    data=payload,
+                    partial=True,
+                )
+                self.assertFalse(serializer.is_valid())
+                self.assertIn(campo_esperado, serializer.errors)
+
+    def test_us05_unitario_rejeita_edicao_com_nome_vazio(self):
+        """Cenário 1/2: Impede salvar edição de mesociclo com nome vazio."""
+        mesociclo = self._mesociclo_em_memoria()
+        serializer = MesocicloSerializer(
+            instance=mesociclo,
+            data={"nome": ""},
+            partial=True,
+        )
+        self.assertFalse(serializer.is_valid())
+        self.assertIn("nome", serializer.errors)
+
+
 class MicrocicloEdicaoUnitTests(SimpleTestCase):
     """Testes unitários puros (em memória) da US08 / RF08 (Editar microciclo)."""
 
@@ -596,6 +707,85 @@ class MesocicloApiTests(UsuarioAprovadoMixin, TestCase):
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
         self.assertIn("data_termino", response.json())
         self.assertEqual(Mesociclo.objects.count(), 0)
+
+    def test_us05_api_cenario1_edita_nome_e_datas_mantendo_arvore_intacta(self):
+        """Cenário 1 (API): Atualiza nome/datas mantendo vínculo com pai e filhos intactos."""
+        mesociclo = Mesociclo.objects.create(
+            **{**self.dados_validos(), "macrociclo": self.macrociclo}
+        )
+        microciclo = Microciclo.objects.create(
+            mesociclo=mesociclo,
+            nome="Semana 1",
+            data_inicio="2026-02-05",
+            data_termino="2026-02-11",
+        )
+
+        response = self.client.patch(
+            f"{self.list_url}{mesociclo.id}/",
+            {
+                "nome": "Preparação Específica",
+                "data_inicio": "2026-02-02",
+                "data_termino": "2026-04-15",
+            },
+            content_type="application/json",
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        mesociclo.refresh_from_db()
+        microciclo.refresh_from_db()
+        self.assertEqual(mesociclo.nome, "Preparação Específica")
+        self.assertEqual(str(mesociclo.data_inicio), "2026-02-02")
+        self.assertEqual(str(mesociclo.data_termino), "2026-04-15")
+        self.assertEqual(mesociclo.macrociclo_id, self.macrociclo.id)
+        self.assertEqual(microciclo.mesociclo_id, mesociclo.id)
+
+    def test_us05_api_cenario2_impede_desvincular_ou_trocar_macrociclo_pai_rn04(self):
+        """Cenário 2 (Erro) / RN04 (API): Impede desvincular ou trocar o macrociclo pai."""
+        outro_macro = Macrociclo.objects.create(
+            nome="Temporada 2027",
+            data_inicio="2027-01-01",
+            data_termino="2027-12-31",
+        )
+        mesociclo = Mesociclo.objects.create(
+            **{**self.dados_validos(), "macrociclo": self.macrociclo}
+        )
+
+        for payload in (
+            {"macrociclo": outro_macro.id},
+            {"macrociclo": None},
+            {"macrociclo": ""},
+        ):
+            with self.subTest(payload=payload):
+                response = self.client.patch(
+                    f"{self.list_url}{mesociclo.id}/",
+                    payload,
+                    content_type="application/json",
+                )
+                self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+                self.assertIn("macrociclo", response.json())
+                mesociclo.refresh_from_db()
+                self.assertEqual(mesociclo.macrociclo_id, self.macrociclo.id)
+
+    def test_us05_api_rejeita_edicao_com_datas_invalidas_rn04(self):
+        """RN04 (API): Impede edição com término < início ou fora do macrociclo pai."""
+        mesociclo = Mesociclo.objects.create(
+            **{**self.dados_validos(), "macrociclo": self.macrociclo}
+        )
+
+        for payload in (
+            {"data_inicio": "2026-03-10", "data_termino": "2026-03-01"},
+            {"data_termino": "2027-01-15"},
+        ):
+            with self.subTest(payload=payload):
+                response = self.client.patch(
+                    f"{self.list_url}{mesociclo.id}/",
+                    payload,
+                    content_type="application/json",
+                )
+                self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+                self.assertIn("data_termino", response.json())
+                mesociclo.refresh_from_db()
+                self.assertEqual(str(mesociclo.data_termino), "2026-03-31")
 
 
 class MicrocicloApiTests(UsuarioAprovadoMixin, TestCase):
