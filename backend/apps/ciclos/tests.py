@@ -9,8 +9,76 @@ from django.urls import reverse
 from rest_framework import status
 from rest_framework.exceptions import ValidationError as DRFValidationError
 
+from apps.usuarios.test_utils import UsuarioAprovadoMixin
+
 from .models import Macrociclo, Mesociclo, Microciclo
-from .serializers import MesocicloSerializer
+from .serializers import MacrocicloSerializer, MesocicloSerializer
+
+
+class MacrocicloUnitTests(SimpleTestCase):
+    """Testes unitários puros (em memória) da US01 / RF01 (Cadastrar macrociclo)."""
+
+    def test_us01_unitario_representacao_str_macrociclo(self):
+        """Valida unitariamente a formatação textual (__str__) do Macrociclo."""
+        macro = Macrociclo(
+            codigo="MC-01",
+            nome="Temporada 2026.2 - Sub-17",
+            data_inicio=date(2026, 8, 3),
+            data_termino=date(2026, 12, 20),
+        )
+        self.assertEqual(str(macro), "MC-01 - Temporada 2026.2 - Sub-17")
+
+    def test_us01_unitario_clean_aceita_datas_validas(self):
+        """Valida unitariamente clean() do Macrociclo com datas válidas."""
+        macro = Macrociclo(
+            nome="Temporada 2026.2",
+            data_inicio=date(2026, 8, 3),
+            data_termino=date(2026, 12, 20),
+        )
+        macro.clean()
+
+    def test_us01_unitario_clean_rejeita_data_termino_anterior_a_data_inicio(self):
+        """Valida unitariamente que clean() falha se data_termino < data_inicio."""
+        macro = Macrociclo(
+            nome="Temporada Inválida",
+            data_inicio=date(2026, 12, 20),
+            data_termino=date(2026, 8, 3),
+        )
+        with self.assertRaises(ValidationError) as ctx:
+            macro.clean()
+        self.assertIn("data_termino", ctx.exception.message_dict)
+
+    def test_us01_unitario_serializer_valida_payload_cadastro(self):
+        """Valida unitariamente o MacrocicloSerializer com dados válidos."""
+        serializer = MacrocicloSerializer(
+            data={
+                "nome": "Temporada 2026.2 - Sub-17",
+                "data_inicio": "2026-08-03",
+                "data_termino": "2026-12-20",
+            }
+        )
+        self.assertTrue(serializer.is_valid(), serializer.errors)
+        self.assertEqual(serializer.validated_data["nome"], "Temporada 2026.2 - Sub-17")
+        self.assertEqual(serializer.validated_data["data_inicio"], date(2026, 8, 3))
+        self.assertEqual(serializer.validated_data["data_termino"], date(2026, 12, 20))
+
+    def test_us01_unitario_serializer_rejeita_datas_invertidas_e_campos_ausentes(self):
+        """Valida rejeições do MacrocicloSerializer para datas e campos obrigatórios."""
+        s_datas = MacrocicloSerializer(
+            data={
+                "nome": "Temporada 2026",
+                "data_inicio": "2026-12-20",
+                "data_termino": "2026-08-03",
+            }
+        )
+        self.assertFalse(s_datas.is_valid())
+        self.assertIn("data_termino", s_datas.errors)
+
+        s_vazio = MacrocicloSerializer(data={})
+        self.assertFalse(s_vazio.is_valid())
+        self.assertIn("nome", s_vazio.errors)
+        self.assertIn("data_inicio", s_vazio.errors)
+        self.assertIn("data_termino", s_vazio.errors)
 
 
 class MesocicloUnitTests(SimpleTestCase):
@@ -141,7 +209,7 @@ class CiclosInfraTests(TestCase):
         self.assertEqual(response.json()["status"], "healthy")
 
 
-class MacrocicloApiTests(TestCase):
+class MacrocicloApiTests(UsuarioAprovadoMixin, TestCase):
     """Valida o cadastro, a edição e as regras de macrociclos."""
 
     list_url = "/api/ciclos/macrociclos/"
@@ -198,10 +266,11 @@ class MacrocicloApiTests(TestCase):
         self.assertEqual(Macrociclo.objects.count(), 0)
 
 
-class MesocicloApiTests(TestCase):
+class MesocicloApiTests(UsuarioAprovadoMixin, TestCase):
     list_url = "/api/ciclos/mesociclos/"
 
     def setUp(self):
+        super().setUp()
         self.macrociclo = Macrociclo.objects.create(
             nome="Temporada 2026",
             data_inicio="2026-01-01",
@@ -311,10 +380,11 @@ class MesocicloApiTests(TestCase):
         self.assertEqual(Mesociclo.objects.count(), 0)
 
 
-class MicrocicloApiTests(TestCase):
+class MicrocicloApiTests(UsuarioAprovadoMixin, TestCase):
     list_url = "/api/ciclos/microciclos/"
 
     def setUp(self):
+        super().setUp()
         self.macrociclo = Macrociclo.objects.create(
             nome="Temporada 2026",
             data_inicio="2026-01-01",
