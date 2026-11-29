@@ -7,32 +7,6 @@ import GraficoBarrasHorizontaisAtividades from "../components/GraficoBarrasHoriz
 import GraficoBarrasFasesJogo from "../components/GraficoBarrasFasesJogo.jsx";
 import api from "../services/api.js";
 
-/**
- * Estrutura de referência / mock temporário para validação do gráfico de barras horizontais.
- * Representa o contrato esperado de cada item: { id, codigo, nome, minutos, execucoes }.
- * Pode ser ativado definindo `futboard_usar_mock_momentos = "true"` no localStorage.
- */
-const MOCK_ATIVIDADES_BARRAS_HORIZONTAIS = [
-  { id: "mock-1", codigo: "ATQ", nome: "Ataque", minutos: 20, execucoes: 1 },
-  { id: "mock-2", codigo: "TRD", nome: "Trans Def", minutos: 8, execucoes: 1 },
-  { id: "mock-3", codigo: "DEF", nome: "Defesa", minutos: 6, execucoes: 1 },
-  { id: "mock-4", codigo: "BP", nome: "Bola Parada", minutos: 5, execucoes: 1 },
-  { id: "mock-5", codigo: "TRO", nome: "Trans Of", minutos: 5, execucoes: 1 },
-];
-
-/**
- * Estrutura de referência / mock temporário para validação do gráfico de Fases de Jogo (US38 / RF38).
- * Representa o contrato esperado de cada item: { id, codigo, nome, minutos, execucoes }.
- * Pode ser ativado definindo `futboard_usar_mock_fases = "true"` no localStorage.
- */
-const MOCK_FASES_JOGO_BARRAS_HORIZONTAIS = [
-  { id: "mock-fase-1", codigo: "BP", nome: "Bola parada", minutos: 15, execucoes: 1 },
-  { id: "mock-fase-2", codigo: "1C", nome: "1º Construção", minutos: 8, execucoes: 1 },
-  { id: "mock-fase-3", codigo: "2C", nome: "2º Construção", minutos: 6, execucoes: 1 },
-  { id: "mock-fase-4", codigo: "CRI", nome: "Criação", minutos: 5, execucoes: 1 },
-  { id: "mock-fase-5", codigo: "FIN", nome: "Finalização", minutos: 5, execucoes: 1 },
-];
-
 const MAPA_MOMENTOS_EXIBICAO = {
   "Transição Defensiva": "Trans Def",
   "Transição Ofensiva": "Trans Of",
@@ -476,7 +450,6 @@ function calcularDadosBarrasHorizontaisLocais(
   }
 
   const agrupadoPorMomento = {};
-  const agrupadoPorAtividade = {};
 
   for (const sessao of sessoesFiltradas) {
     const atividades = Array.isArray(sessao?.atividades) ? sessao.atividades : [];
@@ -503,34 +476,10 @@ function calcularDadosBarrasHorizontaisLocais(
         agrupadoPorMomento[nomeMomento].minutos += tempo;
         agrupadoPorMomento[nomeMomento].execucoes += 1;
       }
-
-      const codigo = String(atv?.codigo || "").trim();
-      const nome = String(atv?.nome || atv?.atividade_ssp || "").trim();
-      const chave = codigo || nome || String(atv?.id || "");
-      if (!chave) continue;
-
-      const nomeExibicao =
-        atv?.atividade_ssp ||
-        (atv?.sigla_tipologia && nome ? `${atv.sigla_tipologia} | ${nome}` : nome || codigo);
-
-      if (!agrupadoPorAtividade[chave]) {
-        agrupadoPorAtividade[chave] = {
-          id: `atv-${chave}`,
-          codigo: codigo || chave,
-          nome: nomeExibicao,
-          minutos: 0,
-          execucoes: 0,
-        };
-      }
-      agrupadoPorAtividade[chave].minutos += tempo;
-      agrupadoPorAtividade[chave].execucoes += 1;
     }
   }
 
   let itens = Object.values(agrupadoPorMomento);
-  if (itens.length === 0) {
-    itens = Object.values(agrupadoPorAtividade);
-  }
 
   if (itens.length === 0 && Array.isArray(dadosApi) && dadosApi.length > 0) {
     itens = dadosApi
@@ -539,10 +488,9 @@ function calcularDadosBarrasHorizontaisLocais(
         codigo: item.codigo || "",
         nome:
           item.momento_jogo ||
-          item.atividade_ssp ||
           item.nome ||
           item.codigo ||
-          `Atividade ${idx + 1}`,
+          `Momento ${idx + 1}`,
         minutos: Number(item.minutos ?? item.tempo ?? 0) || 0,
         execucoes: Number(item.execucoes) || 1,
       }))
@@ -738,26 +686,9 @@ export default function DashboardPage({ onSelectNav }) {
         ]);
 
         if (montado) {
-          const macros =
-            Array.isArray(respMacro.data) && respMacro.data.length > 0
-              ? respMacro.data
-              : [{ id: 1, nome: "Temporada 2026" }];
-          const mesos =
-            Array.isArray(respMeso.data) && respMeso.data.length > 0
-              ? respMeso.data
-              : [{ id: 1, nome: "Mesociclo 01 - Preparação Física", macrociclo: 1 }];
-          const micros =
-            Array.isArray(respMicro.data) && respMicro.data.length > 0
-              ? respMicro.data
-              : [
-                  { id: 1, nome: "Microciclo 01", mesociclo: 1 },
-                  { id: 2, nome: "Microciclo 02", mesociclo: 1 },
-                  { id: 3, nome: "Microciclo 03", mesociclo: 1 },
-                ];
-
-          setMacrociclos(macros);
-          setMesociclos(mesos);
-          setMicrociclos(micros);
+          setMacrociclos(Array.isArray(respMacro.data) ? respMacro.data : []);
+          setMesociclos(Array.isArray(respMeso.data) ? respMeso.data : []);
+          setMicrociclos(Array.isArray(respMicro.data) ? respMicro.data : []);
         }
       } catch (err) {
         console.warn("Não foi possível carregar os ciclos para filtros:", err);
@@ -788,6 +719,7 @@ export default function DashboardPage({ onSelectNav }) {
     let dadosIndicadoresApi = null;
     let dadosAtividadesApi = null;
     let dadosEspacoApi = null;
+    let todasSessoesApi = [];
 
     const params = {};
     if (filtroMacro) params.macrociclo = filtroMacro;
@@ -797,10 +729,12 @@ export default function DashboardPage({ onSelectNav }) {
     if (filtroEspaco) params.dimensao_espaco = filtroEspaco;
 
     try {
-      const [respInd, respAtv, respEsp] = await Promise.all([
+      const [respInd, respAtv, respEsp, respSessoes, respAtvSessao] = await Promise.all([
         api.get("/treinos/indicadores/", { params }).catch(() => null),
         api.get("/treinos/atividades-treino/", { params }).catch(() => null),
         api.get("/treinos/espacos/", { params }).catch(() => null),
+        api.get("/treinos/sessoes/").catch(() => null),
+        api.get("/treinos/atividades-sessao/").catch(() => null),
       ]);
 
       if (respInd?.data && typeof respInd.data.numero_sessoes === "number") {
@@ -812,99 +746,87 @@ export default function DashboardPage({ onSelectNav }) {
       if (respEsp?.data && (Array.isArray(respEsp.data.categorias) || Array.isArray(respEsp.data.espacos))) {
         dadosEspacoApi = respEsp.data;
       }
+      if (Array.isArray(respSessoes?.data)) {
+        const atividadesPorSessao = new Map();
+        if (Array.isArray(respAtvSessao?.data)) {
+          respAtvSessao.data.forEach((atv) => {
+            const sId = atv.sessao;
+            if (!atividadesPorSessao.has(sId)) {
+              atividadesPorSessao.set(sId, []);
+            }
+            atividadesPorSessao.get(sId).push(atv);
+          });
+        }
+        todasSessoesApi = respSessoes.data.map((s) => ({
+          ...s,
+          atividades: atividadesPorSessao.get(s.id) || s.atividades || [],
+        }));
+      }
     } catch {
       // Backend offline no ambiente local
     } finally {
       setCarregando(false);
     }
 
-    // Atualiza indicadores (API ou cálculo local)
+    // Atualiza indicadores (API ou cálculo sobre sessões da API)
     if (dadosIndicadoresApi) {
       setIndicadores(dadosIndicadoresApi);
     } else {
-      try {
-        const salvas = localStorage.getItem("futboard_sessoes");
-        const todasSessoes = salvas ? JSON.parse(salvas) : [];
-        const calculados = calcularIndicadoresLocais(todasSessoes, {
+      setIndicadores(
+        calcularIndicadoresLocais(todasSessoesApi, {
           macrociclo: filtroMacro,
           mesociclo: filtroMeso,
           microciclo: filtroMicro,
           mes: filtroMes,
-        });
-        setIndicadores(calculados);
-      } catch {
-        setIndicadores(ESTADO_VAZIO_PADRAO);
-      }
+        })
+      );
     }
 
-    // Atualiza gráficos de atividades da US24 (API ou cálculo local)
+    // Atualiza gráficos de atividades da US24 (API ou cálculo sobre sessões da API)
     if (dadosAtividadesApi) {
       setDadosAtividades(dadosAtividadesApi);
     } else {
-      try {
-        const salvas = localStorage.getItem("futboard_sessoes");
-        const todasSessoes = salvas ? JSON.parse(salvas) : [];
-        const atvCalculadas = calcularInformacoesAtividadesLocais(todasSessoes, {
+      setDadosAtividades(
+        calcularInformacoesAtividadesLocais(todasSessoesApi, {
           macrociclo: filtroMacro,
           mesociclo: filtroMeso,
           microciclo: filtroMicro,
           mes: filtroMes,
-        });
-        setDadosAtividades(atvCalculadas);
-      } catch {
-        setDadosAtividades(ESTADO_VAZIO_ATIVIDADES);
-      }
+        })
+      );
     }
 
-    // Atualiza gráficos de espaço da US35 (API ou cálculo local)
+    // Atualiza gráficos de espaço da US35 (API ou cálculo sobre sessões da API)
     if (dadosEspacoApi) {
       setDadosEspaco(dadosEspacoApi);
     } else {
-      try {
-        const salvas = localStorage.getItem("futboard_sessoes");
-        const todasSessoes = salvas ? JSON.parse(salvas) : [];
-        const espacoCalculado = calcularInformacoesEspacoLocais(todasSessoes, {
+      setDadosEspaco(
+        calcularInformacoesEspacoLocais(todasSessoesApi, {
           macrociclo: filtroMacro,
           mesociclo: filtroMeso,
           microciclo: filtroMicro,
           mes: filtroMes,
           dimensao_espaco: filtroEspaco,
-        });
-        setDadosEspaco(espacoCalculado);
-      } catch {
-        setDadosEspaco(ESTADO_VAZIO_ESPACO);
-      }
+        })
+      );
     }
 
-    // [INTEGRAÇÃO FUTURA COM O BACKEND]
-    // Ponto preparado para receber os dados do gráfico de barras horizontais provenientes do banco de dados.
-    // Quando o backend disponibilizar a lista no payload da API, ela é utilizada diretamente;
-    // caso não haja informações para o período filtrado, aplica ESTADO_VAZIO_MOMENTOS_JOGO.
+    // [INTEGRAÇÃO COM O BACKEND - MOMENTOS DE JOGO (US36 / RF36)]
     try {
-      const salvas = localStorage.getItem("futboard_sessoes");
-      const todasSessoes = salvas ? JSON.parse(salvas) : [];
       const listaDaApi =
         dadosAtividadesApi?.por_momento_jogo ||
         dadosAtividadesApi?.momentos_jogo ||
-        dadosAtividadesApi?.atividades ||
         [];
 
-      const usarMockTemporario =
-        localStorage.getItem("futboard_usar_mock_momentos") === "true";
-
       const dadosHorizontaisCalculados = calcularDadosBarrasHorizontaisLocais(
-        todasSessoes,
+        todasSessoesApi,
         {
           macrociclo: filtroMacro,
           mesociclo: filtroMeso,
           microciclo: filtroMicro,
           mes: filtroMes,
         },
-        listaDaApi.length > 0
-          ? listaDaApi
-          : usarMockTemporario
-            ? MOCK_ATIVIDADES_BARRAS_HORIZONTAIS
-            : []
+        listaDaApi.length > 0 ? listaDaApi : []
       );
 
       setDadosMomentosJogo(dadosHorizontaisCalculados);
@@ -912,35 +834,22 @@ export default function DashboardPage({ onSelectNav }) {
       setDadosMomentosJogo(ESTADO_VAZIO_MOMENTOS_JOGO);
     }
 
-    // [INTEGRAÇÃO FUTURA COM O BACKEND - FASES DE JOGO (US38 / RF38)]
-    // Ponto preparado para receber os dados do gráfico de Fases de Jogo provenientes do banco de dados.
-    // Quando o backend disponibilizar a lista consolidada (ex: `por_fase_jogo` ou `fases_jogo`) no payload da API,
-    // ela é utilizada diretamente; enquanto isso, consolida os tempos das Fases de Jogo das sessões locais.
-    // Caso não existam Fases de Jogo registradas no período filtrado, aplica ESTADO_VAZIO_FASES_JOGO.
+    // [INTEGRAÇÃO COM O BACKEND - FASES DE JOGO (US38 / RF38)]
     try {
-      const salvas = localStorage.getItem("futboard_sessoes");
-      const todasSessoes = salvas ? JSON.parse(salvas) : [];
       const listaFasesDaApi =
         dadosAtividadesApi?.por_fase_jogo ||
         dadosAtividadesApi?.fases_jogo ||
         [];
 
-      const usarMockFasesTemporario =
-        localStorage.getItem("futboard_usar_mock_fases") === "true";
-
       const dadosFasesCalculados = calcularDadosFasesJogoLocais(
-        todasSessoes,
+        todasSessoesApi,
         {
           macrociclo: filtroMacro,
           mesociclo: filtroMeso,
           microciclo: filtroMicro,
           mes: filtroMes,
         },
-        listaFasesDaApi.length > 0
-          ? listaFasesDaApi
-          : usarMockFasesTemporario
-            ? MOCK_FASES_JOGO_BARRAS_HORIZONTAIS
-            : []
+        listaFasesDaApi.length > 0 ? listaFasesDaApi : []
       );
 
       setDadosFasesJogo(dadosFasesCalculados);

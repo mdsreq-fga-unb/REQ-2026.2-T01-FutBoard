@@ -30,74 +30,6 @@ const MESES_ANO = [
 ];
 
 /**
- * Dados temporários de referência para validação visual opcional (Seção 6).
- * Só são utilizados se a flag `futboard_usar_mock_relatorio === "true"` estiver ativa no localStorage
- * e a sessão selecionada não possuir atividades cadastradas.
- */
-const MOCK_ATIVIDADES_VALIDACAO_RELATORIO = [
-  {
-    id: "mock-atv-1",
-    ordem: 1,
-    codigo: "RD1",
-    nome: "Rondo de Pressão",
-    atividade_ssp: "RD | Rondo de Pressão",
-    tipologia: "Rondo",
-    sigla_tipologia: "RD",
-    tipo_ssp: "Especial",
-    tempo: 15,
-    comprimento: 20,
-    largura: 20,
-    numero_jogadores: 8,
-    area_por_jogador: 50,
-    dimensao_espaco: "Pequeno",
-    momentos_jogo: ["Ataque", "Transição Defensiva"],
-    fases_jogo: ["1ª Construção", "Criação"],
-    atributos_tecnicos: ["Passe Curto", "Domínio Orientado"],
-    comportamentos: ["Pressão Pós-Perda", "Apoio Curto"],
-  },
-  {
-    id: "mock-atv-2",
-    ordem: 2,
-    codigo: "JS1",
-    nome: "Jogo Setorial Cri / Fin",
-    atividade_ssp: "JS | Cri / Fin",
-    tipologia: "Jogo Setorial",
-    sigla_tipologia: "JS",
-    tipo_ssp: "Dirigido",
-    tempo: 25,
-    comprimento: 45,
-    largura: 35,
-    numero_jogadores: 10,
-    area_por_jogador: 157.5,
-    dimensao_espaco: "Médio",
-    momentos_jogo: ["Ataque", "Transição Ofensiva"],
-    fases_jogo: ["2ª Construção", "Criação", "Finalização"],
-    atributos_tecnicos: ["Finalização", "Passe Vertical"],
-    comportamentos: ["Infiltração", "Amplitude Ofensiva"],
-  },
-  {
-    id: "mock-atv-3",
-    ordem: 3,
-    codigo: "CF1",
-    nome: "Confronto Coletivo",
-    atividade_ssp: "CF | Confronto Coletivo",
-    tipologia: "Confrontos",
-    sigla_tipologia: "CF",
-    tipo_ssp: "Competitivo",
-    tempo: 20,
-    comprimento: 70,
-    largura: 50,
-    numero_jogadores: 14,
-    area_por_jogador: 250,
-    dimensao_espaco: "Grande",
-    momentos_jogo: ["Defesa", "Bola Parada"],
-    fases_jogo: ["Bola Parada", "Finalização"],
-    atributos_tecnicos: ["Cabeceio", "Desarme"],
-    comportamentos: ["Compactação Defensiva", "CoordLinDef"],
-  },
-];
-
-/**
  * Formata uma data ISO (YYYY-MM-DD) para DD/MM/YYYY.
  * Retorna "Não informado" caso a data não esteja disponível.
  */
@@ -806,38 +738,6 @@ export async function montarDadosRelatorioSessao(
     }
   }
 
-  // Também verifica o localStorage da sessão específica caso atividadesSessao ainda esteja vazia
-  if (atividadesSessao.length === 0) {
-    try {
-      const salvas = localStorage.getItem("futboard_sessoes");
-      if (salvas) {
-        const listaSalva = JSON.parse(salvas);
-        const sessaoSalva = Array.isArray(listaSalva)
-          ? listaSalva.find((s) => String(s?.id) === String(sessao.id))
-          : null;
-        if (Array.isArray(sessaoSalva?.atividades) && sessaoSalva.atividades.length > 0) {
-          atividadesSessao = sessaoSalva.atividades;
-        }
-      }
-    } catch {
-      // Ignora erro de leitura do localStorage
-    }
-  }
-
-  // Flag opcional de validação visual (desativada por padrão para não exibir dados fictícios em sessões reais)
-  let usandoMockValidacao = false;
-  try {
-    if (
-      atividadesSessao.length === 0 &&
-      localStorage.getItem("futboard_usar_mock_relatorio") === "true"
-    ) {
-      atividadesSessao = MOCK_ATIVIDADES_VALIDACAO_RELATORIO;
-      usandoMockValidacao = true;
-    }
-  } catch {
-    usandoMockValidacao = false;
-  }
-
   // Ordena as atividades da sessão por ordem crescente
   const atividadesOrdenadas = [...atividadesSessao].sort((a, b) => {
     const ordemA = Number(a?.ordem) || 999;
@@ -974,7 +874,6 @@ export async function montarDadosRelatorioSessao(
   return {
     nomeArquivo: gerarNomeArquivoPdfSessao(sessao),
     geradoEm: dataHoraGeracao,
-    usandoMockValidacao,
     sessao: {
       id: sessao.id,
       codigo: codigoSessao,

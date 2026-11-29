@@ -7,83 +7,11 @@ import api from "../services/api.js";
 import { montarDadosRelatorioSessao } from "../services/relatorioSessaoService.js";
 import { gerarEBaixarPdfSessao } from "../services/geradorPdfSessao.js";
 
-const MACROCICLOS_DEMO_PDF = [
-  {
-    id: 1,
-    codigo: "MC-01",
-    nome: "Temporada 2026",
-    data_inicio: "2026-01-01",
-    data_termino: "2026-12-31",
-  },
-];
-
-const MESOCICLOS_DEMO_PDF = [
-  {
-    id: 1,
-    nome: "Mesociclo 01 - Preparação Física",
-    data_inicio: "2026-10-01",
-    data_termino: "2026-11-30",
-    macrociclo: 1,
-  },
-];
-
-const MICROCICLOS_DEMO_PDF = [
-  {
-    id: 1,
-    nome: "Microciclo 01",
-    data_inicio: "2026-10-18",
-    data_termino: "2026-10-24",
-    mesociclo: 1,
-    mesocicloNome: "Mesociclo 01 - Preparação Física",
-    mesocicloDataInicio: "2026-10-01",
-    mesocicloDataTermino: "2026-11-30",
-    macrociclo: 1,
-    macrocicloNome: "Temporada 2026",
-    macrocicloDataInicio: "2026-01-01",
-    macrocicloDataTermino: "2026-12-31",
-  },
-  {
-    id: 2,
-    nome: "Microciclo 02",
-    data_inicio: "2026-10-25",
-    data_termino: "2026-10-31",
-    mesociclo: 1,
-    mesocicloNome: "Mesociclo 01 - Preparação Física",
-    mesocicloDataInicio: "2026-10-01",
-    mesocicloDataTermino: "2026-11-30",
-    macrociclo: 1,
-    macrocicloNome: "Temporada 2026",
-    macrocicloDataInicio: "2026-01-01",
-    macrocicloDataTermino: "2026-12-31",
-  },
-  {
-    id: 3,
-    nome: "Microciclo 03",
-    data_inicio: "2026-11-01",
-    data_termino: "2026-11-07",
-    mesociclo: 1,
-    mesocicloNome: "Mesociclo 01 - Preparação Física",
-    mesocicloDataInicio: "2026-10-01",
-    mesocicloDataTermino: "2026-11-30",
-    macrociclo: 1,
-    macrocicloNome: "Temporada 2026",
-    macrocicloDataInicio: "2026-01-01",
-    macrocicloDataTermino: "2026-12-31",
-  },
-];
-
 export default function SessoesPage({ onSelectNav }) {
-  const [sessoes, setSessoes] = useState(() => {
-    try {
-      const salvas = localStorage.getItem("futboard_sessoes");
-      return salvas ? JSON.parse(salvas) : [];
-    } catch {
-      return [];
-    }
-  });
-  const [microciclos, setMicrociclos] = useState(MICROCICLOS_DEMO_PDF);
-  const [mesociclos, setMesociclos] = useState(MESOCICLOS_DEMO_PDF);
-  const [macrociclos, setMacrociclos] = useState(MACROCICLOS_DEMO_PDF);
+  const [sessoes, setSessoes] = useState([]);
+  const [microciclos, setMicrociclos] = useState([]);
+  const [mesociclos, setMesociclos] = useState([]);
+  const [macrociclos, setMacrociclos] = useState([]);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Controle do Modal de Cadastro e Edição
@@ -95,7 +23,7 @@ export default function SessoesPage({ onSelectNav }) {
   const [gerandoPdfId, setGerandoPdfId] = useState(null);
   const [relatorioAtivo, setRelatorioAtivo] = useState(null);
 
-  // Busca sessões da API caso esteja ativa
+  // Busca sessões da API
   useEffect(() => {
     const carregarSessoesApi = async () => {
       try {
@@ -103,7 +31,7 @@ export default function SessoesPage({ onSelectNav }) {
           api.get("/treinos/sessoes/"),
           api.get("/treinos/atividades-sessao/").catch(() => ({ data: [] })),
         ]);
-        if (Array.isArray(respSessoes.data) && respSessoes.data.length > 0) {
+        if (Array.isArray(respSessoes.data)) {
           const atividadesPorSessao = new Map();
           if (Array.isArray(respAtividades.data)) {
             respAtividades.data.forEach((atv) => {
@@ -122,20 +50,9 @@ export default function SessoesPage({ onSelectNav }) {
           }));
 
           setSessoes(sessoesFormatadas);
-          try {
-            localStorage.setItem(
-              "futboard_sessoes",
-              JSON.stringify(sessoesFormatadas),
-            );
-          } catch (errLocal) {
-            console.warn(
-              "Não foi possível salvar sessões no localStorage:",
-              errLocal,
-            );
-          }
         }
       } catch (errApi) {
-        console.warn("API de sessões offline, utilizando dados locais:", errApi);
+        console.warn("Não foi possível carregar as sessões da API:", errApi);
       }
     };
     carregarSessoesApi();
@@ -150,14 +67,14 @@ export default function SessoesPage({ onSelectNav }) {
           api.get("/ciclos/macrociclos/").catch(() => ({ data: [] })),
         ]);
 
-        if (Array.isArray(respMeso.data) && respMeso.data.length > 0) {
+        if (Array.isArray(respMeso.data)) {
           setMesociclos(respMeso.data);
         }
-        if (Array.isArray(respMacro.data) && respMacro.data.length > 0) {
+        if (Array.isArray(respMacro.data)) {
           setMacrociclos(respMacro.data);
         }
 
-        if (Array.isArray(respMicro.data) && respMicro.data.length > 0) {
+        if (Array.isArray(respMicro.data)) {
           const mesoMap = new Map();
           if (Array.isArray(respMeso.data)) {
             respMeso.data.forEach((meso) => mesoMap.set(Number(meso.id), meso));
@@ -203,7 +120,7 @@ export default function SessoesPage({ onSelectNav }) {
           setMicrociclos(formatados);
         }
       } catch {
-        // Mantém os microciclos de demonstração caso a API não esteja ativa
+        // Falha ao carregar ciclos
       }
     };
 
@@ -308,11 +225,6 @@ export default function SessoesPage({ onSelectNav }) {
         item.id === editId ? { ...item, ...dadosAtualizados } : item,
       );
       setSessoes(novasSessoes);
-      try {
-        localStorage.setItem("futboard_sessoes", JSON.stringify(novasSessoes));
-      } catch (errLocal) {
-        console.warn("Não foi possível persistir no localStorage:", errLocal);
-      }
       dispararToast("Sessão atualizada com sucesso.");
     } else {
       let novaSessao = null;
@@ -384,11 +296,6 @@ export default function SessoesPage({ onSelectNav }) {
 
       const novasSessoes = [...sessoes, novaSessao];
       setSessoes(novasSessoes);
-      try {
-        localStorage.setItem("futboard_sessoes", JSON.stringify(novasSessoes));
-      } catch (errLocal) {
-        console.warn("Não foi possível persistir no localStorage:", errLocal);
-      }
       dispararToast("Sessão cadastrada com sucesso.");
     }
 

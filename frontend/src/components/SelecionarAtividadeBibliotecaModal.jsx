@@ -15,77 +15,6 @@ const TIPOLOGIAS_SIGLAS = {
   "Jogo de Bola Parada": "JBP",
 };
 
-const ATIVIDADES_BIBLIOTECA_MOCK = [
-  {
-    id: 101,
-    codigo: "JR1",
-    nome: "Transição e Finalização Rápida",
-    tipologia: "Jogo Setorial",
-    sigla_tipologia: "JR",
-    tipo_ssp: "Dirigido",
-    comprimento: 30,
-    largura: 25,
-    numero_jogadores: 8,
-    area_por_jogador: 93.75,
-    dimensao_espaco: "Pequeno",
-    momentos_jogo: ["Ataque"],
-    fases_jogo: ["Criação", "Finalização"],
-    comportamentos: ["CoordLinDef"],
-    atributos_tecnicos: ["DomOrient"],
-  },
-  {
-    id: 102,
-    codigo: "JS3",
-    nome: "Critica",
-    tipologia: "Jogo Setorial",
-    sigla_tipologia: "JS",
-    tipo_ssp: "Especial",
-    comprimento: 28,
-    largura: 24,
-    numero_jogadores: 6,
-    area_por_jogador: 112,
-    dimensao_espaco: "Médio",
-    momentos_jogo: ["Ataque"],
-    fases_jogo: ["Criação"],
-    comportamentos: [],
-    atributos_tecnicos: [],
-  },
-  {
-    id: 103,
-    codigo: "JS2",
-    nome: "Cri",
-    tipologia: "Jogo Condicionante",
-    sigla_tipologia: "JC",
-    tipo_ssp: "Competitivo",
-    comprimento: 40,
-    largura: 30,
-    numero_jogadores: 10,
-    area_por_jogador: 120,
-    dimensao_espaco: "Médio",
-    momentos_jogo: ["Ataque"],
-    fases_jogo: ["Finalização"],
-    comportamentos: [],
-    atributos_tecnicos: [],
-  },
-  {
-    id: 104,
-    codigo: "JS1",
-    nome: "JS | Cri / Fin",
-    tipologia: "Jogo Setorial",
-    sigla_tipologia: "JS",
-    tipo_ssp: "Dirigido",
-    comprimento: 24,
-    largura: 25,
-    numero_jogadores: 6,
-    area_por_jogador: 100,
-    dimensao_espaco: "Pequeno",
-    momentos_jogo: ["Ataque"],
-    fases_jogo: ["Criação"],
-    comportamentos: [],
-    atributos_tecnicos: [],
-  },
-];
-
 function montarSubtituloAtividade(atividade) {
   const sigla =
     atividade.sigla_tipologia ||
@@ -124,13 +53,11 @@ export default function SelecionarAtividadeBibliotecaModal({
       setCarregando(true);
       try {
         const resposta = await api.get("/treinos/biblioteca/");
-        if (Array.isArray(resposta.data) && resposta.data.length > 0) {
-          setAtividadesBiblioteca(resposta.data);
-        } else {
-          setAtividadesBiblioteca(ATIVIDADES_BIBLIOTECA_MOCK);
-        }
+        setAtividadesBiblioteca(
+          Array.isArray(resposta.data) ? resposta.data : [],
+        );
       } catch {
-        setAtividadesBiblioteca(ATIVIDADES_BIBLIOTECA_MOCK);
+        setAtividadesBiblioteca([]);
       } finally {
         setCarregando(false);
       }
