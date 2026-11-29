@@ -1,13 +1,12 @@
 """Modelos de sessões e treinos."""
 
 import re
+import unicodedata
 
 from django.core.exceptions import ValidationError
 from django.core.validators import MinValueValidator
-from django.db import models
+from django.db import models, transaction
 from django.db.models import Max
-import unicodedata
-
 
 from apps.ciclos.models import Microciclo
 
@@ -152,8 +151,86 @@ class ComportamentoTatico(models.Model):
         )
 
     def save(self, *args, **kwargs):
+        anterior = None
+        if self.pk is not None:
+            anterior = (
+                ComportamentoTatico.objects.filter(pk=self.pk)
+                .values("nome", "nome_normalizado")
+                .first()
+            )
+
         self.full_clean()
-        return super().save(*args, **kwargs)
+        with transaction.atomic():
+            resultado = super().save(*args, **kwargs)
+            if anterior and anterior["nome"] != self.nome:
+                propagar_renomeacao_comportamento_tatico(
+                    anterior["nome_normalizado"],
+                    self.nome,
+                )
+        return resultado
+
+
+def substituir_nome_comportamento_em_lista(comportamentos, chave_antiga, novo_nome):
+    """US11: Substitui o nome antigo pelo novo em uma lista de comportamentos sem duplicar."""
+    if not isinstance(comportamentos, list) or not comportamentos:
+        return comportamentos, False
+
+    alterado = False
+    nova_lista = []
+    chaves_vistas = set()
+
+    for item in comportamentos:
+        texto = " ".join(str(item or "").split())
+        if not texto:
+            continue
+
+        chave_item = normalizar_nome_comportamento(texto)
+        if chave_item == chave_antiga:
+            valor_final = novo_nome
+            if texto != novo_nome:
+                alterado = True
+        else:
+            valor_final = texto
+
+        chave_final = normalizar_nome_comportamento(valor_final)
+        if chave_final not in chaves_vistas:
+            chaves_vistas.add(chave_final)
+            nova_lista.append(valor_final)
+        else:
+            alterado = True
+
+    return nova_lista, alterado
+
+
+def propagar_renomeacao_comportamento_tatico(chave_antiga, novo_nome):
+    """US11: Propaga o novo nome do comportamento tático para atividades já salvas."""
+    bibliotecas_alteradas = []
+    for atividade in AtividadeBiblioteca.objects.only("id", "comportamentos"):
+        nova_lista, alterado = substituir_nome_comportamento_em_lista(
+            atividade.comportamentos,
+            chave_antiga,
+            novo_nome,
+        )
+        if alterado:
+            atividade.comportamentos = nova_lista
+            bibliotecas_alteradas.append(atividade)
+
+    if bibliotecas_alteradas:
+        AtividadeBiblioteca.objects.bulk_update(bibliotecas_alteradas, ["comportamentos"])
+
+    sessoes_alteradas = []
+    for atividade in AtividadeSessao.objects.only("id", "comportamentos"):
+        nova_lista, alterado = substituir_nome_comportamento_em_lista(
+            atividade.comportamentos,
+            chave_antiga,
+            novo_nome,
+        )
+        if alterado:
+            atividade.comportamentos = nova_lista
+            sessoes_alteradas.append(atividade)
+
+    if sessoes_alteradas:
+        AtividadeSessao.objects.bulk_update(sessoes_alteradas, ["comportamentos"])
 
 
 def sincronizar_comportamentos_taticos(nomes):

@@ -25,6 +25,7 @@ from .models import (
     identificador_atividade_distinta,
     normalizar_dimensao_espaco,
     normalizar_nome_comportamento,
+    substituir_nome_comportamento_em_lista,
 )
 from .serializers import (
     AtividadeBibliotecaSerializer,
@@ -262,6 +263,159 @@ class ComportamentoTaticoCadastroUnitTests(SimpleTestCase):
         self.assertEqual(atividade_sessao.comportamentos, ["Ofensivo"])
 
 
+class ComportamentoTaticoEdicaoUnitTests(SimpleTestCase):
+    """Testes unitários puros (em memória) da US11 / RF11 (Editar comportamento tático)."""
+
+    def test_us11_unitario_cenario1_serializer_valida_edicao_mantendo_id_inalterado(self):
+        """Cenário 1 / Propagação: Valida edição do nome mantendo o ID de referência intacto."""
+        comportamento = ComportamentoTatico(id=12, nome="Amplitude")
+
+        with patch.object(ComportamentoTatico.objects, "filter") as mock_filter:
+            mock_exclude = mock_filter.return_value.exclude
+            mock_exclude.return_value.exists.return_value = False
+
+            serializer = ComportamentoTaticoSerializer(
+                instance=comportamento,
+                data={"id": 999, "nome": "  Amplitude   Ofensiva  "},
+                partial=True,
+            )
+            self.assertTrue(serializer.is_valid(), serializer.errors)
+            self.assertEqual(serializer.validated_data["nome"], "Amplitude Ofensiva")
+            self.assertNotIn("id", serializer.validated_data)
+            mock_filter.assert_called_once_with(nome_normalizado="amplitude ofensiva")
+            mock_exclude.assert_called_once_with(pk=12)
+
+        comportamento.nome = serializer.validated_data["nome"]
+        comportamento.clean()
+        self.assertEqual(comportamento.id, 12)
+        self.assertEqual(comportamento.nome, "Amplitude Ofensiva")
+        self.assertEqual(comportamento.nome_normalizado, "amplitude ofensiva")
+        self.assertEqual(str(comportamento), "Amplitude Ofensiva")
+
+    def test_us11_unitario_cenario1_permite_corrigir_acentuacao_e_caixa_do_proprio_registro(self):
+        """Cenário 1: Permite corrigir acentuação/caixa do próprio comportamento sem falso erro."""
+        comportamento = ComportamentoTatico(id=15, nome="reacao pos-perda")
+
+        with patch.object(ComportamentoTatico.objects, "filter") as mock_filter:
+            mock_exclude = mock_filter.return_value.exclude
+            mock_exclude.return_value.exists.return_value = False
+
+            serializer = ComportamentoTaticoSerializer(
+                instance=comportamento,
+                data={"nome": "Reação Pós-Perda"},
+                partial=True,
+            )
+            self.assertTrue(serializer.is_valid(), serializer.errors)
+            self.assertEqual(serializer.validated_data["nome"], "Reação Pós-Perda")
+            mock_filter.assert_called_once_with(nome_normalizado="reacao pos-perda")
+            mock_exclude.assert_called_once_with(pk=15)
+
+    def test_us11_unitario_cenario1_propaga_renomeacao_na_lista_de_atividades(self):
+        """Cenário 1 / Propagação: Atualiza o comportamento nas listas preservando ordem."""
+        atualizada, alterado = substituir_nome_comportamento_em_lista(
+            ["Cobertura", "Amplitude", "Balanço Defensivo"],
+            "amplitude",
+            "Amplitude Ofensiva",
+        )
+        self.assertTrue(alterado)
+        self.assertEqual(
+            atualizada,
+            ["Cobertura", "Amplitude Ofensiva", "Balanço Defensivo"],
+        )
+
+        sem_duplicata, alterado_dup = substituir_nome_comportamento_em_lista(
+            ["Amplitude", "Amplitude Ofensiva"],
+            "amplitude",
+            "Amplitude Ofensiva",
+        )
+        self.assertTrue(alterado_dup)
+        self.assertEqual(sem_duplicata, ["Amplitude Ofensiva"])
+
+        inalterada, alterado_nao = substituir_nome_comportamento_em_lista(
+            ["Cobertura", "Compactação"],
+            "amplitude",
+            "Amplitude Ofensiva",
+        )
+        self.assertFalse(alterado_nao)
+        self.assertEqual(inalterada, ["Cobertura", "Compactação"])
+
+    def test_us11_unitario_propagacao_mantem_atividades_em_memoria_validas(self):
+        """Propagação de Referência: Atividades dependentes permanecem válidas após renomeação."""
+        biblioteca = AtividadeBiblioteca(
+            nome="Posse 5x5",
+            tipologia="Jogo de Posse",
+            tipo_ssp="Especial",
+            comportamentos=["reacao pos-perda", "Cobertura"],
+        )
+        sessao_atv = AtividadeSessao(
+            nome="Posse 5x5",
+            tipologia="Jogo de Posse",
+            tipo_ssp="Especial",
+            ordem=1,
+            tempo=15,
+            comportamentos=["REACAO POS-PERDA"],
+        )
+
+        biblioteca.comportamentos, alt_bib = substituir_nome_comportamento_em_lista(
+            biblioteca.comportamentos,
+            "reacao pos-perda",
+            "Reação Pós-Perda",
+        )
+        sessao_atv.comportamentos, alt_ses = substituir_nome_comportamento_em_lista(
+            sessao_atv.comportamentos,
+            "reacao pos-perda",
+            "Reação Pós-Perda",
+        )
+
+        biblioteca.clean()
+        sessao_atv.clean()
+        self.assertTrue(alt_bib)
+        self.assertTrue(alt_ses)
+        self.assertEqual(biblioteca.comportamentos, ["Reação Pós-Perda", "Cobertura"])
+        self.assertEqual(sessao_atv.comportamentos, ["Reação Pós-Perda"])
+
+    def test_us11_unitario_rejeita_edicao_com_nome_duplicado_de_outro_comportamento(self):
+        """Integridade do catálogo: Impede renomear para o nome de outro comportamento."""
+        comportamento = ComportamentoTatico(id=12, nome="Amplitude")
+
+        with patch.object(ComportamentoTatico.objects, "filter") as mock_filter:
+            mock_exclude = mock_filter.return_value.exclude
+            mock_exclude.return_value.exists.return_value = True
+
+            for nome_duplicado in ("Cobertura", "  cobertura  ", "COBERTURA"):
+                with self.subTest(nome=nome_duplicado):
+                    serializer = ComportamentoTaticoSerializer(
+                        instance=comportamento,
+                        data={"nome": nome_duplicado},
+                        partial=True,
+                    )
+                    self.assertFalse(serializer.is_valid())
+                    self.assertIn("nome", serializer.errors)
+                    self.assertIn(
+                        "Já existe um comportamento tático com esse nome.",
+                        str(serializer.errors["nome"]),
+                    )
+
+    def test_us11_unitario_rejeita_edicao_com_nome_vazio_ou_espacos(self):
+        """Cenário 1: Impede salvar edição de comportamento tático sem nome válido."""
+        comportamento = ComportamentoTatico(id=12, nome="Amplitude")
+
+        for nome_invalido in ("", "   "):
+            with self.subTest(nome=nome_invalido):
+                serializer = ComportamentoTaticoSerializer(
+                    instance=comportamento,
+                    data={"nome": nome_invalido},
+                    partial=True,
+                )
+                self.assertFalse(serializer.is_valid())
+                self.assertIn("nome", serializer.errors)
+
+                copia = ComportamentoTatico(id=12, nome=nome_invalido)
+                with self.assertRaises(ValidationError) as ctx:
+                    copia.clean()
+                self.assertIn("nome", ctx.exception.message_dict)
+
+
 class ComportamentoTaticoAPITest(UsuarioAprovadoMixin, APITestCase):
 
     url = "/api/treinos/comportamentos/"
@@ -416,6 +570,126 @@ class ComportamentoTaticoAPITest(UsuarioAprovadoMixin, APITestCase):
                 )
 
         self.assertEqual(ComportamentoTatico.objects.count(), 1)
+
+    def test_us11_api_cenario1_edita_comportamento_e_propaga_para_atividades_salvas(self):
+        """Cenário 1 / Propagação (API): Renomear no catálogo atualiza atividades dependentes."""
+        comportamento = ComportamentoTatico.objects.create(nome="Amplitude")
+        ComportamentoTatico.objects.create(nome="Cobertura")
+
+        atv_biblioteca = AtividadeBiblioteca.objects.create(
+            nome="Jogo Posicional",
+            tipologia="Jogo de Posse",
+            tipo_ssp="Especial",
+            comportamentos=["Amplitude", "Cobertura"],
+        )
+        atv_outra = AtividadeBiblioteca.objects.create(
+            nome="Rondo Defensivo",
+            tipologia="Rondo",
+            tipo_ssp="Especial",
+            comportamentos=["Cobertura"],
+        )
+
+        macro = Macrociclo.objects.create(
+            nome="Temporada 2026",
+            data_inicio="2026-01-01",
+            data_termino="2026-12-31",
+        )
+        meso = Mesociclo.objects.create(
+            macrociclo=macro,
+            nome="ME1",
+            data_inicio="2026-02-01",
+            data_termino="2026-03-31",
+        )
+        micro = Microciclo.objects.create(
+            mesociclo=meso,
+            nome="MC1",
+            data_inicio="2026-02-02",
+            data_termino="2026-02-08",
+        )
+        sessao = Sessao.objects.create(
+            microciclo=micro,
+            nome="Sessão 01",
+            data="2026-02-04",
+        )
+        atv_sessao = AtividadeSessao.objects.create(
+            sessao=sessao,
+            atividade_biblioteca=atv_biblioteca,
+            nome="Jogo Posicional",
+            tipologia="Jogo de Posse",
+            tipo_ssp="Especial",
+            ordem=1,
+            tempo=20,
+            comportamentos=["Amplitude"],
+        )
+
+        response = self.client.patch(
+            f"{self.url}{comportamento.id}/",
+            {"nome": "Amplitude Ofensiva"},
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.json()["id"], comportamento.id)
+        self.assertEqual(response.json()["nome"], "Amplitude Ofensiva")
+
+        atv_biblioteca.refresh_from_db()
+        atv_outra.refresh_from_db()
+        atv_sessao.refresh_from_db()
+        self.assertEqual(atv_biblioteca.comportamentos, ["Amplitude Ofensiva", "Cobertura"])
+        self.assertEqual(atv_sessao.comportamentos, ["Amplitude Ofensiva"])
+        self.assertEqual(atv_outra.comportamentos, ["Cobertura"])
+
+        resp_bib = self.client.get(f"/api/treinos/biblioteca/{atv_biblioteca.id}/")
+        resp_ses = self.client.get(f"/api/treinos/atividades-sessao/{atv_sessao.id}/")
+        self.assertEqual(resp_bib.json()["comportamentos"], ["Amplitude Ofensiva", "Cobertura"])
+        self.assertEqual(resp_ses.json()["comportamentos"], ["Amplitude Ofensiva"])
+
+    def test_us11_api_cenario1_corrige_acentuacao_proprio_nome_e_propaga(self):
+        """Cenário 1 (API): Corrigir acento/caixa do mesmo item propaga para atividades."""
+        comportamento = ComportamentoTatico.objects.create(nome="reacao pos-perda")
+        atv = AtividadeBiblioteca.objects.create(
+            nome="Transição Rápida",
+            tipologia="Jogo Condicionante",
+            tipo_ssp="Especial",
+            comportamentos=["reacao pos-perda"],
+        )
+
+        response = self.client.patch(
+            f"{self.url}{comportamento.id}/",
+            {"nome": "Reação Pós-Perda"},
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.json()["id"], comportamento.id)
+        self.assertEqual(response.json()["nome"], "Reação Pós-Perda")
+        atv.refresh_from_db()
+        self.assertEqual(atv.comportamentos, ["Reação Pós-Perda"])
+
+    def test_us11_api_impede_edicao_invalida_preservando_nome_e_atividades(self):
+        """Integridade (API): Edição vazia ou duplicada falha mantendo catálogo e atividades."""
+        ComportamentoTatico.objects.create(nome="Cobertura")
+        comportamento = ComportamentoTatico.objects.create(nome="Amplitude")
+        atv = AtividadeBiblioteca.objects.create(
+            nome="Posse Lateral",
+            tipologia="Jogo de Posse",
+            tipo_ssp="Especial",
+            comportamentos=["Amplitude"],
+        )
+
+        for payload in ({"nome": ""}, {"nome": "   "}, {"nome": "cobertura"}):
+            with self.subTest(payload=payload):
+                resp = self.client.patch(
+                    f"{self.url}{comportamento.id}/",
+                    payload,
+                    format="json",
+                )
+                self.assertEqual(resp.status_code, status.HTTP_400_BAD_REQUEST)
+                self.assertIn("nome", resp.json())
+                comportamento.refresh_from_db()
+                atv.refresh_from_db()
+                self.assertEqual(comportamento.nome, "Amplitude")
+                self.assertEqual(atv.comportamentos, ["Amplitude"])
 
 
 class AtividadeBibliotecaApiTests(UsuarioAprovadoMixin, TestCase):
