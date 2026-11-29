@@ -616,13 +616,13 @@ export function agruparEspacosTreinoSessao(atividades = []) {
 }
 
 /**
- * 6. Gráfico de Comportamento de Treino da Sessão
+ * 6. Gráfico de Princípios Táticos da Sessão
  */
 export function agruparComportamentosTreinoSessao(atividades = []) {
   return agruparListaCaracteristicaSessao(atividades, "comportamentos", {
-    titulo: "Comportamento de Treino",
-    subtitulo: "Comportamentos e princípios táticos trabalhados na sessão",
-    mensagemVazio: "Nenhum comportamento de treino registrado nesta sessão.",
+    titulo: "Princípios Táticos",
+    subtitulo: "Princípios táticos trabalhados na sessão",
+    mensagemVazio: "Nenhum princípio tático registrado nesta sessão.",
   });
 }
 
@@ -944,6 +944,8 @@ export async function montarDadosRelatorioSessao(
     .toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}`;
 
   const graficosApi = dadosRelatorioApiAtual?.graficos;
+  const blocoComportamentosApi =
+    graficosApi?.comportamentosTreino || graficosApi?.comportamentos_treino;
   const graficos = graficosApi
     ? {
         atividades: graficosApi.atividades,
@@ -951,7 +953,14 @@ export async function montarDadosRelatorioSessao(
         fasesJogo: graficosApi.fasesJogo || graficosApi.fases_jogo,
         atributosTecnicos: graficosApi.atributosTecnicos || graficosApi.atributos_tecnicos,
         espacosTreino: graficosApi.espacosTreino || graficosApi.espacos_treino,
-        comportamentosTreino: graficosApi.comportamentosTreino || graficosApi.comportamentos_treino,
+        comportamentosTreino: blocoComportamentosApi
+          ? {
+              ...blocoComportamentosApi,
+              titulo: "Princípios Táticos",
+              subtitulo: "Princípios táticos trabalhados na sessão",
+              mensagemVazio: "Nenhum princípio tático registrado nesta sessão.",
+            }
+          : agruparComportamentosTreinoSessao(atividadesOrdenadas),
       }
     : {
         atividades: agruparAtividadesSessao(atividadesOrdenadas),

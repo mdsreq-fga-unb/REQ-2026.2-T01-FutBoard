@@ -378,7 +378,7 @@ export default function Sidebar({
           </p>
 
           <nav className="space-y-1" aria-label="Menu da Biblioteca">
-            {/* Comportamentos táticos */}
+            {/* Princípios táticos */}
             <button
               type="button"
               onClick={() => handleSelect("comportamentos")}
@@ -400,7 +400,7 @@ export default function Sidebar({
                   <circle cx="18" cy="18" r="2.5" />
                   <path strokeLinecap="round" strokeLinejoin="round" d="M8.5 6H15a3 3 0 010 6H9a3 3 0 000 6h6.5" />
                 </svg>
-                <span>Comportamentos</span>
+                <span>Princípios Táticos</span>
               </span>
 
               <span className="flex items-center gap-1.5">

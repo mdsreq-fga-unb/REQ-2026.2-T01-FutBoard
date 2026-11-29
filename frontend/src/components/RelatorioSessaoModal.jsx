@@ -515,7 +515,7 @@ export default function RelatorioSessaoModal({
                 indice={5}
               />
 
-              {/* 6. Gráfico de Comportamento de Treino */}
+              {/* 6. Gráfico de Princípios Táticos */}
               <GraficoRelatorioCard
                 dadosGrafico={graficos.comportamentosTreino}
                 tipo="horizontal"

@@ -29,7 +29,7 @@ export default function ComportamentosPage({ onSelectNav }) {
         const resposta = await api.get("/treinos/comportamentos/");
         setComportamentos(resposta.data);
       } catch {
-        dispararToast("Não foi possível carregar os comportamentos táticos.");
+        dispararToast("Não foi possível carregar os princípios táticos.");
       } finally {
         setCarregando(false);
       }
@@ -61,7 +61,7 @@ export default function ComportamentosPage({ onSelectNav }) {
 
   const salvarComportamento = async (nomes) => {
     if (comportamentoEditando) {
-      // US11 - Editar comportamento tático
+      // US11 - Editar princípio tático
       try {
         const resposta = await api.patch(
           `/treinos/comportamentos/${comportamentoEditando.id}/`,
@@ -75,17 +75,17 @@ export default function ComportamentosPage({ onSelectNav }) {
           ),
         );
         setIdsDestacados([resposta.data.id]);
-        dispararToast("Comportamento tático atualizado com sucesso.");
+        dispararToast("Princípio tático atualizado com sucesso.");
         fecharModal();
         return [];
       } catch (erro) {
         throw new Error(
-          extrairMensagemErro(erro, "Não foi possível salvar o comportamento tático."),
+          extrairMensagemErro(erro, "Não foi possível salvar o princípio tático."),
         );
       }
     }
 
-    // US10 - Cadastrar um ou mais comportamentos táticos
+    // US10 - Cadastrar um ou mais princípios táticos
     const criados = [];
     const falhas = [];
 
@@ -95,7 +95,7 @@ export default function ComportamentosPage({ onSelectNav }) {
         criados.push(resposta.data);
       } catch (erro) {
         if (!erro.response) {
-          throw new Error("Não foi possível salvar o comportamento tático.");
+          throw new Error("Não foi possível salvar o princípio tático.");
         }
         falhas.push({
           nome,
@@ -109,8 +109,8 @@ export default function ComportamentosPage({ onSelectNav }) {
       setIdsDestacados(criados.map((item) => item.id));
       dispararToast(
         criados.length === 1
-          ? "Comportamento tático cadastrado com sucesso."
-          : `${criados.length} comportamentos táticos cadastrados com sucesso.`,
+          ? "Princípio tático cadastrado com sucesso."
+          : `${criados.length} princípios táticos cadastrados com sucesso.`,
       );
     }
 
@@ -171,7 +171,7 @@ export default function ComportamentosPage({ onSelectNav }) {
           onClick={abrirModalCadastro}
           className="inline-flex items-center gap-1.5 rounded-full bg-[#C6E96B] px-3.5 py-1.5 text-xs font-semibold text-[#10281E]"
         >
-          <span>+ Novo comportamento</span>
+          <span>+ Novo princípio tático</span>
         </button>
       </header>
 
@@ -185,17 +185,17 @@ export default function ComportamentosPage({ onSelectNav }) {
           >
             <span>BIBLIOTECA</span>
             <span className="text-[#8A8D80]/70">/</span>
-            <span className="text-[#8A8D80]">COMPORTAMENTOS TÁTICOS</span>
+            <span className="text-[#8A8D80]">PRINCÍPIOS TÁTICOS</span>
           </nav>
 
           {/* Cabeçalho */}
           <div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h1 className="font-display text-3xl font-bold tracking-tight text-[#10281E] sm:text-[36px]">
-                Comportamentos táticos
+                Princípios Táticos
               </h1>
               <p className="mt-1 text-xs text-[#8A8D80]">
-                Cadastre os comportamentos (ex.: ofensivo, defensivo) para vinculá-los às atividades.
+                Cadastre os princípios táticos (ex.: ofensivo, defensivo) para vinculá-los às atividades.
               </p>
             </div>
 
@@ -217,15 +217,15 @@ export default function ComportamentosPage({ onSelectNav }) {
                   d="M12 5v14M5 12h14"
                 />
               </svg>
-              <span>Novo comportamento</span>
+              <span>Novo princípio tático</span>
             </button>
           </div>
 
-          {/* Listagem de Comportamentos Táticos */}
-          <section aria-label="Lista de Comportamentos Táticos" className="space-y-3">
+          {/* Listagem de Princípios Táticos */}
+          <section aria-label="Lista de Princípios Táticos" className="space-y-3">
             {!carregando && comportamentos.length > 0 && (
               <div className="flex items-center justify-between font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#8A8D80]">
-                <span>COMPORTAMENTOS · {comportamentos.length}</span>
+                <span>PRINCÍPIOS TÁTICOS · {comportamentos.length}</span>
                 <span className="hidden normal-case tracking-normal sm:inline">
                   Clique no ícone para editar
                 </span>
@@ -233,10 +233,10 @@ export default function ComportamentosPage({ onSelectNav }) {
             )}
 
             {carregando ? (
-              <p className="text-sm text-[#8A8D80]">Carregando comportamentos táticos...</p>
+              <p className="text-sm text-[#8A8D80]">Carregando princípios táticos...</p>
             ) : comportamentos.length === 0 ? (
               <div className="rounded-2xl border border-dashed border-[#E4DFD2] bg-white/40 p-8 text-center text-sm text-[#8A8D80]">
-                Nenhum comportamento tático cadastrado até o momento. Clique em "+ Novo comportamento" para começar.
+                Nenhum princípio tático cadastrado até o momento. Clique em "+ Novo princípio tático" para começar.
               </div>
             ) : (
               comportamentos.map((comportamento) => (
