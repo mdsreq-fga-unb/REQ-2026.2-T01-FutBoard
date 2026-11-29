@@ -15,8 +15,9 @@ O objetivo do FutBoard é centralizar, padronizar e otimizar o registro categori
 
 Toda a documentação do projeto, incluindo elicitação, modelagem, análise, catálogo de termos e planejamento, está hospedada e versionada utilizando o **MkDocs Material** e o **GitHub Pages**.
 
-🔗 **Acesse a documentação completa aqui:**  
-[[Link para o GitPages do FutBoard](https://mdsreq-fga-unb.github.io/REQ-2026.2-T01-FutBoard/)]
+* 🔗 **Versão Atual (Main):** [Acesse o GitPages do FutBoard](https://mdsreq-fga-unb.github.io/REQ-2026.2-T01-FutBoard/latest/)
+* 📦 **Entrega Unidade 02:** [Acesse a versão da Unidade 02](https://mdsreq-fga-unb.github.io/REQ-2026.2-T01-FutBoard/Entrega-Unidade-02/)
+* 📦 **Entrega Unidade 01:** [Acesse a versão da Unidade 01](https://mdsreq-fga-unb.github.io/REQ-2026.2-T01-FutBoard/Entrega-Unidade-01/)
 
 ---
 
@@ -201,7 +202,7 @@ de tentar novamente.
 
 Acesse `/admin/` pela origem HTTPS do backend. Se a configuração do proxy exigir uma
 origem CSRF confiável, configure `DJANGO_CSRF_TRUSTED_ORIGINS` no backend com
-`https://req-2026-2-t01-futboard.onrender.com`.
+`[https://req-2026-2-t01-futboard.onrender.com](https://req-2026-2-t01-futboard.onrender.com)`.
 
 [Acesso Shell e SSH no Render](https://render.com/docs/ssh) ·
 [Conexão externa ao Render Postgres](https://render.com/docs/postgresql-creating-connecting#external-connections) ·
