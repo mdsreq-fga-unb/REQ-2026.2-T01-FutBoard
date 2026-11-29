@@ -65,7 +65,7 @@
     | Critério do DoD | Evidência | Status |
     | :--- | :--- | :---: |
     | Os critérios de aceitação foram atendidos? | [Issue US25](insira o link aqui) | [] |
-    | O código foi integrado na branch main e revisado? | [PR #86](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/86), integrado na `staging` (pendente integração na `main`). | [] |
+    | O código foi integrado na branch main e revisado? | [PR #86](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/86), integrado na `main` pelo [PR #99](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/99) ([`60da765`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/commit/60da76516964389f13aefc4dc389cea26d9956ea)). | [x] |
     | Os workflows de CI/CD do projeto foram executados com sucesso? | Faltam resultados do workflow pois nao tem ci cd nas us25 ([deploy.yml](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/blob/main/.github/workflows/deploy.yml)); não há workflow de CI para o código na `main`. | [] |
     | Os testes relacionados foram executados com sucesso? | Testes unitários do backend em [`Resultados Testes Unitários`](insira o link aqui). | [] |
     | Os Requisitos Não Funcionais (RNFs) vinculados foram verificados? | RNF verificado em [`Evidencia RNF02`](insira o link aqui) | [] |
@@ -78,7 +78,7 @@
     | Critério do DoD | Evidência | Status |
     | :--- | :--- | :---: |
     | Os critérios de aceitação foram atendidos? | [Issue US26](insira o link aqui) | [] |
-    | O código foi integrado na branch main e revisado? | [PR](insira o link aqui), pendente integração na `staging` e na `main`. | [] |
+    | O código foi integrado na branch main e revisado? | Ainda não integrado na `main` (desenvolvimento na branch `feature/US26-unidade-tempo`). | [] |
     | Os workflows de CI/CD do projeto foram executados com sucesso? | Faltam resultados do workflow pois nao tem ci cd nas us26 ([deploy.yml](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/blob/main/.github/workflows/deploy.yml)); não há workflow de CI para o código na `main`. | [] |
     | Os testes relacionados foram executados com sucesso? | Testes unitários do backend em [`Resultados Testes Unitários`](insira o link aqui). | [] |
     | Os Requisitos Não Funcionais (RNFs) vinculados foram verificados? | RNF verificado em [`Evidencia RNF02`](insira o link aqui) | [] |
@@ -91,7 +91,7 @@
     | Critério do DoD | Evidência | Status |
     | :--- | :--- | :---: |
     | Os critérios de aceitação foram atendidos? | [Issue US32](insira o link aqui) | [] |
-    | O código foi integrado na branch main e revisado? | [PR](insira o link aqui), pendente integração na `staging` e na `main`. | [] |
+    | O código foi integrado na branch main e revisado? | Ainda não integrado na `main` (desenvolvimento nas branches `feature/us32-backend` e `feature/frontend-US32-atributos-tecnicos`). | [] |
     | Os workflows de CI/CD do projeto foram executados com sucesso? | Faltam resultados do workflow pois nao tem ci cd nas us32 ([deploy.yml](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/blob/main/.github/workflows/deploy.yml)); não há workflow de CI para o código na `main`. | [] |
     | Os testes relacionados foram executados com sucesso? | Testes unitários do backend em [`Resultados Testes Unitários`](insira o link aqui). | [] |
     | Os Requisitos Não Funcionais (RNFs) vinculados foram verificados? | RNF verificado em [`Evidencia RNF02`](insira o link aqui) | [] |
@@ -104,7 +104,7 @@
     | Critério do DoD | Evidência | Status |
     | :--- | :--- | :---: |
     | Os critérios de aceitação foram atendidos? | [Issue US35](insira o link aqui) | [] |
-    | O código foi integrado na branch main e revisado? | [PR #90](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/90), integrado na `staging` (pendente integração na `main`). | [] |
+    | O código foi integrado na branch main e revisado? | [PR #90](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/90), integrado na `main` pelo [PR #99](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/99) ([`60da765`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/commit/60da76516964389f13aefc4dc389cea26d9956ea)). | [x] |
     | Os workflows de CI/CD do projeto foram executados com sucesso? | Faltam resultados do workflow pois nao tem ci cd nas us35 ([deploy.yml](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/blob/main/.github/workflows/deploy.yml)); não há workflow de CI para o código na `main`. | [] |
     | Os testes relacionados foram executados com sucesso? | Testes unitários do backend em [`Resultados Testes Unitários`](insira o link aqui). | [] |
     | Os Requisitos Não Funcionais (RNFs) vinculados foram verificados? | RNF verificado em [`Evidencia RNF02`](insira o link aqui) | [] |
@@ -117,7 +117,7 @@
     | Critério do DoD | Evidência | Status |
     | :--- | :--- | :---: |
     | Os critérios de aceitação foram atendidos? | [Issue US38](insira o link aqui) | [] |
-    | O código foi integrado na branch main e revisado? | [PR](insira o link aqui), pendente integração na `staging` e na `main`. | [] |
+    | O código foi integrado na branch main e revisado? | Ainda não integrado na `main` (desenvolvimento na branch `feature/US38-Consultar-informacao-de-comportamento-do-treino`). | [] |
     | Os workflows de CI/CD do projeto foram executados com sucesso? | Faltam resultados do workflow pois nao tem ci cd nas us38 ([deploy.yml](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/blob/main/.github/workflows/deploy.yml)); não há workflow de CI para o código na `main`. | [] |
     | Os testes relacionados foram executados com sucesso? | Testes unitários do backend em [`Resultados Testes Unitários`](insira o link aqui). | [] |
     | Os Requisitos Não Funcionais (RNFs) vinculados foram verificados? | RNF verificado em [`Evidencia RNF02`](insira o link aqui) | [] |

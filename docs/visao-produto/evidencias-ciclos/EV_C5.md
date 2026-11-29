@@ -47,7 +47,7 @@ Nenhuma decisão registrada nesta iteração até 16/11/2026. A [D10](EV_C4.md#r
     | Critério do DoD | Evidência | Status |
     | :--- | :--- | :---: |
     | Os critérios de aceitação foram atendidos? | [Issue US37](insira o link aqui) | [] |
-    | O código foi integrado na branch main e revisado? | [PR #89](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/89), integrado na `staging` (pendente integração na `main`). | [] |
+    | O código foi integrado na branch main e revisado? | [PR #89](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/89), integrado na `main` pelo [PR #99](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/99) ([`60da765`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/commit/60da76516964389f13aefc4dc389cea26d9956ea)). | [x] |
     | Os workflows de CI/CD do projeto foram executados com sucesso? | Faltam resultados do workflow pois nao tem ci cd nas us37 ([deploy.yml](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/blob/main/.github/workflows/deploy.yml)); não há workflow de CI para o código na `main`. | [] |
     | Os testes relacionados foram executados com sucesso? | Testes unitários do backend em [`Resultados Testes Unitários`](insira o link aqui). | [] |
     | Os Requisitos Não Funcionais (RNFs) vinculados foram verificados? | RNF verificado em [`Evidencia RNF02`](insira o link aqui) | [] |
@@ -60,7 +60,7 @@ Nenhuma decisão registrada nesta iteração até 16/11/2026. A [D10](EV_C4.md#r
     | Critério do DoD | Evidência | Status |
     | :--- | :--- | :---: |
     | Os critérios de aceitação foram atendidos? | [Issue US39](insira o link aqui) | [] |
-    | O código foi integrado na branch main e revisado? | [PR](insira o link aqui), pendente integração na `staging` e na `main`. | [] |
+    | O código foi integrado na branch main e revisado? | Backend integrado pelo [PR #93](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/93) e levado à `main` pelo [PR #99](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/99) ([`60da765`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/commit/60da76516964389f13aefc4dc389cea26d9956ea)); frontend ainda pendente de integração na `main` (branch `feature/frontend-US39-US40-consultas-analiticas`). | [] |
     | Os workflows de CI/CD do projeto foram executados com sucesso? | Faltam resultados do workflow pois nao tem ci cd nas us39 ([deploy.yml](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/blob/main/.github/workflows/deploy.yml)); não há workflow de CI para o código na `main`. | [] |
     | Os testes relacionados foram executados com sucesso? | Testes unitários do backend em [`Resultados Testes Unitários`](insira o link aqui). | [] |
     | Os Requisitos Não Funcionais (RNFs) vinculados foram verificados? | RNF verificado em [`Evidencia RNF02`](insira o link aqui) | [] |
@@ -73,7 +73,7 @@ Nenhuma decisão registrada nesta iteração até 16/11/2026. A [D10](EV_C4.md#r
     | Critério do DoD | Evidência | Status |
     | :--- | :--- | :---: |
     | Os critérios de aceitação foram atendidos? | [Issue US40](insira o link aqui) | [] |
-    | O código foi integrado na branch main e revisado? | [PR](insira o link aqui), pendente integração na `staging` e na `main`. | [] |
+    | O código foi integrado na branch main e revisado? | Backend integrado pelo [PR #93](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/93) e levado à `main` pelo [PR #99](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/99) ([`60da765`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/commit/60da76516964389f13aefc4dc389cea26d9956ea)); frontend ainda pendente de integração na `main` (branch `feature/frontend-US39-US40-consultas-analiticas`). | [] |
     | Os workflows de CI/CD do projeto foram executados com sucesso? | Faltam resultados do workflow pois nao tem ci cd nas us40 ([deploy.yml](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/blob/main/.github/workflows/deploy.yml)); não há workflow de CI para o código na `main`. | [] |
     | Os testes relacionados foram executados com sucesso? | Testes unitários do backend em [`Resultados Testes Unitários`](insira o link aqui). | [] |
     | Os Requisitos Não Funcionais (RNFs) vinculados foram verificados? | RNF verificado em [`Evidencia RNF02`](insira o link aqui) | [] |
@@ -86,7 +86,7 @@ Nenhuma decisão registrada nesta iteração até 16/11/2026. A [D10](EV_C4.md#r
     | Critério do DoD | Evidência | Status |
     | :--- | :--- | :---: |
     | Os critérios de aceitação foram atendidos? | [Issue US36](insira o link aqui) | [] |
-    | O código foi integrado na branch main e revisado? | [PR #85](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/85), integrado na `staging` (pendente integração na `main`). | [] |
+    | O código foi integrado na branch main e revisado? | [PR #85](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/85), integrado na `main` pelo [PR #99](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/99) ([`60da765`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/commit/60da76516964389f13aefc4dc389cea26d9956ea)). | [x] |
     | Os workflows de CI/CD do projeto foram executados com sucesso? | Faltam resultados do workflow pois nao tem ci cd nas us36 ([deploy.yml](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/blob/main/.github/workflows/deploy.yml)); não há workflow de CI para o código na `main`. | [] |
     | Os testes relacionados foram executados com sucesso? | Testes unitários do backend em [`Resultados Testes Unitários`](insira o link aqui). | [] |
     | Os Requisitos Não Funcionais (RNFs) vinculados foram verificados? | RNF verificado em [`Evidencia RNF02`](insira o link aqui) | [] |
