@@ -3,6 +3,7 @@
 O cronograma está organizado em iterações semanais distribuídas pelas fases do RAD: **Planejamento de Requisitos** (Iterações 1 a 5), **Design do Usuário e Construção** (Iterações 6 a 11) e **Cutover** (Iterações 12 e 13). As iterações de construção seguem a ordem de dependência do domínio: **periodização (CP02)** → **sessão e registro de treinos (CP01)** → **dashboard (CP03)** → **relatório PDF (CP04)**.
 
 > **Legenda de status:** Finalizado · Finalizado (replanejado) · Em andamento · Planejado.
+> As USs que aparecem em <span style="color:#c0392b;font-weight:600">vermelho</span> foram replanejadas de iterações anteriores e executadas na iteração atual.
 
 ### 6. Cronograma
 
@@ -73,7 +74,7 @@ O cronograma está organizado em iterações semanais distribuídas pelas fases 
 <td>19/10<br>-<br>26/10</td>
 <td><a href="../Requisitos-de-Software/#rf01">US01</a><br><a href="../Requisitos-de-Software/#rf02">US02</a><br><a href="../Requisitos-de-Software/#rf04">US04</a><br><a href="../Requisitos-de-Software/#rf05">US05</a><br><a href="../Requisitos-de-Software/#rf07">US07</a><br><a href="../Requisitos-de-Software/#rf08">US08</a></td>
 <td><a href="../evidencias-ciclos/EV_C1/#eng-requisitos">Validação Cliente</a><br><a href="../evidencias-ciclos/EV_C1/#eng-requisitos">Protótipo Baixa Fid.</a><br><a href="../evidencias-ciclos/EV_C1/#dod">DoD</a></td>
-<td>Finalizado</td>
+<td>Pendente integracao na main e testes. Replanejado</td>
 </tr>
 
 <tr>
