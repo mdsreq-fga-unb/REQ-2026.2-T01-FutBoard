@@ -64,64 +64,64 @@
 
     | Critério do DoD | Evidência | Status |
     | :--- | :--- | :---: |
-    | Os critérios de aceitação foram atendidos? | [Issue US25](#) | [] |
-    | O código foi integrado na branch main e revisado? | Nenhum PR da US25 integrado até 16/11/2026. | [] |
-    | Os workflows de CI/CD do projeto foram executados com sucesso? | O repositório tem apenas o workflow de deploy da documentação ([deploy.yml](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/blob/main/.github/workflows/deploy.yml)); não há workflow de CI para o código na `main`. | [] |
-    | Os testes relacionados foram executados com sucesso? | Nenhum teste da US25 registrado até 16/11/2026. | [] |
-    | Os Requisitos Não Funcionais (RNFs) vinculados foram verificados? | Pendente: verificação ainda não registrada (RNF02, RNF04). | [] |
+    | Os critérios de aceitação foram atendidos? | [Issue US25](insira o link aqui) | [] |
+    | O código foi integrado na branch main e revisado? | [PR #86](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/86), integrado na `staging` (pendente integração na `main`). | [] |
+    | Os workflows de CI/CD do projeto foram executados com sucesso? | Faltam resultados do workflow pois nao tem ci cd nas us25 ([deploy.yml](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/blob/main/.github/workflows/deploy.yml)); não há workflow de CI para o código na `main`. | [] |
+    | Os testes relacionados foram executados com sucesso? | Testes unitários do backend em [`Resultados Testes Unitários`](insira o link aqui). | [] |
+    | Os Requisitos Não Funcionais (RNFs) vinculados foram verificados? | RNF verificado em [`Evidencia RNF02`](insira o link aqui) | [] |
     | A verificação integrada dos fluxos foi realizada com sucesso? | Pendente: verificação ainda não registrada. | [] |
-    | A documentação e evidências da entrega estão atualizadas? | Esta página de evidências, atualizada em 16/11/2026. | [] |
+    | A documentação e evidências da entrega estão atualizadas? | Esta página de evidências, atualizada em 29/11/2026. | [x] |
     | A funcionalidade da User Story desenvolvida foi validada pelo cliente? | Pendente validação da funcionalidade implementada. [Protótipo enviado — US25](../../assets/evidencias/whatsapp/whatsapp-1211-prototipos-iteracao-10.png) | [] |
 
 === "US26"
 
     | Critério do DoD | Evidência | Status |
     | :--- | :--- | :---: |
-    | Os critérios de aceitação foram atendidos? | [Issue US26](#) | [] |
-    | O código foi integrado na branch main e revisado? | Nenhum PR da US26 integrado até 16/11/2026. | [] |
-    | Os workflows de CI/CD do projeto foram executados com sucesso? | O repositório tem apenas o workflow de deploy da documentação ([deploy.yml](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/blob/main/.github/workflows/deploy.yml)); não há workflow de CI para o código na `main`. | [] |
-    | Os testes relacionados foram executados com sucesso? | Nenhum teste da US26 registrado até 16/11/2026. | [] |
-    | Os Requisitos Não Funcionais (RNFs) vinculados foram verificados? | Pendente: verificação ainda não registrada (RNF02, RNF04). | [] |
+    | Os critérios de aceitação foram atendidos? | [Issue US26](insira o link aqui) | [] |
+    | O código foi integrado na branch main e revisado? | [PR](insira o link aqui), pendente integração na `staging` e na `main`. | [] |
+    | Os workflows de CI/CD do projeto foram executados com sucesso? | Faltam resultados do workflow pois nao tem ci cd nas us26 ([deploy.yml](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/blob/main/.github/workflows/deploy.yml)); não há workflow de CI para o código na `main`. | [] |
+    | Os testes relacionados foram executados com sucesso? | Testes unitários do backend em [`Resultados Testes Unitários`](insira o link aqui). | [] |
+    | Os Requisitos Não Funcionais (RNFs) vinculados foram verificados? | RNF verificado em [`Evidencia RNF02`](insira o link aqui) | [] |
     | A verificação integrada dos fluxos foi realizada com sucesso? | Pendente: verificação ainda não registrada. | [] |
-    | A documentação e evidências da entrega estão atualizadas? | Esta página de evidências, atualizada em 16/11/2026. | [] |
+    | A documentação e evidências da entrega estão atualizadas? | Esta página de evidências, atualizada em 29/11/2026. | [x] |
     | A funcionalidade da User Story desenvolvida foi validada pelo cliente? | Pendente validação da funcionalidade implementada. [Protótipo enviado — US26](../../assets/evidencias/whatsapp/whatsapp-1211-prototipos-iteracao-10.png) | [] |
 
 === "US32"
 
     | Critério do DoD | Evidência | Status |
     | :--- | :--- | :---: |
-    | Os critérios de aceitação foram atendidos? | [Issue US32](#) | [] |
-    | O código foi integrado na branch main e revisado? | Nenhum PR da US32 integrado até 16/11/2026. | [] |
-    | Os workflows de CI/CD do projeto foram executados com sucesso? | O repositório tem apenas o workflow de deploy da documentação ([deploy.yml](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/blob/main/.github/workflows/deploy.yml)); não há workflow de CI para o código na `main`. | [] |
-    | Os testes relacionados foram executados com sucesso? | Nenhum teste da US32 registrado até 16/11/2026. | [] |
-    | Os Requisitos Não Funcionais (RNFs) vinculados foram verificados? | Pendente: verificação ainda não registrada (RNF02, RNF04). | [] |
+    | Os critérios de aceitação foram atendidos? | [Issue US32](insira o link aqui) | [] |
+    | O código foi integrado na branch main e revisado? | [PR](insira o link aqui), pendente integração na `staging` e na `main`. | [] |
+    | Os workflows de CI/CD do projeto foram executados com sucesso? | Faltam resultados do workflow pois nao tem ci cd nas us32 ([deploy.yml](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/blob/main/.github/workflows/deploy.yml)); não há workflow de CI para o código na `main`. | [] |
+    | Os testes relacionados foram executados com sucesso? | Testes unitários do backend em [`Resultados Testes Unitários`](insira o link aqui). | [] |
+    | Os Requisitos Não Funcionais (RNFs) vinculados foram verificados? | RNF verificado em [`Evidencia RNF02`](insira o link aqui) | [] |
     | A verificação integrada dos fluxos foi realizada com sucesso? | Pendente: verificação ainda não registrada. | [] |
-    | A documentação e evidências da entrega estão atualizadas? | Esta página de evidências, atualizada em 16/11/2026. | [] |
+    | A documentação e evidências da entrega estão atualizadas? | Esta página de evidências, atualizada em 29/11/2026. | [x] |
     | A funcionalidade da User Story desenvolvida foi validada pelo cliente? | Pendente validação da funcionalidade implementada. [Protótipo enviado — US32](../../assets/evidencias/whatsapp/whatsapp-1211-prototipos-iteracao-10.png) | [] |
 
 === "US35"
 
     | Critério do DoD | Evidência | Status |
     | :--- | :--- | :---: |
-    | Os critérios de aceitação foram atendidos? | [Issue US35](#) | [] |
-    | O código foi integrado na branch main e revisado? | Nenhum PR da US35 integrado até 16/11/2026. | [] |
-    | Os workflows de CI/CD do projeto foram executados com sucesso? | O repositório tem apenas o workflow de deploy da documentação ([deploy.yml](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/blob/main/.github/workflows/deploy.yml)); não há workflow de CI para o código na `main`. | [] |
-    | Os testes relacionados foram executados com sucesso? | Nenhum teste da US35 registrado até 16/11/2026. | [] |
-    | Os Requisitos Não Funcionais (RNFs) vinculados foram verificados? | Pendente: verificação ainda não registrada (RNF02, RNF04). | [] |
+    | Os critérios de aceitação foram atendidos? | [Issue US35](insira o link aqui) | [] |
+    | O código foi integrado na branch main e revisado? | [PR #90](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/90), integrado na `staging` (pendente integração na `main`). | [] |
+    | Os workflows de CI/CD do projeto foram executados com sucesso? | Faltam resultados do workflow pois nao tem ci cd nas us35 ([deploy.yml](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/blob/main/.github/workflows/deploy.yml)); não há workflow de CI para o código na `main`. | [] |
+    | Os testes relacionados foram executados com sucesso? | Testes unitários do backend em [`Resultados Testes Unitários`](insira o link aqui). | [] |
+    | Os Requisitos Não Funcionais (RNFs) vinculados foram verificados? | RNF verificado em [`Evidencia RNF02`](insira o link aqui) | [] |
     | A verificação integrada dos fluxos foi realizada com sucesso? | Pendente: verificação ainda não registrada. | [] |
-    | A documentação e evidências da entrega estão atualizadas? | Esta página de evidências, atualizada em 16/11/2026. | [] |
+    | A documentação e evidências da entrega estão atualizadas? | Esta página de evidências, atualizada em 29/11/2026. | [x] |
     | A funcionalidade da User Story desenvolvida foi validada pelo cliente? | Pendente validação da funcionalidade implementada. [Protótipo enviado — US35](../../assets/evidencias/whatsapp/whatsapp-1211-prototipos-iteracao-10.png) | [] |
 
 === "US38"
 
     | Critério do DoD | Evidência | Status |
     | :--- | :--- | :---: |
-    | Os critérios de aceitação foram atendidos? | [Issue US38](#) | [] |
-    | O código foi integrado na branch main e revisado? | Nenhum PR da US38 integrado até 16/11/2026. | [] |
-    | Os workflows de CI/CD do projeto foram executados com sucesso? | O repositório tem apenas o workflow de deploy da documentação ([deploy.yml](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/blob/main/.github/workflows/deploy.yml)); não há workflow de CI para o código na `main`. | [] |
-    | Os testes relacionados foram executados com sucesso? | Nenhum teste da US38 registrado até 16/11/2026. | [] |
-    | Os Requisitos Não Funcionais (RNFs) vinculados foram verificados? | Pendente: verificação ainda não registrada (RNF02, RNF04). | [] |
+    | Os critérios de aceitação foram atendidos? | [Issue US38](insira o link aqui) | [] |
+    | O código foi integrado na branch main e revisado? | [PR](insira o link aqui), pendente integração na `staging` e na `main`. | [] |
+    | Os workflows de CI/CD do projeto foram executados com sucesso? | Faltam resultados do workflow pois nao tem ci cd nas us38 ([deploy.yml](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/blob/main/.github/workflows/deploy.yml)); não há workflow de CI para o código na `main`. | [] |
+    | Os testes relacionados foram executados com sucesso? | Testes unitários do backend em [`Resultados Testes Unitários`](insira o link aqui). | [] |
+    | Os Requisitos Não Funcionais (RNFs) vinculados foram verificados? | RNF verificado em [`Evidencia RNF02`](insira o link aqui) | [] |
     | A verificação integrada dos fluxos foi realizada com sucesso? | Pendente: verificação ainda não registrada. | [] |
-    | A documentação e evidências da entrega estão atualizadas? | Esta página de evidências, atualizada em 16/11/2026. | [] |
+    | A documentação e evidências da entrega estão atualizadas? | Esta página de evidências, atualizada em 29/11/2026. | [x] |
     | A funcionalidade da User Story desenvolvida foi validada pelo cliente? | Pendente validação da funcionalidade implementada. [Protótipo enviado — US38](../../assets/evidencias/whatsapp/whatsapp-1211-prototipos-iteracao-10.png) | [] |
 
