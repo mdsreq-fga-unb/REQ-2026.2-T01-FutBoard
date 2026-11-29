@@ -1,0 +1,143 @@
+:root,
+html[data-theme="light"],
+html[data-theme="dark"] {
+    --fb-green: #0e3a29;
+    --fb-deep: #10281e;
+    --fb-lime: #c6e96b;
+    --fb-beige: #e4dfd2;
+    --fb-canvas: #f5f2ea;
+    --fb-olive: #8a8d80;
+    --fb-white: #ffffff;
+    --fb-surface: light-dark(var(--fb-white), var(--fb-deep));
+    --fb-focus: light-dark(var(--fb-green), var(--fb-lime));
+
+    --primary: var(--fb-green);
+    --secondary: var(--fb-green);
+    --accent: var(--fb-lime);
+    --primary-fg: var(--fb-white);
+    --header-color: var(--fb-beige);
+    --header-link-color: var(--fb-white);
+    --header-bg: var(--fb-green);
+    --breadcrumbs-bg: var(--fb-deep);
+    --breadcrumbs-fg: var(--fb-beige);
+    --breadcrumbs-link-fg: var(--fb-white);
+
+    /* Usa o color-scheme definido pelo seletor de tema do Django. */
+    --body-bg: light-dark(var(--fb-canvas), var(--fb-deep));
+    --body-fg: light-dark(var(--fb-deep), var(--fb-beige));
+    --body-quiet-color: light-dark(var(--fb-green), var(--fb-beige));
+    --body-medium-color: var(--body-fg);
+    --body-loud-color: light-dark(var(--fb-deep), var(--fb-white));
+    --link-fg: light-dark(var(--fb-green), var(--fb-lime));
+    --link-hover-color: light-dark(var(--fb-deep), var(--fb-white));
+    --link-selected-fg: var(--link-fg);
+    --hairline-color: light-dark(var(--fb-beige), var(--fb-olive));
+    --border-color: var(--fb-olive);
+    --darkened-bg: light-dark(var(--fb-beige), var(--fb-green));
+    --selected-bg: var(--darkened-bg);
+    --selected-row: light-dark(var(--fb-lime), var(--fb-green));
+    --message-success-bg: var(--selected-row);
+
+    --button-bg: var(--fb-green);
+    --button-hover-bg: var(--fb-deep);
+    --default-button-bg: var(--fb-green);
+    --default-button-hover-bg: var(--fb-deep);
+    --object-tools-bg: var(--fb-green);
+    --object-tools-hover-bg: var(--fb-deep);
+}
+
+#branding {
+    align-items: center;
+}
+
+#site-name a.futboard-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    color: var(--header-link-color);
+    font-size: clamp(1rem, 3vw, 1.375rem);
+    font-weight: 700;
+}
+
+.futboard-brand-mark {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--fb-lime);
+    color: var(--fb-deep);
+    font-size: 0.875rem;
+}
+
+#header,
+div.breadcrumbs,
+.module caption {
+    --fb-focus: var(--fb-lime);
+}
+
+:is(a, button, input, select, textarea):focus-visible {
+    outline: 2px solid var(--fb-focus);
+    outline-offset: 2px;
+}
+
+#branding a:is(:hover, :active),
+#content a:active {
+    text-decoration: underline;
+}
+
+#result_list tbody tr:not(.selected, :has(.action-select:checked)):hover {
+    background-color: color-mix(in srgb, var(--fb-olive) 18%, var(--body-bg));
+}
+
+#changelist .results {
+    scrollbar-color: var(--fb-olive) var(--body-bg);
+}
+
+#toolbar form input[type="submit"],
+#changelist .actions .button {
+    background: var(--button-bg);
+    color: var(--button-fg);
+    box-shadow: none;
+}
+
+#toolbar form input[type="submit"]:is(:hover, :focus-visible),
+#changelist .actions .button:is(:hover, :focus-visible) {
+    background: var(--button-hover-bg);
+}
+
+.form-row :is(input[type="text"], input[type="password"], input[type="email"], select, textarea) {
+    background-color: var(--fb-surface);
+}
+
+body.login {
+    background-color: var(--body-bg);
+}
+
+.login #container {
+    box-sizing: border-box;
+    width: min(28em, 100%);
+    min-width: 0;
+    margin: clamp(2rem, 12vh, 6.25rem) auto;
+    background-color: var(--fb-surface);
+    border-radius: 1rem;
+}
+
+.login #site-name {
+    margin: 0;
+}
+
+.login #branding {
+    gap: 0.375rem;
+}
+
+@media (max-width: 767px) {
+    .aligned .form-row > div {
+        width: auto;
+    }
+
+    .aligned .form-row :is(input, select, textarea) {
+        box-sizing: border-box;
+    }
+}

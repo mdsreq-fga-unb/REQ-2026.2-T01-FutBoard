@@ -8,6 +8,10 @@ from rest_framework.decorators import api_view, authentication_classes, permissi
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 
+admin.site.site_header = "FutBoard | Administração"
+admin.site.site_title = "FutBoard | Administração"
+admin.site.index_title = "Administração do FutBoard"
+
 
 @api_view(["GET"])
 @authentication_classes([])
