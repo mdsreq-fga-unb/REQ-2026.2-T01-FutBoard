@@ -1,16 +1,42 @@
 # MkDocs
 site/
 
-# Vite generated dependencies
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Node.js / Frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
 frontend/.vite/
+.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 
-# Python virtual environment
+# Python virtual environment / Backend
 .venv/
-
-path/
-
 venv/
+env/
+path/
+__pycache__/
+*.py[cod]
+*$py.class
+*.sqlite3
+staticfiles/
+mediafiles/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 
+# IDEs e Sistema Operacional
 .idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
 
 docs/issues-user-stories.txt
