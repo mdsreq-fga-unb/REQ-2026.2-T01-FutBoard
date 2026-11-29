@@ -1,8 +1,10 @@
 """Testes da API de sessões e biblioteca de treinos."""
 
 from datetime import date
+from unittest.mock import patch
 
 from django.apps import apps
+from django.core.exceptions import ValidationError
 from django.test import SimpleTestCase, TestCase
 from rest_framework import status
 from rest_framework.test import APITestCase
@@ -22,8 +24,11 @@ from .models import (
     calcular_informacoes_espaco_treino,
     identificador_atividade_distinta,
     normalizar_dimensao_espaco,
+    normalizar_nome_comportamento,
 )
 from .serializers import (
+    AtividadeBibliotecaSerializer,
+    ComportamentoTaticoSerializer,
     InformacoesAtividadesTreinoSerializer,
     InformacoesEspacoTreinoSerializer,
 )
@@ -140,6 +145,123 @@ class SessaoApiTests(UsuarioAprovadoMixin, TestCase):
         self.assertIn("data", response.json())
 
 
+class ComportamentoTaticoCadastroUnitTests(SimpleTestCase):
+    """Testes unitários puros (em memória) da US10 / RF10 (Cadastrar comportamento tático)."""
+
+    def test_us10_unitario_cenario1_clean_normaliza_nome_e_gera_chave_canonica(self):
+        """Cenário 1: clean() remove espaços extras, gera nome_normalizado e define __str__."""
+        comportamento = ComportamentoTatico(nome="  Transição   Ofensiva  ")
+        comportamento.clean()
+
+        self.assertEqual(comportamento.nome, "Transição Ofensiva")
+        self.assertEqual(comportamento.nome_normalizado, "transicao ofensiva")
+        self.assertEqual(str(comportamento), "Transição Ofensiva")
+
+    def test_us10_unitario_cenario1_serializer_valida_cadastro_de_comportamento_novo(self):
+        """Cenário 1: Serializer aceita novo comportamento e formata item para listas táticas."""
+        with patch.object(ComportamentoTatico.objects, "filter") as mock_filter:
+            mock_filter.return_value.exists.return_value = False
+            serializer = ComportamentoTaticoSerializer(
+                data={"nome": "  Pressão   Pós-Perda  "}
+            )
+            self.assertTrue(serializer.is_valid(), serializer.errors)
+            self.assertEqual(serializer.validated_data["nome"], "Pressão Pós-Perda")
+            mock_filter.assert_called_once_with(nome_normalizado="pressao pos-perda")
+
+        item = ComportamentoTatico(id=7, nome="Pressão Pós-Perda")
+        self.assertEqual(
+            ComportamentoTaticoSerializer(item).data,
+            {"id": 7, "nome": "Pressão Pós-Perda"},
+        )
+
+    def test_us10_unitario_cenario2_normalizacao_identifica_nomes_duplicados_equivalentes(self):
+        """Cenário 2 (Erro): Normalização gera mesma chave para duplicidades exatas ou variantes."""
+        chave_ofensivo = normalizar_nome_comportamento("Ofensivo")
+        for variante in ("Ofensivo", "ofensivo", "OFENSIVO", "  Ofensivo  "):
+            with self.subTest(variante=variante):
+                self.assertEqual(normalizar_nome_comportamento(variante), chave_ofensivo)
+
+        self.assertEqual(
+            normalizar_nome_comportamento("Reação Pós-Perda"),
+            normalizar_nome_comportamento("  REACAO   POS-PERDA  "),
+        )
+        self.assertNotEqual(
+            normalizar_nome_comportamento("Ofensivo"),
+            normalizar_nome_comportamento("Defensivo"),
+        )
+
+    def test_us10_unitario_cenario2_serializer_rejeita_comportamento_duplicado(self):
+        """Cenário 2 (Erro): Serializer impede cadastrar comportamento com nome já existente."""
+        with patch.object(ComportamentoTatico.objects, "filter") as mock_filter:
+            mock_filter.return_value.exists.return_value = True
+            for nome_duplicado in ("Ofensivo", "  ofensivo  ", "REACAO POS-PERDA"):
+                with self.subTest(nome=nome_duplicado):
+                    serializer = ComportamentoTaticoSerializer(
+                        data={"nome": nome_duplicado}
+                    )
+                    self.assertFalse(serializer.is_valid())
+                    self.assertIn("nome", serializer.errors)
+                    self.assertIn(
+                        "Já existe um comportamento tático com esse nome.",
+                        str(serializer.errors["nome"]),
+                    )
+
+    def test_us10_unitario_rejeita_nome_vazio_em_branco_ou_ausente(self):
+        """Valida rejeição de cadastro sem nome ou apenas com espaços em branco."""
+        for nome_invalido in ("", "   ", None):
+            with self.subTest(clean_nome=nome_invalido):
+                comportamento = ComportamentoTatico(nome=nome_invalido)
+                with self.assertRaises(ValidationError) as ctx:
+                    comportamento.clean()
+                self.assertIn("nome", ctx.exception.message_dict)
+
+        for payload in ({}, {"nome": ""}, {"nome": "   "}):
+            with self.subTest(serializer_payload=payload):
+                serializer = ComportamentoTaticoSerializer(data=payload)
+                self.assertFalse(serializer.is_valid())
+                self.assertIn("nome", serializer.errors)
+
+    def test_us10_unitario_catalogo_base_comportamento_opcional_em_atividades(self):
+        """Catálogo Base: Comportamento pode ser vinculado ou omitido em qualquer atividade."""
+        comportamento = ComportamentoTatico(nome="Ofensivo")
+        comportamento.clean()
+
+        s_sem_comportamento = AtividadeBibliotecaSerializer(
+            data={
+                "nome": "Rondo 4x2",
+                "tipologia": "Rondo",
+                "tipo_ssp": "Especial",
+            }
+        )
+        self.assertTrue(s_sem_comportamento.is_valid(), s_sem_comportamento.errors)
+        self.assertEqual(s_sem_comportamento.validated_data.get("comportamentos", []), [])
+
+        s_com_comportamento = AtividadeBibliotecaSerializer(
+            data={
+                "nome": "Rondo 4x2 Ofensivo",
+                "tipologia": "Rondo",
+                "tipo_ssp": "Especial",
+                "comportamentos": [comportamento.nome, "Defensivo"],
+            }
+        )
+        self.assertTrue(s_com_comportamento.is_valid(), s_com_comportamento.errors)
+        self.assertEqual(
+            s_com_comportamento.validated_data["comportamentos"],
+            ["Ofensivo", "Defensivo"],
+        )
+
+        atividade_sessao = AtividadeSessao(
+            nome="Posse 5x5",
+            tipologia="Jogo de Posse",
+            tipo_ssp="Especial",
+            ordem=1,
+            tempo=15,
+            comportamentos=[comportamento.nome],
+        )
+        atividade_sessao.clean()
+        self.assertEqual(atividade_sessao.comportamentos, ["Ofensivo"])
+
+
 class ComportamentoTaticoAPITest(UsuarioAprovadoMixin, APITestCase):
 
     url = "/api/treinos/comportamentos/"
@@ -222,6 +344,78 @@ class ComportamentoTaticoAPITest(UsuarioAprovadoMixin, APITestCase):
         )
 
         self.assertEqual(response.status_code, 400)
+
+    def test_us10_api_cenario1_salva_disponibiliza_no_catalogo_e_vincula_opcionalmente(self):
+        """Cenário 1 / Catálogo Base (API): Salva, lista no catálogo e vincula opcionalmente."""
+        r1 = self.client.post(
+            self.url,
+            {"nome": "  Transição   Ofensiva  "},
+            format="json",
+        )
+        r2 = self.client.post(
+            self.url,
+            {"nome": "Compactação Defensiva"},
+            format="json",
+        )
+        self.assertEqual(r1.status_code, status.HTTP_201_CREATED)
+        self.assertEqual(r2.status_code, status.HTTP_201_CREATED)
+        self.assertEqual(r1.json()["nome"], "Transição Ofensiva")
+
+        catalogo = self.client.get(self.url)
+        self.assertEqual(catalogo.status_code, status.HTTP_200_OK)
+        self.assertEqual(
+            [item["nome"] for item in catalogo.json()],
+            ["Compactação Defensiva", "Transição Ofensiva"],
+        )
+
+        atv_com = self.client.post(
+            "/api/treinos/biblioteca/",
+            {
+                "nome": "Posse Transição",
+                "tipologia": "Jogo de Posse",
+                "tipo_ssp": "Especial",
+                "comportamentos": ["Transição Ofensiva"],
+            },
+            format="json",
+        )
+        atv_sem = self.client.post(
+            "/api/treinos/biblioteca/",
+            {
+                "nome": "Rondo Livre",
+                "tipologia": "Rondo",
+                "tipo_ssp": "Especial",
+            },
+            format="json",
+        )
+        self.assertEqual(atv_com.status_code, status.HTTP_201_CREATED)
+        self.assertEqual(atv_com.json()["comportamentos"], ["Transição Ofensiva"])
+        self.assertEqual(atv_sem.status_code, status.HTTP_201_CREATED)
+        self.assertEqual(atv_sem.json()["comportamentos"], [])
+
+    def test_us10_api_cenario2_impede_duplicidade_retornando_erro_no_campo_nome(self):
+        """Cenário 2 (API): Impede cadastro duplicado com mensagem no campo nome."""
+        criacao = self.client.post(
+            self.url,
+            {"nome": "Pressão Alta"},
+            format="json",
+        )
+        self.assertEqual(criacao.status_code, status.HTTP_201_CREATED)
+
+        for nome_duplicado in ("Pressão Alta", "pressão alta", "  PRESSAO   ALTA  "):
+            with self.subTest(nome=nome_duplicado):
+                resp = self.client.post(
+                    self.url,
+                    {"nome": nome_duplicado},
+                    format="json",
+                )
+                self.assertEqual(resp.status_code, status.HTTP_400_BAD_REQUEST)
+                self.assertIn("nome", resp.json())
+                self.assertIn(
+                    "Já existe um comportamento tático com esse nome.",
+                    str(resp.json()["nome"]),
+                )
+
+        self.assertEqual(ComportamentoTatico.objects.count(), 1)
 
 
 class AtividadeBibliotecaApiTests(UsuarioAprovadoMixin, TestCase):
