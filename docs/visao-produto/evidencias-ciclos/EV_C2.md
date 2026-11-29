@@ -171,10 +171,10 @@
 
     | Critério do DoD | Evidência | Status |
     | :--- | :--- | :---: |
-    | Os critérios de aceitação foram atendidos? | [Issue US20](insira o link aqui) | [] |
+    | Os critérios de aceitação foram atendidos? | [Issue US20](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/issues/39) | [x] |
     | O código foi integrado na branch main e revisado? | [PR #61](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/61) e [PR #82](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/82), integrados na `staging` (pendente integração na `main`). | [] |
     | Os workflows de CI/CD do projeto foram executados com sucesso? | Faltam resultados do workflow pois nao tem ci cd nas us20 ([deploy.yml](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/blob/main/.github/workflows/deploy.yml)); não há workflow de CI para o código na `main`. | [] |
-    | Os testes relacionados foram executados com sucesso? | Testes unitários do backend em [`Resultados Testes Unitários`](insira o link aqui). | [] |
+    | Os testes relacionados foram executados com sucesso? | Testes unitários do backend em [`Resultados Testes Unitários`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/issues/39#issuecomment-7263564277). | [x] |
     | Os Requisitos Não Funcionais (RNFs) vinculados foram verificados? | RNF verificado em [`Evidencia RNF02`](insira o link aqui) | [] |
     | A verificação integrada dos fluxos foi realizada com sucesso? | Pendente: verificação ainda não registrada. | [] |
     | A documentação e evidências da entrega estão atualizadas? | Esta página de evidências, atualizada em 29/11/2026. | [x] |
