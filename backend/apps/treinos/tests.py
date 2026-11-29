@@ -1,12 +1,13 @@
 """Testes da API de sessões e biblioteca de treinos."""
 
 from datetime import date
-from unittest.mock import patch
+from unittest.mock import PropertyMock, patch
 
 from django.apps import apps
 from django.core.exceptions import ValidationError
 from django.test import SimpleTestCase, TestCase
 from rest_framework import status
+from rest_framework.exceptions import ValidationError as DRFValidationError
 from rest_framework.test import APITestCase
 
 from apps.ciclos.models import Macrociclo, Mesociclo, Microciclo
@@ -20,6 +21,7 @@ from .models import (
     ComportamentoTatico,
     Sessao,
     calcular_area_e_dimensao,
+    calcular_indicadores_treino,
     calcular_informacoes_atividades_treino,
     calcular_informacoes_espaco_treino,
     identificador_atividade_distinta,
@@ -31,6 +33,7 @@ from .serializers import (
     ComportamentoTaticoSerializer,
     InformacoesAtividadesTreinoSerializer,
     InformacoesEspacoTreinoSerializer,
+    SessaoSerializer,
 )
 
 
@@ -40,6 +43,165 @@ class TreinosInfraTests(SimpleTestCase):
     def test_app_treinos_registered(self):
         app_config = apps.get_app_config("treinos")
         self.assertEqual(app_config.name, "apps.treinos")
+
+
+class SessaoCadastroUnitTests(SimpleTestCase):
+    """Testes unitários puros (em memória) da US16 / RF16 (Cadastrar sessão)."""
+
+    def _microciclo_em_memoria(self):
+        macro = Macrociclo(
+            id=1,
+            codigo="MC-01",
+            nome="Temporada 2026",
+            data_inicio=date(2026, 1, 1),
+            data_termino=date(2026, 12, 31),
+        )
+        meso = Mesociclo(
+            id=10,
+            macrociclo=macro,
+            nome="Preparação Física",
+            data_inicio=date(2026, 2, 1),
+            data_termino=date(2026, 6, 30),
+        )
+        return Microciclo(
+            id=100,
+            mesociclo=meso,
+            nome="Microciclo 1",
+            data_inicio=date(2026, 3, 1),
+            data_termino=date(2026, 3, 7),
+        )
+
+    def _sessao_em_memoria(self, data_sessao=date(2026, 3, 3), sequencia=1):
+        micro = self._microciclo_em_memoria()
+        return Sessao(
+            id=200,
+            microciclo=micro,
+            sequencia=sequencia,
+            nome="Sessão Tática",
+            data=data_sessao,
+        )
+
+    def _atividade_em_memoria(self, ordem, tempo, nome="Atividade", codigo=""):
+        return AtividadeSessao(
+            nome=nome,
+            codigo=codigo,
+            tipologia="Jogo de Posse",
+            tipo_ssp="Especial",
+            ordem=ordem,
+            tempo=tempo,
+        )
+
+    def test_us16_unitario_cenario1_rn04_valida_sessao_vinculada_a_microciclo_valido(self):
+        """Cenário 1 / RN04: Valida sessão vinculada a microciclo válido com data e sequência."""
+        sessao = self._sessao_em_memoria()
+        sessao.clean()
+
+        validado = SessaoSerializer().validate(
+            {
+                "microciclo": sessao.microciclo,
+                "nome": sessao.nome,
+                "data": sessao.data,
+            }
+        )
+        self.assertEqual(validado["microciclo"].id, sessao.microciclo_id)
+        self.assertEqual(validado["data"], date(2026, 3, 3))
+        self.assertEqual(str(sessao), "Sessão 1 - Sessão Tática")
+
+        dados = SessaoSerializer(sessao).data
+        self.assertEqual(dados["microciclo"], 100)
+        self.assertEqual(dados["sequencia"], 1)
+        self.assertEqual(dados["mes"], "Março")
+
+    def test_us16_unitario_cenario1_rn04_rejeita_sessao_sem_microciclo_ou_campos_obrigatorios(self):
+        """Cenário 1 / RN04: Impede cadastro sem microciclo válido ou sem campos obrigatórios."""
+        casos = [
+            ("microciclo", {"nome": "Sessão 1", "data": "2026-03-03"}),
+            ("microciclo", {"microciclo": None, "nome": "Sessão 1", "data": "2026-03-03"}),
+            ("microciclo", {"microciclo": "", "nome": "Sessão 1", "data": "2026-03-03"}),
+            ("nome", {"microciclo": None, "nome": "", "data": "2026-03-03"}),
+            ("data", {"microciclo": None, "nome": "Sessão 1"}),
+        ]
+        for campo_erro, payload in casos:
+            with self.subTest(payload=payload):
+                serializer = SessaoSerializer(data=payload)
+                self.assertFalse(serializer.is_valid())
+                self.assertIn(campo_erro, serializer.errors)
+
+        sessao_sem_pai = Sessao(nome="Sessão Órfã", data=date(2026, 3, 3))
+        with self.assertRaises(ValidationError) as ctx:
+            sessao_sem_pai.clean_fields(exclude=["sequencia"])
+        self.assertIn("microciclo", ctx.exception.message_dict)
+
+    def test_us16_unitario_cenario1_rn04_rejeita_data_fora_do_microciclo(self):
+        """Cenário 1 / RN04: Rejeita sessão com data anterior ou posterior ao microciclo."""
+        for data_invalida in (date(2026, 2, 28), date(2026, 3, 8)):
+            with self.subTest(data=data_invalida):
+                sessao = self._sessao_em_memoria(data_sessao=data_invalida)
+                with self.assertRaises(ValidationError) as ctx_model:
+                    sessao.clean()
+                self.assertIn("data", ctx_model.exception.message_dict)
+
+                with self.assertRaises(DRFValidationError) as ctx_ser:
+                    SessaoSerializer().validate(
+                        {
+                            "microciclo": sessao.microciclo,
+                            "nome": sessao.nome,
+                            "data": data_invalida,
+                        }
+                    )
+                self.assertIn("data", ctx_ser.exception.detail)
+
+    def test_us16_unitario_cenario2_tempo_liquido_soma_atividades_de_ordens_distintas(self):
+        """Cenário 2 / RN03: Soma automaticamente a duração das atividades de ordens distintas."""
+        sessao = self._sessao_em_memoria()
+        atividades = [
+            self._atividade_em_memoria(ordem=1, tempo=10, nome="Aquecimento"),
+            self._atividade_em_memoria(ordem=2, tempo=20, nome="Posse 6x6"),
+            self._atividade_em_memoria(ordem=3, tempo=15, nome="Finalização"),
+        ]
+
+        with patch.object(Sessao, "atividades", new_callable=PropertyMock) as mock_atividades:
+            mock_atividades.return_value.all.return_value = atividades
+            self.assertEqual(sessao.tempo_liquido, 45)
+            self.assertEqual(sessao.numero_execucoes, 3)
+
+            mock_atividades.return_value.all.return_value = []
+            self.assertEqual(sessao.tempo_liquido, 0)
+            self.assertEqual(sessao.numero_execucoes, 0)
+
+    def test_us16_unitario_cenario3_rn03_mesma_ordem_assume_maior_duracao_sem_duplicar(self):
+        """Cenário 3 / RN03: Atividades na mesma ordem usam a maior duração sem duplicar tempo."""
+        sessao = self._sessao_em_memoria()
+        atividades = [
+            self._atividade_em_memoria(ordem=1, tempo=15, nome="Grupo A"),
+            self._atividade_em_memoria(ordem=1, tempo=25, nome="Grupo B"),
+            self._atividade_em_memoria(ordem=2, tempo=20, nome="Grupo C"),
+            self._atividade_em_memoria(ordem=2, tempo=20, nome="Grupo D"),
+            self._atividade_em_memoria(ordem=3, tempo=10, nome="Volta à Calma"),
+        ]
+
+        with patch.object(Sessao, "atividades", new_callable=PropertyMock) as mock_atividades:
+            mock_atividades.return_value.all.return_value = atividades
+            self.assertEqual(sessao.tempo_liquido, 55)
+            self.assertEqual(sessao.numero_execucoes, 3)
+
+    def test_us16_unitario_rnf04_indicadores_consolidam_nova_sessao_com_rn03(self):
+        """RN03 / RNF04: Indicadores globais contabilizam sessão nova sem duplicar mesma ordem."""
+        sessao = self._sessao_em_memoria()
+        atividades = [
+            self._atividade_em_memoria(ordem=1, tempo=15, nome="Bloco A", codigo="JP1"),
+            self._atividade_em_memoria(ordem=1, tempo=25, nome="Bloco B", codigo="JP2"),
+            self._atividade_em_memoria(ordem=2, tempo=10, nome="Bloco C", codigo="RD1"),
+        ]
+
+        with patch.object(Sessao, "atividades", new_callable=PropertyMock) as mock_atividades:
+            mock_atividades.return_value.all.return_value = atividades
+            indicadores = calcular_indicadores_treino([sessao])
+
+        self.assertFalse(indicadores["estado_vazio"])
+        self.assertEqual(indicadores["numero_sessoes"], 1)
+        self.assertEqual(indicadores["minutos_totais"], 35)
+        self.assertEqual(indicadores["numero_execucoes"], 2)
 
 
 class SessaoApiTests(UsuarioAprovadoMixin, TestCase):
@@ -143,6 +305,81 @@ class SessaoApiTests(UsuarioAprovadoMixin, TestCase):
 
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
         self.assertIn("data", response.json())
+
+    def test_us16_api_cenario1_rn04_rejeita_microciclo_invalido_ou_data_anterior(self):
+        """Cenário 1 / RN04 (API): Rejeita microciclo inexistente/nulo ou data antes do início."""
+        casos = [
+            ("microciclo", {**self.dados_validos(), "microciclo": 999999}),
+            ("microciclo", {**self.dados_validos(), "microciclo": None}),
+            ("data", {**self.dados_validos(), "data": "2026-02-28"}),
+        ]
+        for campo_erro, payload in casos:
+            with self.subTest(payload=payload):
+                response = self.client.post(
+                    self.list_url,
+                    payload,
+                    content_type="application/json",
+                )
+                self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+                self.assertIn(campo_erro, response.json())
+
+        self.assertEqual(Sessao.objects.count(), 0)
+
+    def test_us16_api_cenarios2_e_3_rn03_calcula_tempo_liquido_com_ordens_distintas_e_iguais(self):
+        """Cenários 2 e 3 / RN03 (API): Calcula tempo líquido somando ordens e pegando a maior."""
+        resp = self.client.post(
+            self.list_url,
+            self.dados_validos(),
+            content_type="application/json",
+        )
+        self.assertEqual(resp.status_code, status.HTTP_201_CREATED)
+        sessao = Sessao.objects.get(pk=resp.json()["id"])
+        self.assertEqual(sessao.tempo_liquido, 0)
+
+        AtividadeSessao.objects.create(
+            sessao=sessao,
+            nome="Aquecimento",
+            tipologia="Rondo",
+            tipo_ssp="Especial",
+            ordem=1,
+            tempo=10,
+        )
+        AtividadeSessao.objects.create(
+            sessao=sessao,
+            nome="Jogo de Posse",
+            tipologia="Jogo de Posse",
+            tipo_ssp="Especial",
+            ordem=2,
+            tempo=20,
+        )
+        self.assertEqual(sessao.tempo_liquido, 30)
+        self.assertEqual(sessao.numero_execucoes, 2)
+
+        AtividadeSessao.objects.create(
+            sessao=sessao,
+            nome="Trabalho Específico Paralelo",
+            tipologia="Confrontos",
+            tipo_ssp="Especial",
+            ordem=1,
+            tempo=25,
+        )
+        self.assertEqual(sessao.tempo_liquido, 45)
+        self.assertEqual(sessao.numero_execucoes, 2)
+
+    def test_us16_api_rnf04_cadastro_alimenta_indicadores_globais_imediatamente(self):
+        """RNF04 (API): Sessão recém-cadastrada alimenta os indicadores globais de treino."""
+        resp = self.client.post(
+            self.list_url,
+            self.dados_validos(),
+            content_type="application/json",
+        )
+        self.assertEqual(resp.status_code, status.HTTP_201_CREATED)
+
+        ind_resp = self.client.get("/api/treinos/indicadores/")
+        self.assertEqual(ind_resp.status_code, status.HTTP_200_OK)
+        body = ind_resp.json()
+        self.assertFalse(body["estado_vazio"])
+        self.assertEqual(body["numero_sessoes"], 1)
 
 
 class ComportamentoTaticoCadastroUnitTests(SimpleTestCase):
