@@ -747,6 +747,322 @@ class AtividadeBibliotecaApiTests(UsuarioAprovadoMixin, TestCase):
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
         self.assertIn("codigo", response.json())
 
+    def test_us19_api_cenario1_e_2_cadastra_independente_com_opcionais_vazios(self):
+        """US19 Cenários 1 e 2 / RN01, RN02, RN05 (API): Salva no catálogo sem sessão."""
+        response = self.client.post(
+            self.list_url,
+            {
+                "nome": "Rondo Compacto",
+                "tipologia": "Rondo",
+                "tipo_ssp": "Especial",
+                "orientacao": "Aquisição",
+                "comprimento": 20,
+                "largura": 24,
+                "numero_jogadores": 6,
+                "momentos_jogo": [],
+                "fases_jogo": [],
+                "comportamentos": [],
+                "atributos_tecnicos": [],
+            },
+            content_type="application/json",
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        body = response.json()
+        self.assertEqual(body["codigo"], "RD1")
+        self.assertAlmostEqual(body["area_por_jogador"], 80.0)
+        self.assertEqual(body["dimensao_espaco"], "Pequeno")
+        self.assertEqual(body["momentos_jogo"], [])
+        self.assertEqual(body["fases_jogo"], [])
+        self.assertEqual(body["comportamentos"], [])
+        self.assertEqual(body["atributos_tecnicos"], [])
+        self.assertEqual(Sessao.objects.count(), 0)
+        self.assertEqual(AtividadeSessao.objects.count(), 0)
+
+        lista = self.client.get(self.list_url)
+        self.assertEqual(lista.status_code, status.HTTP_200_OK)
+        self.assertEqual(len(lista.json()), 1)
+        self.assertEqual(lista.json()[0]["codigo"], "RD1")
+
+    def test_us19_api_rejeita_codigo_duplicado_e_medidas_nao_positivas_no_cadastro(self):
+        """US19 / RN01 (API): Rejeita código duplicado e dimensões menores ou iguais a zero."""
+        AtividadeBiblioteca.objects.create(
+            codigo="CF1",
+            nome="G2XG",
+            tipologia="Confrontos",
+            tipo_ssp="Especial",
+        )
+
+        dup = self.client.post(
+            self.list_url,
+            {
+                "codigo": "cf1",
+                "nome": "Outro Confronto",
+                "tipologia": "Confrontos",
+                "tipo_ssp": "Especial",
+            },
+            content_type="application/json",
+        )
+        self.assertEqual(dup.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertIn("codigo", dup.json())
+
+        medidas_invalidas = self.client.post(
+            self.list_url,
+            {
+                "nome": "Posse Inválida",
+                "tipologia": "Jogo de Posse",
+                "tipo_ssp": "Especial",
+                "comprimento": 0,
+                "largura": -10,
+                "numero_jogadores": 0,
+            },
+            content_type="application/json",
+        )
+        self.assertEqual(medidas_invalidas.status_code, status.HTTP_400_BAD_REQUEST)
+        body = medidas_invalidas.json()
+        self.assertIn("comprimento", body)
+        self.assertIn("largura", body)
+        self.assertIn("numero_jogadores", body)
+
+
+class AtividadeBibliotecaCadastroUnitTests(SimpleTestCase):
+    """Testes unitários puros (em memória) da US19 / RF19 (Cadastrar atividade na biblioteca)."""
+
+    def test_us19_unitario_cenario1_rn01_rn02_calcula_area_e_classifica_dimensao(self):
+        """Cenário 1 / RN01 e RN02: Calcula área por jogador e classifica Pequeno/Médio/Grande."""
+        casos = [
+            ("G2XG", "Confrontos", 24, 25, 6, 100.0, "Pequeno", "CF | G2XG"),
+            ("RecPosPerd", "JC", 50, 50, 18, 2500 / 18, "Médio", "JC | RecPosPerd"),
+            ("Limite Médio", "Rondo", 20, 10, 1, 200.0, "Médio", "RD | Limite Médio"),
+            ("JS | 1ª/2ªConst", "Jogo Setorial", 52, 60, 12, 260.0, "Grande", "JS | 1ª/2ªConst"),
+        ]
+        for nome, tip, comp, larg, jog, area_esp, dim_esp, ssp_esp in casos:
+            with self.subTest(dimensao=dim_esp, nome=nome):
+                atividade = AtividadeBiblioteca(
+                    codigo="COD1",
+                    nome=nome,
+                    tipologia=tip,
+                    tipo_ssp="Especial",
+                    orientacao="Aquisição",
+                    comprimento=comp,
+                    largura=larg,
+                    numero_jogadores=jog,
+                )
+                atividade.clean()
+                self.assertAlmostEqual(atividade.area_por_jogador, area_esp)
+                self.assertEqual(atividade.dimensao_espaco, dim_esp)
+                self.assertEqual(atividade.atividade_ssp, ssp_esp)
+                self.assertEqual(str(atividade), f"COD1 - {ssp_esp}")
+
+    def test_us19_unitario_cenario1_rn01_rn02_pdi_dispensa_medidas_e_define_nao_definido(self):
+        """Cenário 1 / RN01 e RN02: Orientação PDI zera medidas e define Não Definido."""
+        atividade = AtividadeBiblioteca(
+            nome="DomOrien | Var1",
+            tipologia="Dinâmica de Passe",
+            tipo_ssp="Dirigido",
+            orientacao="PDI",
+            comprimento=20,
+            largura=20,
+            numero_jogadores=8,
+        )
+        atividade.clean()
+        self.assertIsNone(atividade.comprimento)
+        self.assertIsNone(atividade.largura)
+        self.assertIsNone(atividade.numero_jogadores)
+        self.assertIsNone(atividade.area_por_jogador)
+        self.assertEqual(atividade.dimensao_espaco, "Não Definido")
+
+        serializer = AtividadeBibliotecaSerializer(
+            data={
+                "nome": "DomOrien | Var1",
+                "tipologia": "DP",
+                "tipo_ssp": "Dirigido",
+                "orientacao": "PDI",
+                "comprimento": 20,
+                "largura": 20,
+                "numero_jogadores": 8,
+            }
+        )
+        self.assertTrue(serializer.is_valid(), serializer.errors)
+        self.assertIsNone(serializer.validated_data["comprimento"])
+        self.assertIsNone(serializer.validated_data["largura"])
+        self.assertIsNone(serializer.validated_data["numero_jogadores"])
+
+    def test_us19_unitario_cenario2_rn05_aceita_campos_opcionais_em_branco_ou_omitidos(self):
+        """Cenário 2 / RN05: Permite salvar sem momentos, fases, princípios e atributos."""
+        payloads = [
+            {
+                "nome": "Rondo Geral",
+                "tipologia": "Rondo",
+                "tipo_ssp": "Especial",
+            },
+            {
+                "nome": "Rondo Listas Vazias",
+                "tipologia": "RD",
+                "tipo_ssp": "Dirigido",
+                "orientacao": "",
+                "momentos_jogo": [],
+                "fases_jogo": [],
+                "comportamentos": [],
+                "atributos_tecnicos": [],
+            },
+            {
+                "nome": "Rondo Com Medidas Sem Contexto",
+                "tipologia": "Rondo",
+                "tipo_ssp": "Competitivo",
+                "comprimento": 20,
+                "largura": 20,
+                "numero_jogadores": 8,
+            },
+        ]
+        for payload in payloads:
+            with self.subTest(nome=payload["nome"]):
+                serializer = AtividadeBibliotecaSerializer(data=payload)
+                self.assertTrue(serializer.is_valid(), serializer.errors)
+                for campo in (
+                    "momentos_jogo",
+                    "fases_jogo",
+                    "comportamentos",
+                    "atributos_tecnicos",
+                ):
+                    self.assertEqual(serializer.validated_data.get(campo, []), [])
+
+        atividade = AtividadeBiblioteca(
+            nome="Rondo Geral",
+            tipologia="Rondo",
+            tipo_ssp="Especial",
+        )
+        atividade.clean()
+        self.assertIsNone(atividade.area_por_jogador)
+        self.assertEqual(atividade.dimensao_espaco, "Não Definido")
+        self.assertEqual(atividade.momentos_jogo, [])
+        self.assertEqual(atividade.fases_jogo, [])
+        self.assertEqual(atividade.comportamentos, [])
+        self.assertEqual(atividade.atributos_tecnicos, [])
+
+    def test_us19_unitario_rn05_normaliza_tipologia_e_listas_contextuais_validas(self):
+        """RN05: Aceita sigla de tipologia e normaliza listas N:N sem duplicar itens."""
+        serializer = AtividadeBibliotecaSerializer(
+            data={
+                "nome": "  Circ+CabRebFrontLat  ",
+                "tipologia": "dpd",
+                "tipo_ssp": "Dirigido",
+                "orientacao": "PDI",
+                "momentos_jogo": ["Defesa", "Defesa"],
+                "fases_jogo": ["1ª Construção", "2ª Construção"],
+                "comportamentos": ["  CoordLinDef  ", "CoordLinDef", "DefCruz"],
+                "atributos_tecnicos": ["Cab/Reb Frontal", "Cab/Reb  Frontal"],
+            }
+        )
+        self.assertTrue(serializer.is_valid(), serializer.errors)
+        dados = serializer.validated_data
+        self.assertEqual(dados["nome"], "Circ+CabRebFrontLat")
+        self.assertEqual(dados["tipologia"], "Dinâmica ProtDef")
+        self.assertEqual(dados["momentos_jogo"], ["Defesa"])
+        self.assertEqual(dados["fases_jogo"], ["1ª Construção", "2ª Construção"])
+        self.assertEqual(dados["comportamentos"], ["CoordLinDef", "DefCruz"])
+        self.assertEqual(dados["atributos_tecnicos"], ["Cab/Reb Frontal"])
+
+    def test_us19_unitario_rn01_rejeita_medidas_parciais_ou_nao_positivas(self):
+        """RN01: Rejeita medidas de espaço incompletas ou com valores <= 0."""
+        s_parcial = AtividadeBibliotecaSerializer(
+            data={
+                "nome": "Posse Parcial",
+                "tipologia": "Jogo de Posse",
+                "tipo_ssp": "Especial",
+                "comprimento": 30,
+                "largura": 25,
+            }
+        )
+        self.assertFalse(s_parcial.is_valid())
+        self.assertIn("dimensao_espaco", s_parcial.errors)
+
+        atv_parcial = AtividadeBiblioteca(
+            nome="Posse Parcial",
+            tipologia="Jogo de Posse",
+            tipo_ssp="Especial",
+            comprimento=30,
+            largura=25,
+        )
+        with self.assertRaises(ValidationError) as ctx_parcial:
+            atv_parcial.clean()
+        self.assertIn("dimensao_espaco", ctx_parcial.exception.message_dict)
+
+        s_zero = AtividadeBibliotecaSerializer(
+            data={
+                "nome": "Posse Zero",
+                "tipologia": "Jogo de Posse",
+                "tipo_ssp": "Especial",
+                "comprimento": 0,
+                "largura": -5,
+                "numero_jogadores": 0,
+            }
+        )
+        self.assertFalse(s_zero.is_valid())
+        self.assertIn("comprimento", s_zero.errors)
+        self.assertIn("largura", s_zero.errors)
+        self.assertIn("numero_jogadores", s_zero.errors)
+
+        atv_zero = AtividadeBiblioteca(
+            nome="Posse Zero",
+            tipologia="Jogo de Posse",
+            tipo_ssp="Especial",
+            comprimento=0,
+            largura=-5,
+            numero_jogadores=0,
+        )
+        with self.assertRaises(ValidationError) as ctx_zero:
+            atv_zero.clean()
+        for campo in ("comprimento", "largura", "numero_jogadores"):
+            self.assertIn(campo, ctx_zero.exception.message_dict)
+
+    def test_us19_unitario_rejeita_campos_obrigatorios_ausentes_ou_opcoes_invalidas(self):
+        """Valida rejeição de nome vazio e opções inválidas de tipologia, SSP e contexto."""
+        base = {
+            "nome": "Rondo 4x2",
+            "tipologia": "Rondo",
+            "tipo_ssp": "Especial",
+        }
+        casos = [
+            ("nome", {**base, "nome": "   "}),
+            ("tipologia", {**base, "tipologia": "Inexistente"}),
+            ("tipo_ssp", {**base, "tipo_ssp": "Recreativo"}),
+            ("orientacao", {**base, "orientacao": "Invalida"}),
+            ("momentos_jogo", {**base, "momentos_jogo": ["Contra-ataque Inválido"]}),
+            ("fases_jogo", {**base, "fases_jogo": ["Fase Inexistente"]}),
+        ]
+        for campo_erro, payload in casos:
+            with self.subTest(campo=campo_erro):
+                serializer = AtividadeBibliotecaSerializer(data=payload)
+                self.assertFalse(serializer.is_valid())
+                self.assertIn(campo_erro, serializer.errors)
+
+        atv_sem_nome = AtividadeBiblioteca(nome="   ", tipologia="Rondo", tipo_ssp="Especial")
+        with self.assertRaises(ValidationError) as ctx:
+            atv_sem_nome.clean()
+        self.assertIn("nome", ctx.exception.message_dict)
+
+    def test_us19_unitario_valida_unicidade_e_normalizacao_de_codigo_customizado(self):
+        """Valida normalização para maiúsculas e rejeição de código duplicado no catálogo."""
+        base = {
+            "codigo": "  ec1 ",
+            "nome": "JC | 2Eq MeioCampo",
+            "tipologia": "Jogo Condicionante",
+            "tipo_ssp": "Competitivo",
+        }
+        with patch.object(AtividadeBiblioteca.objects, "filter") as mock_filter:
+            mock_filter.return_value.exists.return_value = False
+            s_ok = AtividadeBibliotecaSerializer(data=base)
+            self.assertTrue(s_ok.is_valid(), s_ok.errors)
+            self.assertEqual(s_ok.validated_data["codigo"], "EC1")
+            mock_filter.assert_called_once_with(codigo__iexact="EC1")
+
+        with patch.object(AtividadeBiblioteca.objects, "filter") as mock_filter:
+            mock_filter.return_value.exists.return_value = True
+            s_dup = AtividadeBibliotecaSerializer(data=base)
+            self.assertFalse(s_dup.is_valid())
+            self.assertIn("codigo", s_dup.errors)
+
 
 class AtividadeSessaoApiTests(UsuarioAprovadoMixin, APITestCase):
     """Testes automatizados das US13, US14 e US23 baseados na planilha oficial."""
