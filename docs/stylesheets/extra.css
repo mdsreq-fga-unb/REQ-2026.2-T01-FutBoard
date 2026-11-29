@@ -536,10 +536,10 @@
   border-bottom: 0;
 }
 
-/* Colunas (total 100%): 1. Iteração | 2. Datas | 3. Escopo | 4. Técnicas | 5. Status */
+/* Colunas (total 100%): 1. Iteração | 2. Fase do RAD | 3. Datas | 4. Escopo | 5. Técnicas | 6. Status */
 .tabela-cronograma-html th:nth-child(1),
 .tabela-cronograma-html td:nth-child(1) {
-  width: 13%;
+  width: 12%;
   text-align: center;
   font-weight: 700;
   white-space: nowrap;
@@ -547,24 +547,30 @@
 
 .tabela-cronograma-html th:nth-child(2),
 .tabela-cronograma-html td:nth-child(2) {
-  width: 12%;
+  width: 18%;
   text-align: center;
-  white-space: nowrap;
 }
 
 .tabela-cronograma-html th:nth-child(3),
 .tabela-cronograma-html td:nth-child(3) {
-  width: 33%;
+  width: 9%;
+  text-align: center;
+  white-space: nowrap;
 }
 
 .tabela-cronograma-html th:nth-child(4),
 .tabela-cronograma-html td:nth-child(4) {
-  width: 27%;
+  width: 22%;
 }
 
 .tabela-cronograma-html th:nth-child(5),
 .tabela-cronograma-html td:nth-child(5) {
-  width: 15%;
+  width: 20%;
+}
+
+.tabela-cronograma-html th:nth-child(6),
+.tabela-cronograma-html td:nth-child(6) {
+  width: 19%;
   text-align: center;
 }
 
