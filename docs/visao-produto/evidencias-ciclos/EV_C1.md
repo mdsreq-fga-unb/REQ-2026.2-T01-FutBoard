@@ -101,7 +101,7 @@
     | Os critérios de aceitação foram atendidos? | [Issue US01](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/issues/23) | [x] |
     | O código foi integrado na branch main e revisado? | [PR #22](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/22), integrado na `staging` (pendente integração na `main`). | [] |
     | Os workflows de CI/CD do projeto foram executados com sucesso? | Faltam resultados do workflow pois nao tem ci cd nas us01  ([deploy.yml](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/blob/main/.github/workflows/deploy.yml)); não há workflow de CI para o código na `main`. | [] |
-    | Os testes relacionados foram executados com sucesso? | Testes unitários do backend em [`Resultados Testes Unitários`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/issues/23#issuecomment-7116241276) Testes do Frontend [`Resultado Testes Exploratório`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/issues/23#issuecomment-7219972939). | [x] |
+    | Os testes relacionados foram executados com sucesso? | Testes unitários do backend em [`Resultados Testes Unitários`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/issues/23#issuecomment-7116241276). | [x] |
     | Os Requisitos Não Funcionais (RNFs) vinculados foram verificados? |RNF verificado em [`Evidencia RNF02`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/issues/23#issuecomment-7220298749) | [x] |
     | A verificação integrada dos fluxos foi realizada com sucesso? | Nao se aplica, pois o macrociclo depende apenas de si mesmo para ser criado. | [x] |
     | A documentação e evidências da entrega estão atualizadas? | Esta página de evidências, atualizada em 27/11/2026. | [x] |
@@ -111,10 +111,10 @@
 
     | Critério do DoD | Evidência | Status |
     | :--- | :--- | :---: |
-    | Os critérios de aceitação foram atendidos? | [Issue US02](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/issues/27) | [] |
+    | Os critérios de aceitação foram atendidos? | [Issue US02](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/issues/27) | [x] |
     | O código foi integrado na branch main e revisado? | [PR #22](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/22), integrado na `staging` (pendente integração na `main`). | [] |
     | Os workflows de CI/CD do projeto foram executados com sucesso? | Faltam resultados do workflow pois nao tem ci cd nas us02 ([deploy.yml](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/blob/main/.github/workflows/deploy.yml)); não há workflow de CI para o código na `main`. | [] |
-    | Os testes relacionados foram executados com sucesso? | Testes unitários do backend em [`Resultados Testes Unitários`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/issues/27#issuecomment-7116419249) Testes do Frontend [`Resultado Testes Exploratório`](). | [] |
+    | Os testes relacionados foram executados com sucesso? | Testes unitários do backend em [`Resultados Testes Unitários`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/issues/27#issuecomment-7116419249). | [x] |
     | Os Requisitos Não Funcionais (RNFs) vinculados foram verificados? | RNF verificado em [`Evidencia RNF02`](inserir link aqui) | [] |
     | A verificação integrada dos fluxos foi realizada com sucesso? | Nao se aplica, pois o macrociclo depende apenas de si mesmo para ser criado. | [] |
     | A documentação e evidências da entrega estão atualizadas? | Esta página de evidências, atualizada em 29/11/2026. | [x] |
@@ -127,7 +127,7 @@
     | Os critérios de aceitação foram atendidos? | [Issue US04](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/issues/28) | [] |
     | O código foi integrado na branch main e revisado? | [PR #49](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/49), integrado na `staging` (pendente integração na `main`). | [] |
     | Os workflows de CI/CD do projeto foram executados com sucesso? | Faltam resultados do workflow pois nao tem ci cd nas us04 ([deploy.yml](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/blob/main/.github/workflows/deploy.yml)); não há workflow de CI para o código na `main`. | [] |
-    | Os testes relacionados foram executados com sucesso? | Testes unitários do backend em [`Resultados Testes Unitários`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/issues/28#issuecomment-7256326261) Testes do Frontend [`Resultado Testes Exploratório`](inserir link aqui). | [x] |
+    | Os testes relacionados foram executados com sucesso? | Testes unitários do backend em [`Resultados Testes Unitários`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/issues/28#issuecomment-7256326261). | [x] |
     | Os Requisitos Não Funcionais (RNFs) vinculados foram verificados? | RNF verificado em [`Evidencia RNF02`](inserir link aqui) | [] |
     | A verificação integrada dos fluxos foi realizada com sucesso? | Nao se aplica, pois o macrociclo depende apenas de si mesmo para ser criado. | [] |
     | A documentação e evidências da entrega estão atualizadas? | Esta página de evidências, atualizada em 29/11/2026. | [x] |
@@ -137,10 +137,10 @@
 
     | Critério do DoD | Evidência | Status |
     | :--- | :--- | :---: |
-    | Os critérios de aceitação foram atendidos? | [Issue US05](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/issues/29) | [] |
+    | Os critérios de aceitação foram atendidos? | [Issue US05](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/issues/29) | [x] |
     | O código foi integrado na branch main e revisado? | [PR #49](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/49), integrado na `staging` (pendente integração na `main`). | [] |
     | Os workflows de CI/CD do projeto foram executados com sucesso? | Faltam resultados do workflow pois nao tem ci cd nas us05 ([deploy.yml](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/blob/main/.github/workflows/deploy.yml)); não há workflow de CI para o código na `main`. | [] |
-    | Os testes relacionados foram executados com sucesso? | Testes unitários do backend em [`Resultados Testes Unitários`](inserir link aqui) Testes do Frontend [`Resultado Testes Exploratório`](inserir link aqui). | [] |
+    | Os testes relacionados foram executados com sucesso? | Testes unitários do backend em [`Resultados Testes Unitários`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/issues/29#issuecomment-7256724427). | [] |
     | Os Requisitos Não Funcionais (RNFs) vinculados foram verificados? | RNF verificado em [`Evidencia RNF02`](inserir link aqui) | [] |
     | A verificação integrada dos fluxos foi realizada com sucesso? | Nao se aplica, pois o macrociclo depende apenas de si mesmo para ser criado. | [] |
     | A documentação e evidências da entrega estão atualizadas? | Esta página de evidências, atualizada em 29/11/2026. | [x] |
@@ -153,7 +153,7 @@
     | Os critérios de aceitação foram atendidos? | [Issue US07](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/issues/30) | [] |
     | O código foi integrado na branch main e revisado? | [PR #25](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/25), integrado na `staging` (pendente integração na `main`). | [] |
     | Os workflows de CI/CD do projeto foram executados com sucesso? | Faltam resultados do workflow pois nao tem ci cd nas us07 ([deploy.yml](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/blob/main/.github/workflows/deploy.yml)); não há workflow de CI para o código na `main`. | [] |
-    | Os testes relacionados foram executados com sucesso? | Testes unitários do backend em [`Resultados Testes Unitários`](inserir link aqui) Testes do Frontend [`Resultado Testes Exploratório`](inserir link aqui). | [] |
+    | Os testes relacionados foram executados com sucesso? | Testes unitários do backend em [`Resultados Testes Unitários`](inserir link aqui). | [] |
     | Os Requisitos Não Funcionais (RNFs) vinculados foram verificados? | RNF verificado em [`Evidencia RNF02`](inserir link aqui) | [] |
     | A verificação integrada dos fluxos foi realizada com sucesso? | Nao se aplica, pois o macrociclo depende apenas de si mesmo para ser criado. | [] |
     | A documentação e evidências da entrega estão atualizadas? | Esta página de evidências, atualizada em 29/11/2026. | [x] |
@@ -166,7 +166,7 @@
     | Os critérios de aceitação foram atendidos? | [Issue US08](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/issues/31) | [] |
     | O código foi integrado na branch main e revisado? | [PR #25](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/25), integrado na `staging` (pendente integração na `main`). | [] |
     | Os workflows de CI/CD do projeto foram executados com sucesso? | Faltam resultados do workflow pois nao tem ci cd nas us08 ([deploy.yml](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/blob/main/.github/workflows/deploy.yml)); não há workflow de CI para o código na `main`. | [] |
-    | Os testes relacionados foram executados com sucesso? | Testes unitários do backend em [`Resultados Testes Unitários`](inserir link aqui) Testes do Frontend [`Resultado Testes Exploratório`](inserir link aqui). | [] |
+    | Os testes relacionados foram executados com sucesso? | Testes unitários do backend em [`Resultados Testes Unitários`](inserir link aqui). | [] |
     | Os Requisitos Não Funcionais (RNFs) vinculados foram verificados? | RNF verificado em [`Evidencia RNF02`](inserir link aqui) | [] |
     | A verificação integrada dos fluxos foi realizada com sucesso? | Nao se aplica, pois o macrociclo depende apenas de si mesmo para ser criado. | [] |
     | A documentação e evidências da entrega estão atualizadas? | Esta página de evidências, atualizada em 29/11/2026. | [x] |
