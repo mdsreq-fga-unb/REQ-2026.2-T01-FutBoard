@@ -48,16 +48,53 @@ class MesocicloUnitTests(SimpleTestCase):
         self.assertEqual(validado["nome"], "ME1 - Preparatório")
 
     def test_us04_unitario_cenario2_impede_cadastro_sem_macrociclo_pai(self):
-        """Cenário 2 (Erro): Impede cadastro quando nenhum macrociclo prévio é informado."""
-        serializer = MesocicloSerializer(
-            data={
+        """Cenário 2 (Erro) / RN04: Impede cadastro sem macrociclo pai (ausente, nulo ou vazio)."""
+        payloads_invalidos = [
+            {
                 "nome": "ME1 - Sem Pai",
                 "data_inicio": "2026-08-01",
                 "data_termino": "2026-08-15",
-            }
+            },
+            {
+                "macrociclo": None,
+                "nome": "ME1 - Pai Nulo",
+                "data_inicio": "2026-08-01",
+                "data_termino": "2026-08-15",
+            },
+            {
+                "macrociclo": "",
+                "nome": "ME1 - Pai Vazio",
+                "data_inicio": "2026-08-01",
+                "data_termino": "2026-08-15",
+            },
+        ]
+
+        for payload in payloads_invalidos:
+            with self.subTest(macrociclo=payload.get("macrociclo", "<ausente>")):
+                serializer = MesocicloSerializer(data=payload)
+                self.assertFalse(serializer.is_valid())
+                self.assertIn("macrociclo", serializer.errors)
+                self.assertTrue(len(serializer.errors["macrociclo"]) > 0)
+
+    def test_us04_unitario_model_impede_mesociclo_sem_macrociclo_pai_rn04(self):
+        """RN04: Valida no modelo que um mesociclo sem macrociclo pai falha na validação."""
+        mesociclo = Mesociclo(
+            nome="ME1 - Sem Macrociclo",
+            data_inicio=date(2026, 8, 1),
+            data_termino=date(2026, 8, 15),
         )
+        with self.assertRaises(ValidationError) as ctx:
+            mesociclo.clean_fields()
+        self.assertIn("macrociclo", ctx.exception.message_dict)
+
+    def test_us04_unitario_rejeita_campos_obrigatorios_ausentes_ou_vazios(self):
+        """Cenário 1/2: Rejeita cadastro quando nome ou datas obrigatórias faltam."""
+        serializer = MesocicloSerializer(data={"nome": ""})
         self.assertFalse(serializer.is_valid())
         self.assertIn("macrociclo", serializer.errors)
+        self.assertIn("nome", serializer.errors)
+        self.assertIn("data_inicio", serializer.errors)
+        self.assertIn("data_termino", serializer.errors)
 
     def test_us04_unitario_rejeita_datas_fora_do_macrociclo_ou_invertidas_rn04(self):
         """RN04: Impede cadastro com datas fora do macrociclo pai ou término < início."""
@@ -180,6 +217,7 @@ class MesocicloApiTests(TestCase):
         }
 
     def test_cadastra_mesociclo_associado_ao_macrociclo(self):
+        """Cenário 1 (API): Salva mesociclo com nome, datas e macrociclo pai válido."""
         response = self.client.post(
             self.list_url,
             self.dados_validos(),
@@ -188,7 +226,59 @@ class MesocicloApiTests(TestCase):
 
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
         self.assertEqual(Mesociclo.objects.count(), 1)
-        self.assertEqual(response.json()["macrociclo"], self.macrociclo.id)
+        body = response.json()
+        self.assertEqual(body["macrociclo"], self.macrociclo.id)
+        self.assertEqual(body["nome"], "Preparação física")
+        self.assertEqual(body["data_inicio"], "2026-02-01")
+        self.assertEqual(body["data_termino"], "2026-03-31")
+
+    def test_us04_api_cenario2_impede_cadastro_sem_macrociclo_pai_rn04(self):
+        """Cenário 2 (Erro) / RN04 (API): Impede cadastro sem macrociclo pai válido."""
+        casos = [
+            {
+                "nome": "Mesociclo sem pai",
+                "data_inicio": "2026-02-01",
+                "data_termino": "2026-03-31",
+            },
+            {
+                "macrociclo": None,
+                "nome": "Mesociclo pai nulo",
+                "data_inicio": "2026-02-01",
+                "data_termino": "2026-03-31",
+            },
+            {
+                "macrociclo": 99999,
+                "nome": "Mesociclo pai inexistente",
+                "data_inicio": "2026-02-01",
+                "data_termino": "2026-03-31",
+            },
+        ]
+
+        for payload in casos:
+            with self.subTest(macrociclo=payload.get("macrociclo", "<ausente>")):
+                response = self.client.post(
+                    self.list_url,
+                    payload,
+                    content_type="application/json",
+                )
+                self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+                self.assertIn("macrociclo", response.json())
+                self.assertEqual(Mesociclo.objects.count(), 0)
+
+    def test_us04_api_rejeita_campos_obrigatorios_ausentes(self):
+        """Cenário 1/2 (API): Impede cadastro quando nome ou datas obrigatórias faltam."""
+        response = self.client.post(
+            self.list_url,
+            {"macrociclo": self.macrociclo.id},
+            content_type="application/json",
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        body = response.json()
+        self.assertIn("nome", body)
+        self.assertIn("data_inicio", body)
+        self.assertIn("data_termino", body)
+        self.assertEqual(Mesociclo.objects.count(), 0)
 
     def test_edita_nome_sem_alterar_macrociclo(self):
         mesociclo = Mesociclo.objects.create(
@@ -218,6 +308,7 @@ class MesocicloApiTests(TestCase):
 
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
         self.assertIn("data_termino", response.json())
+        self.assertEqual(Mesociclo.objects.count(), 0)
 
 
 class MicrocicloApiTests(TestCase):
