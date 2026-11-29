@@ -119,7 +119,7 @@
 
     | Critério do DoD | Evidência | Status |
     | :--- | :--- | :---: |
-    | Os critérios de aceitação foram atendidos? | [Issue US11](insira o link aqui) | [] |
+    | Os critérios de aceitação foram atendidos? | [Issue US11](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/issues/33) | [x] |
     | O código foi integrado na branch main e revisado? | [PR #45](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/45) (revertido no [PR #46](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/46) e reintegrado no [PR #48](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/48)) e [PR #51](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/51), integrados na `staging` (pendente integração na `main`). | [] |
     | Os workflows de CI/CD do projeto foram executados com sucesso? | Faltam resultados do workflow pois nao tem ci cd nas us11 ([deploy.yml](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/blob/main/.github/workflows/deploy.yml)); não há workflow de CI para o código na `main`. | [] |
     | Os testes relacionados foram executados com sucesso? | Testes unitários do backend em [`Resultados Testes Unitários`](insira o link aqui). | [] |
