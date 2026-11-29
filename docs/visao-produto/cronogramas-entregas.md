@@ -83,7 +83,7 @@ O cronograma está organizado em iterações semanais distribuídas pelas fases 
 <td>26/10<br>-<br>02/11</td>
 <td><a href="../Requisitos-de-Software/#rf10">US10</a><br><a href="../Requisitos-de-Software/#rf11">US11</a><br><a href="../Requisitos-de-Software/#rf16">US16</a><br><a href="../Requisitos-de-Software/#rf17">US17</a><br><a href="../Requisitos-de-Software/#rf19">US19</a><br><a href="../Requisitos-de-Software/#rf20">US20</a><br><a href="../Requisitos-de-Software/#rf23">US23</a><br><a href="../Requisitos-de-Software/#rf13">US13</a></td>
 <td><a href="../evidencias-ciclos/EV_C2/#eng-requisitos">Validação Cliente</a><br><a href="../evidencias-ciclos/EV_C2/#eng-requisitos">Protótipo Baixa Fid.</a><br><a href="../evidencias-ciclos/EV_C2/#dod">DoD</a></td>
-<td>Finalizado</td>
+<td>Pendente integracao na main e testes. Replanejado</td>
 </tr>
 
 <tr>
@@ -92,7 +92,7 @@ O cronograma está organizado em iterações semanais distribuídas pelas fases 
 <td>02/11<br>-<br>09/11</td>
 <td><a href="../Requisitos-de-Software/#rf14">US14</a><br><a href="../Requisitos-de-Software/#rf22">US22</a><br><a href="../Requisitos-de-Software/#rf24">US24</a><br><a href="../Requisitos-de-Software/#rf27">US27</a><br><a href="../Requisitos-de-Software/#rf28">US28</a></td>
 <td><a href="../evidencias-ciclos/EV_C3/#eng-requisitos">Validação Cliente</a><br><a href="../evidencias-ciclos/EV_C3/#eng-requisitos">Protótipo Baixa Fid.</a><br><a href="../evidencias-ciclos/EV_C3/#dod">DoD</a></td>
-<td>Finalizado</td>
+<td>Pendente integracao na main e testes. Replanejado</td>
 </tr>
 
 <tr>
@@ -101,7 +101,7 @@ O cronograma está organizado em iterações semanais distribuídas pelas fases 
 <td>09/11<br>-<br>16/11</td>
 <td><a href="../Requisitos-de-Software/#rf25">US25</a><br><a href="../Requisitos-de-Software/#rf26">US26</a><br><a href="../Requisitos-de-Software/#rf32">US32</a><br><a href="../Requisitos-de-Software/#rf35">US35</a><br><a href="../Requisitos-de-Software/#rf38">US38</a></td>
 <td><a href="../evidencias-ciclos/EV_C4/#eng-requisitos">Validação Cliente</a><br><a href="../evidencias-ciclos/EV_C4/#eng-requisitos">Protótipo Baixa Fid.</a><br><a href="../evidencias-ciclos/EV_C4/#dod">DoD</a></td>
-<td>Em andamento</td>
+<td>Pendente integracao na main e testes. Replanejado</td>
 </tr>
 
 <tr>
@@ -110,7 +110,7 @@ O cronograma está organizado em iterações semanais distribuídas pelas fases 
 <td>16/11<br>-<br>23/11</td>
 <td><a href="../Requisitos-de-Software/#rf37">US37</a><br><a href="../Requisitos-de-Software/#rf39">US39</a><br><a href="../Requisitos-de-Software/#rf40">US40</a><br><a href="../Requisitos-de-Software/#rf36">US36</a><br>Importacao dos dados atuais do técnico</td>
 <td><a href="../evidencias-ciclos/EV_C5/#eng-requisitos">Validação Cliente</a><br><a href="../evidencias-ciclos/EV_C5/#eng-requisitos">Protótipo Baixa Fid.</a><br><a href="../evidencias-ciclos/EV_C5/#dod">DoD</a></td>
-<td>Planejado</td>
+<td>Pendente integracao na main e testes. Replanejado</td>
 </tr>
 
 <tr>
@@ -119,7 +119,7 @@ O cronograma está organizado em iterações semanais distribuídas pelas fases 
 <td>25/11<br>-<br>28/11</td>
 <td>Homologação assistida<br>Implantação</td>
 <td>Validação Cliente<br>Teste de Aceitação</td>
-<td>Planejado</td>
+<td>Pendente integracao na main e testes. Replanejado</td>
 </tr>
 
 <tr>
@@ -128,7 +128,7 @@ O cronograma está organizado em iterações semanais distribuídas pelas fases 
 <td>28/11<br>-<br>30/11</td>
 <td>Entrega final do MVP</td>
 <td>Validação Cliente (aceite final)</td>
-<td>Planejado</td>
+<td>Planejada</td>
 </tr>
 
 </tbody>
