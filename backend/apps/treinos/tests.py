@@ -1,12 +1,13 @@
 """Testes da API de sessões e biblioteca de treinos."""
 
 from datetime import date
-from unittest.mock import patch
+from unittest.mock import PropertyMock, patch
 
 from django.apps import apps
 from django.core.exceptions import ValidationError
 from django.test import SimpleTestCase, TestCase
 from rest_framework import status
+from rest_framework.exceptions import ValidationError as DRFValidationError
 from rest_framework.test import APITestCase
 
 from apps.ciclos.models import Macrociclo, Mesociclo, Microciclo
@@ -20,6 +21,7 @@ from .models import (
     ComportamentoTatico,
     Sessao,
     calcular_area_e_dimensao,
+    calcular_indicadores_treino,
     calcular_informacoes_atividades_treino,
     calcular_informacoes_espaco_treino,
     identificador_atividade_distinta,
@@ -31,6 +33,7 @@ from .serializers import (
     ComportamentoTaticoSerializer,
     InformacoesAtividadesTreinoSerializer,
     InformacoesEspacoTreinoSerializer,
+    SessaoSerializer,
 )
 
 
@@ -2563,3 +2566,338 @@ class InformacoesEspacoTreinoApiTests(UsuarioAprovadoMixin, APITestCase):
         self.assertTrue(r_vazio.json()["estado_vazio"])
         self.assertEqual(r_vazio.json()["mensagem"], MENSAGEM_ESPACO_VAZIO)
         self.assertEqual(r_vazio.json()["minutos_totais_liquidos"], 0)
+
+
+class SessaoEdicaoUnitTests(SimpleTestCase):
+    """Testes unitários puros (em memória) da US17 / RF17 (Editar sessão)."""
+
+    def _microciclo_em_memoria(self, micro_id=100, nome="Microciclo Transição"):
+        macro = Macrociclo(
+            id=1,
+            codigo="MC-01",
+            nome="Temporada 2026",
+            data_inicio=date(2026, 1, 1),
+            data_termino=date(2026, 12, 31),
+        )
+        meso = Mesociclo(
+            id=10,
+            macrociclo=macro,
+            nome="Preparação Geral",
+            data_inicio=date(2026, 2, 1),
+            data_termino=date(2026, 6, 30),
+        )
+        return Microciclo(
+            id=micro_id,
+            mesociclo=meso,
+            nome=nome,
+            data_inicio=date(2026, 3, 28),
+            data_termino=date(2026, 4, 4),
+        )
+
+    def _sessao_em_memoria(self, micro=None, data_sessao=date(2026, 3, 30)):
+        micro_pai = micro or self._microciclo_em_memoria()
+        return Sessao(
+            id=200,
+            microciclo=micro_pai,
+            sequencia=1,
+            nome="Sessão Inicial",
+            data=data_sessao,
+        )
+
+    def _atividade_em_memoria(self, sessao, ordem, tempo, nome="Atividade", codigo=""):
+        return AtividadeSessao(
+            id=ordem * 10 + tempo,
+            sessao=sessao,
+            nome=nome,
+            codigo=codigo,
+            tipologia="Jogo de Posse",
+            tipo_ssp="Especial",
+            ordem=ordem,
+            tempo=tempo,
+        )
+
+    def test_us17_unitario_cenario1_edita_nome_data_e_atualiza_mes_preservando_vinculo(self):
+        """Cenário 1 / RN04: Atualiza nome, data e mês mantendo sequência e microciclo pai."""
+        sessao = self._sessao_em_memoria()
+        self.assertEqual(SessaoSerializer(sessao).data["mes"], "Março")
+
+        serializer = SessaoSerializer(
+            instance=sessao,
+            data={"nome": "Sessão Tática Ajustada", "data": "2026-04-02"},
+            partial=True,
+        )
+        self.assertTrue(serializer.is_valid(), serializer.errors)
+        self.assertEqual(serializer.validated_data["nome"], "Sessão Tática Ajustada")
+        self.assertEqual(serializer.validated_data["data"], date(2026, 4, 2))
+
+        sessao.nome = serializer.validated_data["nome"]
+        sessao.data = serializer.validated_data["data"]
+        sessao.clean()
+
+        dados = SessaoSerializer(sessao).data
+        self.assertEqual(dados["nome"], "Sessão Tática Ajustada")
+        self.assertEqual(dados["data"], "2026-04-02")
+        self.assertEqual(dados["mes"], "Abril")
+        self.assertEqual(dados["sequencia"], 1)
+        self.assertEqual(dados["microciclo"], 100)
+
+    def test_us17_unitario_cenario1_edicao_reflete_em_agrupamentos_de_graficos(self):
+        """Cenário 1 / RNF04: Alteração de nome, data e mês reflete imediatamente nos gráficos."""
+        sessao = self._sessao_em_memoria(data_sessao=date(2026, 3, 30))
+        atividade = self._atividade_em_memoria(sessao, ordem=1, tempo=20, nome="Posse 6x6")
+
+        antes = calcular_informacoes_atividades_treino([atividade])
+        self.assertEqual(antes["execucoes"][0]["sessao_nome"], "Sessão Inicial")
+        self.assertEqual(antes["execucoes"][0]["data"], "2026-03-30")
+        self.assertEqual(antes["execucoes"][0]["mes"], "Março")
+
+        sessao.nome = "Sessão Reagendada"
+        sessao.data = date(2026, 4, 2)
+        sessao.clean()
+
+        depois = calcular_informacoes_atividades_treino([atividade])
+        self.assertEqual(depois["execucoes"][0]["sessao_nome"], "Sessão Reagendada")
+        self.assertEqual(depois["execucoes"][0]["data"], "2026-04-02")
+        self.assertEqual(depois["execucoes"][0]["mes"], "Abril")
+
+    def test_us17_unitario_cenario2_rn03_recalcula_tempo_ao_alterar_ou_remover_atividades(self):
+        """Cenário 2 / RN03: Alterar duração/ordem ou remover atividade recalcula tempo líquido."""
+        sessao = self._sessao_em_memoria()
+        atv1 = self._atividade_em_memoria(sessao, ordem=1, tempo=15, nome="Grupo A")
+        atv2 = self._atividade_em_memoria(sessao, ordem=1, tempo=25, nome="Grupo B")
+        atv3 = self._atividade_em_memoria(sessao, ordem=2, tempo=20, nome="Grupo C")
+
+        with patch.object(Sessao, "atividades", new_callable=PropertyMock) as mock_atividades:
+            mock_atividades.return_value.all.return_value = [atv1, atv2, atv3]
+            self.assertEqual(sessao.tempo_liquido, 45)
+            self.assertEqual(sessao.numero_execucoes, 2)
+
+            atv2.tempo = 10
+            self.assertEqual(sessao.tempo_liquido, 35)
+            self.assertEqual(sessao.numero_execucoes, 2)
+
+            atv3.ordem = 1
+            self.assertEqual(sessao.tempo_liquido, 20)
+            self.assertEqual(sessao.numero_execucoes, 1)
+
+            mock_atividades.return_value.all.return_value = [atv1, atv2]
+            self.assertEqual(sessao.tempo_liquido, 15)
+            self.assertEqual(sessao.numero_execucoes, 1)
+
+            mock_atividades.return_value.all.return_value = []
+            self.assertEqual(sessao.tempo_liquido, 0)
+            self.assertEqual(sessao.numero_execucoes, 0)
+
+    def test_us17_unitario_rnf04_recalculo_reflete_nos_indicadores_globais(self):
+        """Cenário 2 / RNF04: Alterar e remover atividades recalcula métricas globais (RN03)."""
+        sessao = self._sessao_em_memoria()
+        atv1 = self._atividade_em_memoria(sessao, ordem=1, tempo=15, nome="A", codigo="JP1")
+        atv2 = self._atividade_em_memoria(sessao, ordem=1, tempo=25, nome="B", codigo="JP2")
+        atv3 = self._atividade_em_memoria(sessao, ordem=2, tempo=20, nome="C", codigo="RD1")
+
+        with patch.object(Sessao, "atividades", new_callable=PropertyMock) as mock_atividades:
+            mock_atividades.return_value.all.return_value = [atv1, atv2, atv3]
+            ind_inicial = calcular_indicadores_treino([sessao])
+            self.assertEqual(ind_inicial["minutos_totais"], 45)
+            self.assertEqual(ind_inicial["numero_execucoes"], 2)
+
+            atv2.tempo = 10
+            mock_atividades.return_value.all.return_value = [atv1, atv2]
+            ind_apos_edicao = calcular_indicadores_treino([sessao])
+            self.assertEqual(ind_apos_edicao["minutos_totais"], 15)
+            self.assertEqual(ind_apos_edicao["numero_execucoes"], 1)
+            self.assertEqual(ind_apos_edicao["minutos_por_sessao"], 15.0)
+            self.assertEqual(ind_apos_edicao["minutos_por_execucao"], 15.0)
+
+    def test_us17_unitario_rn04_impede_alterar_ou_desvincular_microciclo_na_edicao(self):
+        """RN04: Impede trocar o microciclo pai ou desvincular a sessão durante a edição."""
+        micro_original = self._microciclo_em_memoria(micro_id=100, nome="MC Original")
+        outro_micro = self._microciclo_em_memoria(micro_id=101, nome="MC Outro")
+        sessao = self._sessao_em_memoria(micro=micro_original)
+
+        with self.assertRaises(DRFValidationError) as ctx:
+            SessaoSerializer(instance=sessao).validate({"microciclo": outro_micro})
+        self.assertIn("microciclo", ctx.exception.detail)
+
+        for valor_invalido in (None, ""):
+            with self.subTest(microciclo=valor_invalido):
+                serializer = SessaoSerializer(
+                    instance=sessao,
+                    data={"microciclo": valor_invalido},
+                    partial=True,
+                )
+                self.assertFalse(serializer.is_valid())
+                self.assertIn("microciclo", serializer.errors)
+
+    def test_us17_unitario_rn04_rejeita_edicao_com_data_fora_do_microciclo_ou_nome_vazio(self):
+        """RN04 / Cenário 1: Rejeita edição com data fora do microciclo ou nome em branco."""
+        sessao = self._sessao_em_memoria()
+
+        for data_invalida in ("2026-03-27", "2026-04-05"):
+            with self.subTest(data=data_invalida):
+                serializer = SessaoSerializer(
+                    instance=sessao,
+                    data={"data": data_invalida},
+                    partial=True,
+                )
+                self.assertFalse(serializer.is_valid())
+                self.assertIn("data", serializer.errors)
+
+        for nome_invalido in ("", "   "):
+            with self.subTest(nome=nome_invalido):
+                serializer = SessaoSerializer(
+                    instance=sessao,
+                    data={"nome": nome_invalido},
+                    partial=True,
+                )
+                self.assertFalse(serializer.is_valid())
+                self.assertIn("nome", serializer.errors)
+
+
+class SessaoEdicaoApiTests(UsuarioAprovadoMixin, TestCase):
+    """Testes de API da US17 / RF17 (Editar sessão — RN03, RN04 e RNF04)."""
+
+    list_url = "/api/treinos/sessoes/"
+
+    def setUp(self):
+        super().setUp()
+        self.macrociclo = Macrociclo.objects.create(
+            nome="Temporada 2026",
+            data_inicio="2026-01-01",
+            data_termino="2026-12-31",
+        )
+        self.mesociclo = Mesociclo.objects.create(
+            macrociclo=self.macrociclo,
+            nome="Preparação Geral",
+            data_inicio="2026-02-01",
+            data_termino="2026-06-30",
+        )
+        self.microciclo = Microciclo.objects.create(
+            mesociclo=self.mesociclo,
+            nome="Microciclo Transição",
+            data_inicio="2026-03-28",
+            data_termino="2026-04-04",
+        )
+        self.sessao = Sessao.objects.create(
+            microciclo=self.microciclo,
+            nome="Sessão Março",
+            data="2026-03-30",
+        )
+
+    def test_us17_api_cenario1_rnf04_edita_data_nome_mes_e_reflete_em_graficos_e_indicadores(self):
+        """Cenário 1 / RNF04 (API): Editar data, nome e mês reflete em gráficos e indicadores."""
+        AtividadeSessao.objects.create(
+            sessao=self.sessao,
+            nome="Posse 6x6",
+            tipologia="Jogo de Posse",
+            tipo_ssp="Especial",
+            ordem=1,
+            tempo=20,
+        )
+
+        response = self.client.patch(
+            f"{self.list_url}{self.sessao.id}/",
+            {"nome": "Sessão Abril", "data": "2026-04-02"},
+            content_type="application/json",
+        )
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.json()["nome"], "Sessão Abril")
+        self.assertEqual(response.json()["data"], "2026-04-02")
+        self.assertEqual(response.json()["mes"], "Abril")
+        self.assertEqual(response.json()["sequencia"], 1)
+
+        graficos_abril = self.client.get("/api/treinos/atividades-treino/?mes=Abril")
+        self.assertEqual(graficos_abril.status_code, status.HTTP_200_OK)
+        execucoes = graficos_abril.json()["execucoes"]
+        self.assertEqual(len(execucoes), 1)
+        self.assertEqual(execucoes[0]["sessao_nome"], "Sessão Abril")
+        self.assertEqual(execucoes[0]["data"], "2026-04-02")
+        self.assertEqual(execucoes[0]["mes"], "Abril")
+
+        ind_abril = self.client.get("/api/treinos/indicadores/?mes=Abril").json()
+        self.assertFalse(ind_abril["estado_vazio"])
+        self.assertEqual(ind_abril["numero_sessoes"], 1)
+        self.assertEqual(ind_abril["minutos_totais"], 20)
+
+        ind_marco = self.client.get("/api/treinos/indicadores/?mes=Março").json()
+        self.assertTrue(ind_marco["estado_vazio"])
+
+    def test_us17_api_cenario2_rn03_rnf04_alterar_e_remover_atividade_recalcula_tempo(self):
+        """Cenário 2 / RN03 / RNF04 (API): Alterar ou remover atividade recalcula métricas."""
+        AtividadeSessao.objects.create(
+            sessao=self.sessao,
+            nome="Grupo A",
+            tipologia="Jogo de Posse",
+            tipo_ssp="Especial",
+            ordem=1,
+            tempo=15,
+        )
+        atv2 = AtividadeSessao.objects.create(
+            sessao=self.sessao,
+            nome="Grupo B",
+            tipologia="Confrontos",
+            tipo_ssp="Especial",
+            ordem=1,
+            tempo=25,
+        )
+        atv3 = AtividadeSessao.objects.create(
+            sessao=self.sessao,
+            nome="Grupo C",
+            tipologia="Rondo",
+            tipo_ssp="Especial",
+            ordem=2,
+            tempo=20,
+        )
+
+        self.assertEqual(self.sessao.tempo_liquido, 45)
+        self.assertEqual(
+            self.client.get("/api/treinos/indicadores/").json()["minutos_totais"],
+            45,
+        )
+
+        patch_resp = self.client.patch(
+            f"/api/treinos/atividades-sessao/{atv2.id}/",
+            {"tempo": 10},
+            content_type="application/json",
+        )
+        self.assertEqual(patch_resp.status_code, status.HTTP_200_OK)
+        self.assertEqual(self.sessao.tempo_liquido, 35)
+        self.assertEqual(
+            self.client.get("/api/treinos/indicadores/").json()["minutos_totais"],
+            35,
+        )
+
+        atv3.delete()
+        self.assertEqual(self.sessao.tempo_liquido, 15)
+        self.assertEqual(self.sessao.numero_execucoes, 1)
+        ind = self.client.get("/api/treinos/indicadores/").json()
+        self.assertEqual(ind["minutos_totais"], 15)
+        self.assertEqual(ind["numero_execucoes"], 1)
+
+    def test_us17_api_rn04_impede_trocar_ou_desvincular_microciclo_e_data_invalida(self):
+        """RN04 (API): Rejeita troca/desvinculação do microciclo e datas fora do intervalo."""
+        outro_micro = Microciclo.objects.create(
+            mesociclo=self.mesociclo,
+            nome="Outro Microciclo",
+            data_inicio="2026-04-05",
+            data_termino="2026-04-11",
+        )
+
+        casos = [
+            ("microciclo", {"microciclo": outro_micro.id}),
+            ("microciclo", {"microciclo": None}),
+            ("data", {"data": "2026-03-20"}),
+            ("data", {"data": "2026-04-10"}),
+        ]
+        for campo_erro, payload in casos:
+            with self.subTest(payload=payload):
+                resp = self.client.patch(
+                    f"{self.list_url}{self.sessao.id}/",
+                    payload,
+                    content_type="application/json",
+                )
+                self.assertEqual(resp.status_code, status.HTTP_400_BAD_REQUEST)
+                self.assertIn(campo_erro, resp.json())
+                self.sessao.refresh_from_db()
+                self.assertEqual(self.sessao.microciclo_id, self.microciclo.id)
+                self.assertEqual(self.sessao.data.isoformat(), "2026-03-30")
