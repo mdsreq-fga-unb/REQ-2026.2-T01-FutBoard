@@ -7,11 +7,13 @@ from django.core.exceptions import ValidationError
 from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
 from rest_framework import status
+from rest_framework.exceptions import ValidationError as DRFValidationError
 
+from apps.treinos.models import Sessao
 from apps.usuarios.test_utils import UsuarioAprovadoMixin
 
 from .models import Macrociclo, Mesociclo, Microciclo
-from .serializers import MacrocicloSerializer
+from .serializers import MacrocicloSerializer, MicrocicloSerializer
 
 
 class MacrocicloUnitTests(SimpleTestCase):
@@ -78,6 +80,141 @@ class MacrocicloUnitTests(SimpleTestCase):
         self.assertIn("nome", s_vazio.errors)
         self.assertIn("data_inicio", s_vazio.errors)
         self.assertIn("data_termino", s_vazio.errors)
+
+
+class MicrocicloEdicaoUnitTests(SimpleTestCase):
+    """Testes unitários puros (em memória) da US08 / RF08 (Editar microciclo)."""
+
+    def _mesociclo_em_memoria(self, meso_id=10, nome="ME1 - Preparatório"):
+        macro = Macrociclo(
+            id=1,
+            codigo="MC-01",
+            nome="Temporada 2026.2",
+            data_inicio=date(2026, 8, 1),
+            data_termino=date(2026, 12, 20),
+        )
+        return Mesociclo(
+            id=meso_id,
+            macrociclo=macro,
+            nome=nome,
+            data_inicio=date(2026, 8, 1),
+            data_termino=date(2026, 8, 31),
+        )
+
+    def _microciclo_em_memoria(self, meso=None):
+        meso_pai = meso or self._mesociclo_em_memoria()
+        return Microciclo(
+            id=100,
+            mesociclo=meso_pai,
+            nome="Semana 1 - Aclimação",
+            data_inicio=date(2026, 8, 2),
+            data_termino=date(2026, 8, 8),
+        )
+
+    def test_us08_unitario_cenario1_edita_microciclo_preservando_vinculo_pai_e_sessao(self):
+        """Cenário 1 / RN04: Edita microciclo mantendo mesociclo pai e sessão vinculada íntegros."""
+        meso = self._mesociclo_em_memoria()
+        microciclo = self._microciclo_em_memoria(meso)
+        sessao = Sessao(
+            id=200,
+            microciclo=microciclo,
+            sequencia=1,
+            nome="Treino Tático 01",
+            data=date(2026, 8, 5),
+        )
+
+        serializer = MicrocicloSerializer(
+            instance=microciclo,
+            data={
+                "nome": "Semana 1 - Carga Intensa",
+                "data_inicio": "2026-08-03",
+                "data_termino": "2026-08-09",
+            },
+            partial=True,
+        )
+        self.assertTrue(serializer.is_valid(), serializer.errors)
+        self.assertEqual(serializer.validated_data["nome"], "Semana 1 - Carga Intensa")
+        self.assertEqual(serializer.validated_data["data_inicio"], date(2026, 8, 3))
+        self.assertEqual(serializer.validated_data["data_termino"], date(2026, 8, 9))
+
+        microciclo.nome = serializer.validated_data["nome"]
+        microciclo.data_inicio = serializer.validated_data["data_inicio"]
+        microciclo.data_termino = serializer.validated_data["data_termino"]
+        microciclo.clean()
+        sessao.clean()
+
+        self.assertEqual(microciclo.mesociclo_id, meso.id)
+        self.assertEqual(sessao.microciclo_id, microciclo.id)
+        self.assertEqual(str(microciclo), "Semana 1 - Carga Intensa (2026-08-03 - 2026-08-09)")
+
+    def test_us08_unitario_rn04_impede_alterar_ou_desvincular_mesociclo_pai(self):
+        """RN04: Impede trocar ou desvincular o mesociclo pai durante a edição."""
+        meso_original = self._mesociclo_em_memoria(meso_id=10, nome="ME1 - Original")
+        outro_meso = self._mesociclo_em_memoria(meso_id=11, nome="ME2 - Outro")
+        microciclo = self._microciclo_em_memoria(meso_original)
+
+        with self.assertRaises(DRFValidationError) as ctx:
+            MicrocicloSerializer(instance=microciclo).validate({"mesociclo": outro_meso})
+        self.assertIn("mesociclo", ctx.exception.detail)
+
+        for valor_invalido in (None, ""):
+            with self.subTest(mesociclo=valor_invalido):
+                serializer = MicrocicloSerializer(
+                    instance=microciclo,
+                    data={"mesociclo": valor_invalido},
+                    partial=True,
+                )
+                self.assertFalse(serializer.is_valid())
+                self.assertIn("mesociclo", serializer.errors)
+
+    def test_us08_unitario_rn04_rejeita_edicao_com_datas_fora_do_mesociclo_ou_invertidas(self):
+        """RN04: Impede edição com datas fora do mesociclo pai ou término < início."""
+        microciclo = self._microciclo_em_memoria()
+
+        casos = [
+            ("data_inicio", {"data_inicio": "2026-07-25"}),
+            ("data_termino", {"data_termino": "2026-09-05"}),
+            ("data_termino", {"data_inicio": "2026-08-10", "data_termino": "2026-08-03"}),
+        ]
+        for campo_erro, payload in casos:
+            with self.subTest(payload=payload):
+                serializer = MicrocicloSerializer(
+                    instance=microciclo,
+                    data=payload,
+                    partial=True,
+                )
+                self.assertFalse(serializer.is_valid())
+                self.assertIn(campo_erro, serializer.errors)
+
+    def test_us08_unitario_rn04_valida_integridade_temporal_da_sessao_vinculada(self):
+        """RN04: Garante validação da sessão atrelada frente ao intervalo do microciclo."""
+        microciclo = self._microciclo_em_memoria()
+        sessao = Sessao(
+            id=201,
+            microciclo=microciclo,
+            sequencia=1,
+            nome="Sessão de Campo",
+            data=date(2026, 8, 5),
+        )
+        sessao.clean()
+
+        microciclo.data_inicio = date(2026, 8, 6)
+        with self.assertRaises(ValidationError) as ctx:
+            sessao.clean()
+        self.assertIn("data", ctx.exception.message_dict)
+
+    def test_us08_unitario_rejeita_edicao_com_nome_vazio_ou_espacos(self):
+        """Cenário 1: Impede salvar edição de microciclo com nome vazio ou em branco."""
+        microciclo = self._microciclo_em_memoria()
+        for nome_invalido in ("", "   "):
+            with self.subTest(nome=nome_invalido):
+                serializer = MicrocicloSerializer(
+                    instance=microciclo,
+                    data={"nome": nome_invalido},
+                    partial=True,
+                )
+                self.assertFalse(serializer.is_valid())
+                self.assertIn("nome", serializer.errors)
 
 
 class CiclosInfraTests(TestCase):
@@ -321,3 +458,80 @@ class MicrocicloApiTests(UsuarioAprovadoMixin, TestCase):
 
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
         self.assertIn("mesociclo", response.json())
+
+    def test_us08_api_cenario1_edita_microciclo_sem_desconectar_sessoes_vinculadas(self):
+        """Cenário 1 / RN04 (API): Atualiza microciclo preservando sessões vinculadas."""
+        microciclo = Microciclo.objects.create(
+            **{**self.dados_validos(), "mesociclo": self.mesociclo}
+        )
+        sessao_1 = Sessao.objects.create(
+            microciclo=microciclo,
+            nome="Treino Técnico 01",
+            data="2026-02-04",
+        )
+        sessao_2 = Sessao.objects.create(
+            microciclo=microciclo,
+            nome="Treino Tático 02",
+            data="2026-02-06",
+        )
+
+        response = self.client.patch(
+            f"{self.list_url}{microciclo.id}/",
+            {
+                "nome": "Semana 1 - Ajustada",
+                "data_inicio": "2026-02-03",
+                "data_termino": "2026-02-10",
+            },
+            content_type="application/json",
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        body = response.json()
+        self.assertEqual(body["nome"], "Semana 1 - Ajustada")
+        self.assertEqual(body["data_inicio"], "2026-02-03")
+        self.assertEqual(body["data_termino"], "2026-02-10")
+
+        microciclo.refresh_from_db()
+        sessao_1.refresh_from_db()
+        sessao_2.refresh_from_db()
+        self.assertEqual(microciclo.mesociclo_id, self.mesociclo.id)
+        self.assertEqual(microciclo.sessoes.count(), 2)
+        self.assertEqual(sessao_1.microciclo_id, microciclo.id)
+        self.assertEqual(sessao_2.microciclo_id, microciclo.id)
+        self.assertEqual(sessao_1.sequencia, 1)
+        self.assertEqual(sessao_2.sequencia, 2)
+        sessao_1.full_clean()
+        sessao_2.full_clean()
+
+    def test_us08_api_rn04_impede_edicao_invalida_preservando_microciclo_e_sessao(self):
+        """RN04 (API): Rejeita desvincular pai ou datas inválidas mantendo sessão intacta."""
+        microciclo = Microciclo.objects.create(
+            **{**self.dados_validos(), "mesociclo": self.mesociclo}
+        )
+        sessao = Sessao.objects.create(
+            microciclo=microciclo,
+            nome="Treino Preservado",
+            data="2026-02-05",
+        )
+
+        casos = [
+            ("mesociclo", {"mesociclo": None}),
+            ("mesociclo", {"mesociclo": ""}),
+            ("data_termino", {"data_inicio": "2026-02-10", "data_termino": "2026-02-02"}),
+            ("data_termino", {"data_termino": "2026-04-10"}),
+        ]
+
+        for campo_erro, payload in casos:
+            with self.subTest(payload=payload):
+                response = self.client.patch(
+                    f"{self.list_url}{microciclo.id}/",
+                    payload,
+                    content_type="application/json",
+                )
+                self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+                self.assertIn(campo_erro, response.json())
+                microciclo.refresh_from_db()
+                sessao.refresh_from_db()
+                self.assertEqual(microciclo.mesociclo_id, self.mesociclo.id)
+                self.assertEqual(str(microciclo.data_termino), "2026-02-08")
+                self.assertEqual(sessao.microciclo_id, microciclo.id)
