@@ -145,7 +145,7 @@
 
     | Critério do DoD | Evidência | Status |
     | :--- | :--- | :---: |
-    | Os critérios de aceitação foram atendidos? | [Issue US17](insira o link aqui) | [] |
+    | Os critérios de aceitação foram atendidos? | [Issue US17](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/issues/37) | [x] |
     | O código foi integrado na branch main e revisado? | [PR #26](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/26), integrado na `staging` (pendente integração na `main`). | [] |
     | Os workflows de CI/CD do projeto foram executados com sucesso? | Faltam resultados do workflow pois nao tem ci cd nas us17 ([deploy.yml](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/blob/main/.github/workflows/deploy.yml)); não há workflow de CI para o código na `main`. | [] |
     | Os testes relacionados foram executados com sucesso? | Testes unitários do backend em [`Resultados Testes Unitários`](insira o link aqui). | [] |
