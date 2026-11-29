@@ -1,10 +1,12 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Sidebar from "../components/Sidebar.jsx";
 import GraficoRoscaAtividades from "../components/GraficoRoscaAtividades.jsx";
 import GraficoBarrasAtividades from "../components/GraficoBarrasAtividades.jsx";
 import GraficoRoscaEspaco from "../components/GraficoRoscaEspaco.jsx";
 import GraficoBarrasHorizontaisAtividades from "../components/GraficoBarrasHorizontaisAtividades.jsx";
 import GraficoBarrasFasesJogo from "../components/GraficoBarrasFasesJogo.jsx";
+import GraficoBarrasAtributosTecnicos from "../components/GraficoBarrasAtributosTecnicos.jsx";
+import GraficoAnaliseComparativa from "../components/GraficoAnaliseComparativa.jsx";
 import api from "../services/api.js";
 
 const MAPA_MOMENTOS_EXIBICAO = {
@@ -76,6 +78,15 @@ const ESTADO_VAZIO_FASES_JOGO = {
   itens: [],
   estado_vazio: true,
   mensagem: "Nenhuma fase de jogo registrada no período.",
+};
+
+const ESTADO_VAZIO_ATRIBUTOS_TECNICOS = {
+  total_atributos_distintos: 0,
+  minutos_totais_liquidos: 0,
+  atributos: [],
+  estado_vazio: true,
+  mensagem:
+    "Nenhuma atividade com atributo técnico encontrada para os filtros aplicados.",
 };
 
 const MESES = [
@@ -660,10 +671,35 @@ export default function DashboardPage({ onSelectNav }) {
     ESTADO_VAZIO_MOMENTOS_JOGO
   );
   const [dadosFasesJogo, setDadosFasesJogo] = useState(ESTADO_VAZIO_FASES_JOGO);
+  const [dadosAtributosTecnicos, setDadosAtributosTecnicos] = useState(
+    ESTADO_VAZIO_ATRIBUTOS_TECNICOS
+  );
+  const [carregandoAtributos, setCarregandoAtributos] = useState(false);
+  const [erroAtributos, setErroAtributos] = useState("");
+  const [filtroAtributoTecnico, setFiltroAtributoTecnico] = useState("");
+  const [opcoesAtributosCatalogo, setOpcoesAtributosCatalogo] = useState([]);
+
+  // Estados da Análise Comparativa por Periodização (US41 / RF40-RF41)
+  const [dadosComparativos, setDadosComparativos] = useState(null);
+  const [carregandoComparativo, setCarregandoComparativo] = useState(false);
+  const [erroComparativo, setErroComparativo] = useState("");
+  const [filtrosComparativos, setFiltrosComparativos] = useState({
+    tipologia: "",
+    momento_jogo: "",
+    fase_jogo: "",
+    principio_tatico: "",
+  });
+  const [principiosCatalogo, setPrincipiosCatalogo] = useState([]);
+
   const [carregando, setCarregando] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // Filtros de periodização e dimensão (US22 / US24 / US35)
+  // Contadores de geração de requisição para evitar que respostas antigas sobrescrevam consultas mais recentes
+  const reqDashboardIdRef = useRef(0);
+  const reqAtributosIdRef = useRef(0);
+  const reqComparativoIdRef = useRef(0);
+
+  // Filtros de periodização e dimensão (US22 / US24 / US35 / US40 / US41)
   const [macrociclos, setMacrociclos] = useState([]);
   const [mesociclos, setMesociclos] = useState([]);
   const [microciclos, setMicrociclos] = useState([]);
@@ -674,21 +710,36 @@ export default function DashboardPage({ onSelectNav }) {
   const [filtroMes, setFiltroMes] = useState("");
   const [filtroEspaco, setFiltroEspaco] = useState("");
 
-  // Carrega opções de ciclos para os filtros
+  // Carrega opções de ciclos e princípios táticos para os filtros
   useEffect(() => {
     let montado = true;
     const carregarCiclos = async () => {
       try {
-        const [respMacro, respMeso, respMicro] = await Promise.all([
-          api.get("/ciclos/macrociclos/").catch(() => ({ data: [] })),
-          api.get("/ciclos/mesociclos/").catch(() => ({ data: [] })),
-          api.get("/ciclos/microciclos/").catch(() => ({ data: [] })),
-        ]);
+        const [respMacro, respMeso, respMicro, respPrincipios] =
+          await Promise.all([
+            api.get("/ciclos/macrociclos/").catch(() => ({ data: [] })),
+            api.get("/ciclos/mesociclos/").catch(() => ({ data: [] })),
+            api.get("/ciclos/microciclos/").catch(() => ({ data: [] })),
+            api.get("/treinos/comportamentos/").catch(() => ({ data: [] })),
+          ]);
 
         if (montado) {
           setMacrociclos(Array.isArray(respMacro.data) ? respMacro.data : []);
           setMesociclos(Array.isArray(respMeso.data) ? respMeso.data : []);
           setMicrociclos(Array.isArray(respMicro.data) ? respMicro.data : []);
+
+          if (Array.isArray(respPrincipios.data)) {
+            const listaPrincipios = respPrincipios.data
+              .map((item) =>
+                typeof item === "string" ? item.trim() : (item?.nome || "").trim()
+              )
+              .filter(Boolean);
+            setPrincipiosCatalogo(
+              [...new Set(listaPrincipios)].sort((a, b) =>
+                a.localeCompare(b, "pt-BR")
+              )
+            );
+          }
         }
       } catch (err) {
         console.warn("Não foi possível carregar os ciclos para filtros:", err);
@@ -713,8 +764,147 @@ export default function DashboardPage({ onSelectNav }) {
     return microciclos.filter((m) => String(m.mesociclo) === String(filtroMeso));
   }, [microciclos, filtroMeso]);
 
+  // Determina o macrociclo de contexto obrigatório da Análise Comparativa (US41)
+  const macrocicloComparativoEfetivo = useMemo(() => {
+    if (filtroMacro) return String(filtroMacro);
+
+    if (filtroMeso) {
+      const meso = mesociclos.find((m) => String(m.id) === String(filtroMeso));
+      if (meso?.macrociclo) return String(meso.macrociclo);
+    }
+
+    if (filtroMicro) {
+      const micro = microciclos.find(
+        (m) => String(m.id) === String(filtroMicro)
+      );
+      if (micro?.mesociclo) {
+        const meso = mesociclos.find(
+          (m) => String(m.id) === String(micro.mesociclo)
+        );
+        if (meso?.macrociclo) return String(meso.macrociclo);
+      }
+    }
+
+    if (macrociclos.length > 0 && macrociclos[0]?.id !== undefined) {
+      return String(macrociclos[0].id);
+    }
+
+    return "";
+  }, [filtroMacro, filtroMeso, filtroMicro, macrociclos, mesociclos, microciclos]);
+
+  // Consulta dedicada da US40: GET /api/treinos/atributos-tecnicos-treino/
+  const buscarAtributosTecnicos = useCallback(async () => {
+    const reqId = ++reqAtributosIdRef.current;
+    setCarregandoAtributos(true);
+    setErroAtributos("");
+
+    const params = {};
+    if (filtroMacro) params.macrociclo = filtroMacro;
+    if (filtroMeso) params.mesociclo = filtroMeso;
+    if (filtroMicro) params.microciclo = filtroMicro;
+    if (filtroMes) params.mes = filtroMes;
+    if (filtroAtributoTecnico) params.atributo_tecnico = filtroAtributoTecnico;
+
+    try {
+      const resposta = await api.get("/treinos/atributos-tecnicos-treino/", {
+        params,
+      });
+      if (reqId !== reqAtributosIdRef.current) return;
+
+      const dados = resposta?.data;
+      if (dados && Array.isArray(dados.atributos)) {
+        setDadosAtributosTecnicos(dados);
+        if (!filtroAtributoTecnico && dados.atributos.length > 0) {
+          const nomes = dados.atributos
+            .map((a) => String(a?.nome || "").trim())
+            .filter(Boolean);
+          setOpcoesAtributosCatalogo((prev) =>
+            [...new Set([...prev, ...nomes])].sort((a, b) =>
+              a.localeCompare(b, "pt-BR")
+            )
+          );
+        }
+      } else {
+        setDadosAtributosTecnicos(ESTADO_VAZIO_ATRIBUTOS_TECNICOS);
+      }
+    } catch {
+      if (reqId !== reqAtributosIdRef.current) return;
+      setErroAtributos(
+        "Não foi possível carregar as informações de atributos técnicos."
+      );
+      setDadosAtributosTecnicos(ESTADO_VAZIO_ATRIBUTOS_TECNICOS);
+    } finally {
+      if (reqId === reqAtributosIdRef.current) {
+        setCarregandoAtributos(false);
+      }
+    }
+  }, [
+    filtroMacro,
+    filtroMeso,
+    filtroMicro,
+    filtroMes,
+    filtroAtributoTecnico,
+  ]);
+
+  // Consulta dedicada da US41: GET /api/treinos/analise-comparativa/
+  const buscarAnaliseComparativa = useCallback(async () => {
+    const reqId = ++reqComparativoIdRef.current;
+
+    if (!macrocicloComparativoEfetivo) {
+      setDadosComparativos(null);
+      setErroComparativo("");
+      setCarregandoComparativo(false);
+      return;
+    }
+
+    setCarregandoComparativo(true);
+    setErroComparativo("");
+
+    const params = {
+      macrociclo: macrocicloComparativoEfetivo,
+    };
+    if (filtrosComparativos.tipologia) {
+      params.tipologia = filtrosComparativos.tipologia;
+    }
+    if (filtroEspaco) {
+      params.dimensao_espaco = filtroEspaco;
+    }
+    if (filtrosComparativos.momento_jogo) {
+      params.momento_jogo = filtrosComparativos.momento_jogo;
+    }
+    if (filtrosComparativos.fase_jogo) {
+      params.fase_jogo = filtrosComparativos.fase_jogo;
+    }
+    if (filtrosComparativos.principio_tatico) {
+      params.principio_tatico = filtrosComparativos.principio_tatico;
+    }
+
+    try {
+      const resposta = await api.get("/treinos/analise-comparativa/", {
+        params,
+      });
+      if (reqId !== reqComparativoIdRef.current) return;
+
+      if (resposta?.data && resposta.data.comparativos) {
+        setDadosComparativos(resposta.data);
+      } else {
+        setDadosComparativos(null);
+      }
+    } catch {
+      if (reqId !== reqComparativoIdRef.current) return;
+      setErroComparativo(
+        "Não foi possível carregar os dados da análise comparativa."
+      );
+    } finally {
+      if (reqId === reqComparativoIdRef.current) {
+        setCarregandoComparativo(false);
+      }
+    }
+  }, [macrocicloComparativoEfetivo, filtroEspaco, filtrosComparativos]);
+
   // Busca indicadores gerais (US22), gráficos de atividades (US24) e dimensão do espaço (US35)
   const buscarIndicadores = useCallback(async () => {
+    const reqId = ++reqDashboardIdRef.current;
     setCarregando(true);
     let dadosIndicadoresApi = null;
     let dadosAtividadesApi = null;
@@ -736,6 +926,8 @@ export default function DashboardPage({ onSelectNav }) {
         api.get("/treinos/sessoes/").catch(() => null),
         api.get("/treinos/atividades-sessao/").catch(() => null),
       ]);
+
+      if (reqId !== reqDashboardIdRef.current) return;
 
       if (respInd?.data && typeof respInd.data.numero_sessoes === "number") {
         dadosIndicadoresApi = respInd.data;
@@ -765,8 +957,12 @@ export default function DashboardPage({ onSelectNav }) {
     } catch {
       // Backend offline no ambiente local
     } finally {
-      setCarregando(false);
+      if (reqId === reqDashboardIdRef.current) {
+        setCarregando(false);
+      }
     }
+
+    if (reqId !== reqDashboardIdRef.current) return;
 
     // Atualiza indicadores (API ou cálculo sobre sessões da API)
     if (dadosIndicadoresApi) {
@@ -863,6 +1059,41 @@ export default function DashboardPage({ onSelectNav }) {
     buscarIndicadores();
   }, [buscarIndicadores]);
 
+  useEffect(() => {
+    buscarAtributosTecnicos();
+  }, [buscarAtributosTecnicos]);
+
+  useEffect(() => {
+    buscarAnaliseComparativa();
+  }, [buscarAnaliseComparativa]);
+
+  const atualizarTodosOsDados = () => {
+    buscarIndicadores();
+    buscarAtributosTecnicos();
+    buscarAnaliseComparativa();
+  };
+
+  const alterarFiltroComparativo = (campo, valor) => {
+    if (campo === "dimensao_espaco") {
+      setFiltroEspaco(valor);
+      return;
+    }
+    setFiltrosComparativos((prev) => ({
+      ...prev,
+      [campo]: valor,
+    }));
+  };
+
+  const limparFiltrosComparativos = () => {
+    setFiltroEspaco("");
+    setFiltrosComparativos({
+      tipologia: "",
+      momento_jogo: "",
+      fase_jogo: "",
+      principio_tatico: "",
+    });
+  };
+
   // Limpa todos os filtros ativos mantendo a tela estável
   const limparFiltros = () => {
     setFiltroMacro("");
@@ -870,9 +1101,27 @@ export default function DashboardPage({ onSelectNav }) {
     setFiltroMicro("");
     setFiltroMes("");
     setFiltroEspaco("");
+    setFiltroAtributoTecnico("");
+    setFiltrosComparativos({
+      tipologia: "",
+      momento_jogo: "",
+      fase_jogo: "",
+      principio_tatico: "",
+    });
   };
 
-  const temFiltroAtivo = Boolean(filtroMacro || filtroMeso || filtroMicro || filtroMes || filtroEspaco);
+  const temFiltroAtivo = Boolean(
+    filtroMacro ||
+      filtroMeso ||
+      filtroMicro ||
+      filtroMes ||
+      filtroEspaco ||
+      filtroAtributoTecnico ||
+      filtrosComparativos.tipologia ||
+      filtrosComparativos.momento_jogo ||
+      filtrosComparativos.fase_jogo ||
+      filtrosComparativos.principio_tatico
+  );
 
   // Formatação de números
   const formatarNumero = (num) => {
@@ -930,12 +1179,16 @@ export default function DashboardPage({ onSelectNav }) {
 
         <button
           type="button"
-          onClick={buscarIndicadores}
-          disabled={carregando}
+          onClick={atualizarTodosOsDados}
+          disabled={carregando || carregandoAtributos || carregandoComparativo}
           className="inline-flex items-center gap-1.5 rounded-full bg-[#C6E96B] px-3 py-1.5 text-xs font-semibold text-[#10281E] transition hover:bg-[#b8dd5d]"
         >
           <svg
-            className={`h-3.5 w-3.5 ${carregando ? "animate-spin" : ""}`}
+            className={`h-3.5 w-3.5 ${
+              carregando || carregandoAtributos || carregandoComparativo
+                ? "animate-spin"
+                : ""
+            }`}
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -979,13 +1232,19 @@ export default function DashboardPage({ onSelectNav }) {
               {/* Botão de atualização rápida (RNF04) */}
               <button
                 type="button"
-                onClick={buscarIndicadores}
-                disabled={carregando}
+                onClick={atualizarTodosOsDados}
+                disabled={
+                  carregando || carregandoAtributos || carregandoComparativo
+                }
                 className="hidden sm:inline-flex items-center gap-2 rounded-xl border border-[#E4DFD2] bg-white px-3.5 py-2 text-xs font-semibold text-[#10281E] shadow-2xs transition hover:bg-[#F5F2EA] active:scale-95"
                 title="Recalcular e atualizar indicadores (RNF04)"
               >
                 <svg
-                  className={`h-4 w-4 text-[#0E3A29] ${carregando ? "animate-spin" : ""}`}
+                  className={`h-4 w-4 text-[#0E3A29] ${
+                    carregando || carregandoAtributos || carregandoComparativo
+                      ? "animate-spin"
+                      : ""
+                  }`}
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -997,7 +1256,11 @@ export default function DashboardPage({ onSelectNav }) {
                     d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
                   />
                 </svg>
-                <span>{carregando ? "Atualizando..." : "Atualizar dados"}</span>
+                <span>
+                  {carregando || carregandoAtributos || carregandoComparativo
+                    ? "Atualizando..."
+                    : "Atualizar dados"}
+                </span>
               </button>
             </div>
           </div>
@@ -1258,7 +1521,56 @@ export default function DashboardPage({ onSelectNav }) {
                   dadosFasesJogo.mensagem || ESTADO_VAZIO_FASES_JOGO.mensagem
                 }
               />
+
+              {/* Gráfico 5: Barras Horizontais de Atributos Técnicos (US40 / RF39-RF40) */}
+              <div className="lg:col-span-2">
+                <GraficoBarrasAtributosTecnicos
+                  atributos={dadosAtributosTecnicos.atributos}
+                  minutosTotaisLiquidos={
+                    dadosAtributosTecnicos.minutos_totais_liquidos
+                  }
+                  totalAtributosDistintos={
+                    dadosAtributosTecnicos.total_atributos_distintos
+                  }
+                  estadoVazio={dadosAtributosTecnicos.estado_vazio}
+                  carregando={carregandoAtributos}
+                  erro={erroAtributos}
+                  mensagemVazio={
+                    dadosAtributosTecnicos.mensagem ||
+                    ESTADO_VAZIO_ATRIBUTOS_TECNICOS.mensagem
+                  }
+                  filtroAtributo={filtroAtributoTecnico}
+                  opcoesAtributos={opcoesAtributosCatalogo}
+                  onChangeFiltroAtributo={setFiltroAtributoTecnico}
+                />
+              </div>
             </div>
+          </section>
+
+          {/* Gráfico 6: Análise Comparativa por Periodização (US41 / RF40-RF41) */}
+          <section
+            aria-label="Análise Comparativa por Periodização"
+            className="mb-6"
+          >
+            <GraficoAnaliseComparativa
+              dadosComparativos={dadosComparativos}
+              macrociclos={macrociclos}
+              macrocicloSelecionado={macrocicloComparativoEfetivo}
+              onSelectMacrociclo={(novoMacroId) => {
+                setFiltroMacro(novoMacroId);
+                setFiltroMeso("");
+                setFiltroMicro("");
+              }}
+              filtros={{
+                ...filtrosComparativos,
+                dimensao_espaco: filtroEspaco,
+              }}
+              onChangeFiltro={alterarFiltroComparativo}
+              onLimparFiltros={limparFiltrosComparativos}
+              principiosDisponiveis={principiosCatalogo}
+              carregando={carregandoComparativo}
+              erro={erroComparativo}
+            />
           </section>
 
           {/* Tratamento e Estabilidade em Consultas com Resultado Vazio (RN07) */}
