@@ -1303,7 +1303,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 
 **Critérios de Aceitação**
 
-- A submissão de credenciais válidas redireciona o usuário para a página de dashboard de gráficos.
+- A submissão de credenciais válidas redireciona o usuário para a página de macrociclos.
 - Credenciais inválidas (senha/e-mail errados ou não encontrados) exibem mensagem de erro e impedem a navegação para rotas internas.
 
 **Regras de Negócio Associadas**
