@@ -580,6 +580,74 @@
   font-weight: 600;
 }
 
+/* Tabela HTML de Ações Concretas (Lições Aprendidas), sem rolagem horizontal */
+.tabela-acoes-html {
+  margin: 1rem 0 1.5rem;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  border: 0.05rem solid var(--md-default-fg-color--lightest);
+  border-radius: 0.2rem;
+  box-shadow: var(--md-shadow-z1);
+}
+
+.md-typeset .tabela-acoes-html table {
+  display: table;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 0.74rem;
+}
+
+.md-typeset .tabela-acoes-html th,
+.md-typeset .tabela-acoes-html td {
+  padding: 0.55rem 0.6rem;
+  border-bottom: 0.05rem solid var(--md-default-fg-color--lightest);
+  line-height: 1.4;
+  text-align: left;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+  hyphens: manual;
+  vertical-align: top;
+}
+
+.md-typeset .tabela-acoes-html th {
+  background-color: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  font-size: 0.72rem;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.md-typeset .tabela-acoes-html tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Colunas (total 100%): 1. Ação | 2. Responsável | 3. Prazo | 4. Evidência de conclusão */
+.md-typeset .tabela-acoes-html th:nth-child(1),
+.md-typeset .tabela-acoes-html td:nth-child(1) {
+  width: 42%;
+}
+
+.md-typeset .tabela-acoes-html th:nth-child(2),
+.md-typeset .tabela-acoes-html td:nth-child(2) {
+  width: 18%;
+}
+
+.md-typeset .tabela-acoes-html th:nth-child(3),
+.md-typeset .tabela-acoes-html td:nth-child(3) {
+  width: 14%;
+}
+
+.md-typeset .tabela-acoes-html th:nth-child(4),
+.md-typeset .tabela-acoes-html td:nth-child(4) {
+  width: 26%;
+}
+
 .md-typeset iframe {
   border: 1px solid var(--md-default-fg-color--lightest);
   border-radius: 8px;
