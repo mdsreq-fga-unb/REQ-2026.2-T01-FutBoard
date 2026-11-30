@@ -54,6 +54,7 @@ A documentação de Engenharia de Requisitos do FutBoard está disponível no **
 | Versão | Acesso |
 |---|---|
 | 📖 Documentação Atual (`main`) | [Acessar documentação](https://mdsreq-fga-unb.github.io/REQ-2026.2-T01-FutBoard/latest/) |
+| 📦 Entrega — Unidade 03 | [Acessar entrega](https://mdsreq-fga-unb.github.io/REQ-2026.2-T01-FutBoard/Entrega-Unidade-03/) |
 | 📦 Entrega — Unidade 02 | [Acessar entrega](https://mdsreq-fga-unb.github.io/REQ-2026.2-T01-FutBoard/Entrega-Unidade-02/) |
 | 📦 Entrega — Unidade 01 | [Acessar entrega](https://mdsreq-fga-unb.github.io/REQ-2026.2-T01-FutBoard/Entrega-Unidade-01/) |
 
