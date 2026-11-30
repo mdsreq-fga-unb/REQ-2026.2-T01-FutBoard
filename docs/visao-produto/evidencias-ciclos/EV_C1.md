@@ -65,7 +65,7 @@
         *Figura 1: Ação de cadastrar novo microciclo.*
 
         ![Novo microciclo](../../assets/evidencias/US07_novo_microciclo.jpeg)
-        *Figura 2: Formulário de preenchimento do microciclo.*
+        *Figura 2: Formulário de preenchimento do microciclo. (Nota: o rótulo inicial "Selecione um macrociclo" no wireframe de baixa fidelidade foi um equívoco de representação visual registrado em EXC-02; a implementação e validação seguiram rigorosamente a [RN04](../Requisitos-de-Software.md#rn04), exigindo a vinculação a um mesociclo).*
 
         ![Lista de microciclos atualizada](../../assets/evidencias/US07_lista_atualizada.jpeg)
         *Figura 3: Listagem de microciclos atualizada.*
