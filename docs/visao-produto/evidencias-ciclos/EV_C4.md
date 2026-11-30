@@ -127,13 +127,29 @@
 ---
 
 <div class="admonition info">
-<p class="admonition-title">US disponíveis ao final da Iteração 10 (09/11/2026 a 16/11/2026)</p>
+<p class="admonition-title">Consolidado até a Iteração 10 (09/11/2026 a 16/11/2026) por Característica de Produto</p>
+<p><strong>Entregue na Iteração 10 (09/11/2026 a 16/11/2026)</strong></p>
 <ul>
 <li><strong>US04</strong> — Cadastrar mesociclo</li>
 <li><strong>US05</strong> — Editar mesociclo</li>
 <li><strong>US10</strong> — Cadastrar princípio tático</li>
 <li><strong>US11</strong> — Editar princípio tático</li>
 <li><strong>US19</strong> — Cadastrar atividade na biblioteca</li>
+</ul>
+<p><strong>Entregas na Unidade 3</strong></p>
+<ul>
+<li><strong>CP01 — Registro Categorizado dos Treinos:</strong> <strong>US10</strong> (Cadastrar princípio tático), <strong>US11</strong> (Editar princípio tático), <strong>US16</strong> (Cadastrar sessão), <strong>US17</strong> (Editar sessão) e <strong>US19</strong> (Cadastrar atividade na biblioteca).</li>
+<li><strong>CP02 — Estruturador de Periodização Esportiva:</strong> <strong>US01</strong> (Cadastrar macrociclo), <strong>US02</strong> (Editar macrociclo), <strong>US04</strong> (Cadastrar mesociclo), <strong>US05</strong> (Editar mesociclo), <strong>US07</strong> (Cadastrar microciclo) e <strong>US08</strong> (Editar microciclo) — <em>escopo MVP da CP02 concluído</em>.</li>
+<li><strong>CP03 — Dashboard Analítico:</strong> nenhuma US desenvolvida na entrega da unidade 3.</li>
+<li><strong>CP04 — Geração Automática de Relatórios:</strong> nenhuma US desenvolvida na entrega da unidade 3.</li>
+<li><strong>CP05 — Controle de Perfis de Acesso:</strong> nenhuma US desenvolvida na entrega da unidade 3.</li>
+</ul>
+<p><strong>O que será entregue posteriormente (Iteração 11 e Pós-Iteração 11)</strong></p>
+<ul>
+<li><strong>CP01 — Registro Categorizado dos Treinos:</strong> <strong>US13</strong> (Cadastrar atividade na sessão), <strong>US14</strong> (Editar atividade na sessão), <strong>US20</strong> (Editar atividade na biblioteca), <strong>US23</strong> (Reutilizar atividade cadastrada) e <strong>US32</strong> (Registrar atributo técnico da atividade).</li>
+<li><strong>CP03 — Dashboard Analítico:</strong> <strong>US22</strong> (Exibir indicador de treino), <strong>US24</strong> (Consultar informação de atividade do treino), <strong>US26</strong> (Alternar unidade de tempo), <strong>US35</strong> (Consultar informação de espaço do treino), <strong>US36</strong> (Consultar informação de momento do jogo do treino), <strong>US37</strong> (Consultar informação de fase do jogo do treino), <strong>US38</strong> (Consultar informação de comportamento do treino), <strong>US39</strong> (Consultar informação de atributo técnico do treino) e <strong>US40</strong> (Consultar análise comparativa por periodização).</li>
+<li><strong>CP04 — Geração Automática de Relatórios:</strong> <strong>US25</strong> (Gerar relatório de treino).</li>
+<li><strong>CP05 — Controle de Perfis de Acesso:</strong> <strong>US27</strong> (Criar conta) e <strong>US28</strong> (Fazer login).</li>
 </ul>
 </div>
 
