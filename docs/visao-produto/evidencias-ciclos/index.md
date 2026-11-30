@@ -1,5 +1,8 @@
 # Evidências por Iteração
 
+> **Nota sobre Registro Histórico (16/11) e Estado Vigente (29/11):**
+> As páginas desta seção registram o estado de execução no encerramento planejado das iterações semanais (marco histórico de 16/11/2026 para a Unidade 3). Os critérios e itens que constavam como pendentes naquela janela foram subsequentemente trabalhados e integrados durante as etapas de estabilização e integração (Iterações 12 e 13). As atualizações e comprovações de DoD ocorridas até 29/11/2026 (como merges na branch `main`, suítes de testes unitários e execuções de CI/CD) estão devidamente registradas nos checklists, e o estado corrente de cada funcionalidade pode ser acompanhado no [Catálogo de Requisitos](../Requisitos-de-Software.md#81-requisitos-funcionais-rfs).
+
 Esta seção reúne, para cada iteração de Design do Usuário e Construção, as provas de que o processo descrito nas seções anteriores foi executado. Evidenciamos o trabalho por quatro motivos:
 
 - **O RAD depende da validação constante com o cliente** ([seção 4](../estrategias-esw.md)). A evidência mostra que cada protótipo e cada incremento passou pelo técnico Marcus Vinicius, e não apenas que isso estava planejado no [cronograma](../cronogramas-entregas.md).

@@ -108,7 +108,7 @@ O cronograma está organizado em iterações semanais distribuídas pelas fases 
 <td>Iteração 11</td>
 <td>Design do Usuário e Construção</td>
 <td>16/11<br>-<br>23/11</td>
-<td><a href="../Requisitos-de-Software/#rf37">US37</a><br><a href="../Requisitos-de-Software/#rf39">US39</a><br><a href="../Requisitos-de-Software/#rf40">US40</a><br><a href="../Requisitos-de-Software/#rf36">US36</a><br>Importacao dos dados atuais do técnico</td>
+<td><a href="../Requisitos-de-Software/#rf37">US37</a><br><a href="../Requisitos-de-Software/#rf39">US39</a><br><a href="../Requisitos-de-Software/#rf40">US40</a><br><a href="../Requisitos-de-Software/#rf36">US36</a></td>
 <td><a href="../evidencias-ciclos/EV_C5/#eng-requisitos">Validação Cliente</a><br><a href="../evidencias-ciclos/EV_C5/#eng-requisitos">Protótipo Baixa Fid.</a><br><a href="../evidencias-ciclos/EV_C5/#dod">DoD</a></td>
 <td>Pendente integracao na main e testes. Replanejado</td>
 </tr>
