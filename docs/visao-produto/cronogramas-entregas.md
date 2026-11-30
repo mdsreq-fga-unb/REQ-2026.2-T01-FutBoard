@@ -117,9 +117,9 @@ O cronograma está organizado em iterações semanais distribuídas pelas fases 
 <td>Iteração 12</td>
 <td>Cutover</td>
 <td>25/11<br>-<br>28/11</td>
-<td>Homologação assistida<br>Implantação</td>
+<td>Deploy da aplicacao<br>Implantação</td>
 <td>Validação Cliente<br>Teste de Aceitação</td>
-<td>Pendente integracao na main e testes. Replanejado</td>
+<td>Finalizada. https://req-2026-2-t01-futboard-1.onrender.com/</td>
 </tr>
 
 <tr>
