@@ -6,9 +6,14 @@ import GraficoRoscaEspaco from "../components/GraficoRoscaEspaco.jsx";
 import GraficoBarrasHorizontaisAtividades from "../components/GraficoBarrasHorizontaisAtividades.jsx";
 import AlternarUnidadeTempo from "../components/AlternarUnidadeTempo.jsx";
 import GraficoBarrasFasesJogo from "../components/GraficoBarrasFasesJogo.jsx";
+import GraficoBarrasComportamentosTreino from "../components/GraficoBarrasComportamentosTreino.jsx";
 import GraficoBarrasAtributosTecnicos from "../components/GraficoBarrasAtributosTecnicos.jsx";
 import GraficoAnaliseComparativa from "../components/GraficoAnaliseComparativa.jsx";
 import api from "../services/api.js";
+import {
+  ESTADO_VAZIO_COMPORTAMENTOS,
+  calcularDadosComportamentosLocais,
+} from "../services/comportamentosTreinoService.js";
 
 const MAPA_MOMENTOS_EXIBICAO = {
   "Transição Defensiva": "Trans Def",
@@ -662,6 +667,8 @@ function calcularDadosFasesJogoLocais(
   };
 }
 
+
+
 export default function DashboardPage({ onSelectNav }) {
   const [indicadores, setIndicadores] = useState(ESTADO_VAZIO_PADRAO);
   const [dadosAtividades, setDadosAtividades] = useState(ESTADO_VAZIO_ATIVIDADES);
@@ -670,6 +677,9 @@ export default function DashboardPage({ onSelectNav }) {
     ESTADO_VAZIO_MOMENTOS_JOGO
   );
   const [dadosFasesJogo, setDadosFasesJogo] = useState(ESTADO_VAZIO_FASES_JOGO);
+  const [dadosComportamentos, setDadosComportamentos] = useState(
+    ESTADO_VAZIO_COMPORTAMENTOS
+  );
   const [dadosAtributosTecnicos, setDadosAtributosTecnicos] = useState(
     ESTADO_VAZIO_ATRIBUTOS_TECNICOS
   );
@@ -969,6 +979,7 @@ export default function DashboardPage({ onSelectNav }) {
     let dadosIndicadoresApi = null;
     let dadosAtividadesApi = null;
     let dadosEspacoApi = null;
+    let dadosComportamentosApi = null;
     let todasSessoesApi = [];
 
     const params = {};
@@ -979,12 +990,13 @@ export default function DashboardPage({ onSelectNav }) {
     if (filtroEspaco) params.dimensao_espaco = filtroEspaco;
 
     try {
-      const [respInd, respAtv, respEsp, respSessoes, respAtvSessao] = await Promise.all([
+      const [respInd, respAtv, respEsp, respSessoes, respAtvSessao, respComp] = await Promise.all([
         api.get("/treinos/indicadores/", { params }).catch(() => null),
         api.get("/treinos/atividades-treino/", { params }).catch(() => null),
         api.get("/treinos/espacos/", { params }).catch(() => null),
         api.get("/treinos/sessoes/").catch(() => null),
         api.get("/treinos/atividades-sessao/").catch(() => null),
+        api.get("/treinos/comportamentos-treino/", { params }).catch(() => null),
       ]);
 
       if (reqId !== reqDashboardIdRef.current) return;
@@ -997,6 +1009,14 @@ export default function DashboardPage({ onSelectNav }) {
       }
       if (respEsp?.data && (Array.isArray(respEsp.data.categorias) || Array.isArray(respEsp.data.espacos))) {
         dadosEspacoApi = respEsp.data;
+      }
+      if (
+        respComp?.data &&
+        (Array.isArray(respComp.data.comportamentos) ||
+          Array.isArray(respComp.data.por_comportamento) ||
+          respComp.data.estado_vazio !== undefined)
+      ) {
+        dadosComportamentosApi = respComp.data;
       }
       if (Array.isArray(respSessoes?.data)) {
         const atividadesPorSessao = new Map();
@@ -1112,6 +1132,33 @@ export default function DashboardPage({ onSelectNav }) {
     } catch {
       setDadosFasesJogo(ESTADO_VAZIO_FASES_JOGO);
     }
+
+    // [INTEGRAÇÃO COM O BACKEND - COMPORTAMENTOS DO TREINO (US38 / RF38)]
+    if (
+      dadosComportamentosApi &&
+      Array.isArray(dadosComportamentosApi.comportamentos) &&
+      dadosComportamentosApi.comportamentos.length > 0
+    ) {
+      setDadosComportamentos(dadosComportamentosApi);
+    } else if (dadosComportamentosApi?.estado_vazio) {
+      setDadosComportamentos(dadosComportamentosApi);
+    } else {
+      try {
+        const compCalculados = calcularDadosComportamentosLocais(
+          todasSessoesApi,
+          {
+            macrociclo: filtroMacro,
+            mesociclo: filtroMeso,
+            microciclo: filtroMicro,
+            mes: filtroMes,
+          },
+          dadosComportamentosApi?.comportamentos || []
+        );
+        setDadosComportamentos(compCalculados);
+      } catch {
+        setDadosComportamentos(ESTADO_VAZIO_COMPORTAMENTOS);
+      }
+    }
   }, [filtroMacro, filtroMeso, filtroMicro, filtroMes, filtroEspaco]);
 
   // Atualiza indicadores e gráficos ao mudar os filtros ou ao carregar a tela
@@ -1173,15 +1220,15 @@ export default function DashboardPage({ onSelectNav }) {
 
   const temFiltroAtivo = Boolean(
     filtroMacro ||
-      filtroMeso ||
-      filtroMicro ||
-      filtroMes ||
-      filtroEspaco ||
-      filtroAtributoTecnico ||
-      filtrosComparativos.tipologia ||
-      filtrosComparativos.momento_jogo ||
-      filtrosComparativos.fase_jogo ||
-      filtrosComparativos.principio_tatico
+    filtroMeso ||
+    filtroMicro ||
+    filtroMes ||
+    filtroEspaco ||
+    filtroAtributoTecnico ||
+    filtrosComparativos.tipologia ||
+    filtrosComparativos.momento_jogo ||
+    filtrosComparativos.fase_jogo ||
+    filtrosComparativos.principio_tatico
   );
 
   // Formatação de números
@@ -1257,11 +1304,10 @@ export default function DashboardPage({ onSelectNav }) {
           className="inline-flex items-center gap-1.5 rounded-full bg-[#C6E96B] px-3 py-1.5 text-xs font-semibold text-[#10281E] transition hover:bg-[#b8dd5d]"
         >
           <svg
-            className={`h-3.5 w-3.5 ${
-              carregando || carregandoAtributos || carregandoComparativo
+            className={`h-3.5 w-3.5 ${carregando || carregandoAtributos || carregandoComparativo
                 ? "animate-spin"
                 : ""
-            }`}
+              }`}
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -1313,11 +1359,10 @@ export default function DashboardPage({ onSelectNav }) {
                 title="Recalcular e atualizar indicadores (RNF04)"
               >
                 <svg
-                  className={`h-4 w-4 text-[#0E3A29] ${
-                    carregando || carregandoAtributos || carregandoComparativo
+                  className={`h-4 w-4 text-[#0E3A29] ${carregando || carregandoAtributos || carregandoComparativo
                       ? "animate-spin"
                       : ""
-                  }`}
+                    }`}
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -1608,8 +1653,26 @@ export default function DashboardPage({ onSelectNav }) {
                 minutosReferencia={minutosReferencia}
               />
 
-              {/* Gráfico 5: Barras Horizontais de Atributos Técnicos (US40 / RF39-RF40) */}
-              <div className="lg:col-span-2">
+              {/* Gráfico 5: Barras Horizontais dos Comportamentos do Treino (US38 / RF38) */}
+              <GraficoBarrasComportamentosTreino
+                comportamentos={
+                  dadosComportamentos.comportamentos ||
+                  dadosComportamentos.por_comportamento
+                }
+                minutosTotaisLiquidos={
+                  dadosComportamentos.minutos_totais_liquidos
+                }
+                estadoVazio={dadosComportamentos.estado_vazio}
+                carregando={carregando}
+                mensagemVazio={
+                  dadosComportamentos.mensagem ||
+                  ESTADO_VAZIO_COMPORTAMENTOS.mensagem
+                }
+                unidadeTempo={unidadeTempo}
+              />
+
+              {/* Gráfico 6: Barras Horizontais de Atributos Técnicos (US40 / RF39-RF40) */}
+              <div>
                 <GraficoBarrasAtributosTecnicos
                   atributos={dadosAtributosTecnicos.atributos}
                   minutosTotaisLiquidos={
