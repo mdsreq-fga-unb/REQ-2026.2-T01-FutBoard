@@ -53,26 +53,6 @@ const MAPA_MOMENTOS_REVERSO = {
   "Trans Def": "Transição Defensiva",
 };
 
-// Princípios táticos / comportamentos padronizados do catálogo do cliente
-const COMPORTAMENTOS_PADRAO = [
-  "CoordLinDef",
-  "Cobertura",
-  "Contenção",
-  "RecPosPerd",
-  "MantPoss",
-  "Quebrar Linha",
-  "Balanço Def",
-  "Amplitude",
-  "Abrir o Campo",
-  "Atacar Espaço",
-  "DefCruz",
-  "JogoEntrelinhas",
-  "ContrProf",
-  "Pisar Área",
-  "Atq o Gol/AO",
-  "Atq o Gol/CAeAR",
-];
-
 export default function AtividadeSessaoModal({
   isOpen,
   initialData = null,
@@ -258,12 +238,7 @@ export default function AtividadeSessaoModal({
   const listaOpcoesComportamentos = useMemo(() => {
     const mapaNomes = new Map();
 
-    // 1. Princípios táticos padrão do catálogo do cliente
-    COMPORTAMENTOS_PADRAO.forEach((nome) => {
-      mapaNomes.set(nome.toLowerCase(), { id: `padrao-${nome}`, nome });
-    });
-
-    // 2. Princípios já cadastrados em outras atividades da sessão
+    // 1. Princípios já cadastrados em outras atividades da sessão
     (atividadesDaSessao || []).forEach((atv) => {
       (atv.comportamentos || []).forEach((cNome) => {
         const limpo = (cNome || "").trim();

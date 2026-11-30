@@ -3,14 +3,19 @@
 from django.urls import path
 
 from .views import (
+    AnaliseComparativaTreinoView,
     AtividadeBibliotecaDetailView,
     AtividadeBibliotecaListCreateView,
     AtividadeSessaoDetailView,
     AtividadeSessaoListCreateView,
+    AtributoTecnicoListCreateView,
     ComportamentoTaticoDetailView,
     ComportamentoTaticoListCreateView,
     IndicadoresTreinoView,
     InformacoesAtividadesTreinoView,
+    InformacoesAtributosTecnicosTreinoView,
+    InformacoesEspacoTreinoView,
+    RelatorioSessaoView,
     SessaoDetailView,
     SessaoListCreateView,
 )
@@ -29,6 +34,11 @@ urlpatterns = [
         name="sessao-detail",
     ),
     path(
+        "sessoes/<int:pk>/relatorio/",
+        RelatorioSessaoView.as_view(),
+        name="sessao-relatorio",
+    ),
+    path(
         "comportamentos/",
         ComportamentoTaticoListCreateView.as_view(),
         name="comportamento-list-create",
@@ -37,6 +47,11 @@ urlpatterns = [
         "comportamentos/<int:pk>/",
         ComportamentoTaticoDetailView.as_view(),
         name="comportamento-detail",
+    ),
+    path(
+        "atributos-tecnicos/",
+        AtributoTecnicoListCreateView.as_view(),
+        name="atributo-tecnico-list-create",
     ),
     path(
         "biblioteca/",
@@ -67,5 +82,20 @@ urlpatterns = [
         "atividades-treino/",
         InformacoesAtividadesTreinoView.as_view(),
         name="informacoes-atividades-treino",
+    ),
+    path(
+        "atributos-tecnicos-treino/",
+        InformacoesAtributosTecnicosTreinoView.as_view(),
+        name="informacoes-atributos-tecnicos-treino",
+    ),
+    path(
+        "analise-comparativa/",
+        AnaliseComparativaTreinoView.as_view(),
+        name="analise-comparativa-treino",
+    ),
+    path(
+        "espacos/",
+        InformacoesEspacoTreinoView.as_view(),
+        name="informacoes-espaco-treino",
     ),
 ]

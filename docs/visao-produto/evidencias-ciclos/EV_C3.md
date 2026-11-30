@@ -1,0 +1,127 @@
+# Evidências — Iteração 9
+**Período:** 02/11/2026 a 09/11/2026 <br>
+**Histórias trabalhadas:** [US14](../Requisitos-de-Software.md#rf14), [US22](../Requisitos-de-Software.md#rf22), [US24](../Requisitos-de-Software.md#rf24), [US27](../Requisitos-de-Software.md#rf27), [US28](../Requisitos-de-Software.md#rf28)
+
+---
+
+## Engenharia de Requisitos { #eng-requisitos }
+
+### Gravações e Atas
+
+| Evidência | Descrição |
+| :--- | :--- |
+| [Print WhatsApp 06/11](../../assets/evidencias/whatsapp/whatsapp-0611-validacao.png) | Validação da **US14** pelo cliente. |
+| [Print WhatsApp 06/11](../../assets/evidencias/whatsapp/whatsapp-0611-validacao.png) | Validação da **US22** pelo cliente. |
+| [Print WhatsApp 12/11](../../assets/evidencias/whatsapp/whatsapp-1211-prototipo-us24.png) | Protótipo da **US24** enviado em 12/11; aguardando resposta do cliente. |
+| [Print WhatsApp 06/11](../../assets/evidencias/whatsapp/whatsapp-0611-validacao.png) | Validação da **US27** pelo cliente. |
+| [Print WhatsApp 06/11](../../assets/evidencias/whatsapp/whatsapp-0611-validacao.png) | Validação da **US28** pelo cliente. |
+| [Ata 02/11 (Reunião Equipe 16)](../../atas-reunioes/reunioes-da-equipe.md#reuniao-da-equipe-16) | Abertura da Iteração 9, inclusão das histórias de controle de acesso (US27 e US28) e divisão das tarefas entre a equipe (US14, US22, US24, US27 e US28). |
+| [Print WhatsApp 05/11](../../assets/evidencias/whatsapp/whatsapp-0511-prototipos-us14-us22-us27-us28.png) | Vídeos dos protótipos das **US14, US22, US27 e US28** enviados para validação, a pedido do cliente. |
+
+### Protótipos
+
+=== "Baixa Fidelidade"
+
+    === "US14"
+        ![Editar atividade na sessão](../../assets/evidencias/US14_editar_atividade_sessao_formulario.jpeg)
+        *Figura 1: Formulário de edição de atividade na sessão.*
+
+        ![Lista de atividades atualizada](../../assets/evidencias/US14_lista_atualizada.jpeg)
+        *Figura 2: Listagem de atividades da sessão atualizada após edição.*
+
+    === "US22"
+        ![Indicadores de treino](../../assets/evidencias/US22_indicadores_treino.jpeg)
+        *Figura 1: Visualização dos indicadores do treino.*
+
+    === "US24"
+        ![Consultar informação da atividade](../../assets/evidencias/US24_consultar_informacao_atividade_treino.jpeg)
+        *Figura 1: Consulta de informações detalhadas da atividade do treino.*
+
+    === "US27"
+        ![Criar conta](../../assets/evidencias/US27_criar_conta.jpeg)
+        *Figura 1: Formulário de cadastro de nova conta.*
+
+        ![Confirmação de conta criada](../../assets/evidencias/US27_confirmacao_conta_criada.jpeg)
+        *Figura 2: Confirmação de criação de conta com sucesso.*
+
+    === "US28"
+        ![Login](../../assets/evidencias/US28_login.jpeg)
+        *Figura 1: Tela de login e autenticação de usuário.*
+
+### Registro de Decisões e Matriz de Impacto { #registro-de-decisoes }
+
+| ID | Decisão | Evidência | Impacto nos artefatos | Status |
+| :---: | :--- | :--- | :--- | :---: |
+| D09 | **16/11** — RF27 e RF28 reclassificados de Q4 para Q1 e incluídos no MVP. | [Backlog do Produto](../backlog_do_produto.md) | Atualizados: backlog, RF27, RF28, US e protótipo. A verificar: critérios e código. | [] |
+
+---
+
+## Definition of Done { #dod }
+
+### Checklist por História — Iteração 9
+
+=== "US14"
+
+    | Critério do DoD | Evidência | Status |
+    | :--- | :--- | :---: |
+    | Os critérios de aceitação foram atendidos? | [Issue US14](insira o link aqui) | [] |
+    | O código foi integrado na branch main e revisado? | [PR #54](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/54), integrado na `staging` (pendente integração na `main`). | [] |
+    | Os workflows de CI/CD do projeto foram executados com sucesso? | Faltam resultados do workflow pois nao tem ci cd nas us14 ([deploy.yml](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/blob/main/.github/workflows/deploy.yml)); não há workflow de CI para o código na `main`. | [] |
+    | Os testes relacionados foram executados com sucesso? | Testes unitários do backend em [`Resultados Testes Unitários`](insira o link aqui). | [] |
+    | Os Requisitos Não Funcionais (RNFs) vinculados foram verificados? | RNF verificado em [`Evidencia RNF02`](insira o link aqui) | [] |
+    | A verificação integrada dos fluxos foi realizada com sucesso? | Pendente: verificação ainda não registrada. | [] |
+    | A documentação e evidências da entrega estão atualizadas? | Esta página de evidências, atualizada em 29/11/2026. | [x] |
+    | A funcionalidade da User Story desenvolvida foi validada pelo cliente? | Pendente validação da funcionalidade implementada. [Protótipo validado — US14](../../assets/evidencias/whatsapp/whatsapp-0611-validacao.png) | [] |
+
+=== "US22"
+
+    | Critério do DoD | Evidência | Status |
+    | :--- | :--- | :---: |
+    | Os critérios de aceitação foram atendidos? | [Issue US22](insira o link aqui) | [] |
+    | O código foi integrado na branch main e revisado? | [PR #62](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/62), integrado na `staging` (pendente integração na `main`). | [] |
+    | Os workflows de CI/CD do projeto foram executados com sucesso? | Faltam resultados do workflow pois nao tem ci cd nas us22 ([deploy.yml](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/blob/main/.github/workflows/deploy.yml)); não há workflow de CI para o código na `main`. | [] |
+    | Os testes relacionados foram executados com sucesso? | Testes unitários do backend em [`Resultados Testes Unitários`](insira o link aqui). | [] |
+    | Os Requisitos Não Funcionais (RNFs) vinculados foram verificados? | RNF verificado em [`Evidencia RNF02`](insira o link aqui) | [] |
+    | A verificação integrada dos fluxos foi realizada com sucesso? | Pendente: verificação ainda não registrada. | [] |
+    | A documentação e evidências da entrega estão atualizadas? | Esta página de evidências, atualizada em 29/11/2026. | [x] |
+    | A funcionalidade da User Story desenvolvida foi validada pelo cliente? | Pendente validação da funcionalidade implementada. [Protótipo validado — US22](../../assets/evidencias/whatsapp/whatsapp-0611-validacao.png) | [] |
+
+=== "US24"
+
+    | Critério do DoD | Evidência | Status |
+    | :--- | :--- | :---: |
+    | Os critérios de aceitação foram atendidos? | [Issue US24](insira o link aqui) | [] |
+    | O código foi integrado na branch main e revisado? | [PR #66](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/66), integrado na `staging` (pendente integração na `main`). | [] |
+    | Os workflows de CI/CD do projeto foram executados com sucesso? | Faltam resultados do workflow pois nao tem ci cd nas us24 ([deploy.yml](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/blob/main/.github/workflows/deploy.yml)); não há workflow de CI para o código na `main`. | [] |
+    | Os testes relacionados foram executados com sucesso? | Testes unitários do backend em [`Resultados Testes Unitários`](insira o link aqui). | [] |
+    | Os Requisitos Não Funcionais (RNFs) vinculados foram verificados? | RNF verificado em [`Evidencia RNF02`](insira o link aqui) | [] |
+    | A verificação integrada dos fluxos foi realizada com sucesso? | Pendente: verificação ainda não registrada. | [] |
+    | A documentação e evidências da entrega estão atualizadas? | Esta página de evidências, atualizada em 29/11/2026. | [x] |
+    | A funcionalidade da User Story desenvolvida foi validada pelo cliente? | Pendente validação da funcionalidade implementada. [Protótipo enviado — US24](../../assets/evidencias/whatsapp/whatsapp-1211-prototipo-us24.png) | [] |
+
+=== "US27"
+
+    | Critério do DoD | Evidência | Status |
+    | :--- | :--- | :---: |
+    | Os critérios de aceitação foram atendidos? | [Issue US27](insira o link aqui) | [] |
+    | O código foi integrado na branch main e revisado? | [PR #91](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/91) e [PR #92](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/92), integrados na `staging` (pendente integração na `main`). | [] |
+    | Os workflows de CI/CD do projeto foram executados com sucesso? | Faltam resultados do workflow pois nao tem ci cd nas us27 ([deploy.yml](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/blob/main/.github/workflows/deploy.yml)); não há workflow de CI para o código na `main`. | [] |
+    | Os testes relacionados foram executados com sucesso? | Testes unitários do backend em [`Resultados Testes Unitários`](insira o link aqui). | [] |
+    | Os Requisitos Não Funcionais (RNFs) vinculados foram verificados? | RNF verificado em [`Evidencia RNF02`](insira o link aqui) | [] |
+    | A verificação integrada dos fluxos foi realizada com sucesso? | Não se aplica ao fluxo de dashboard/PDF (história de criação de conta); pendente validar integração com o login (US28). | [] |
+    | A documentação e evidências da entrega estão atualizadas? | Esta página de evidências, atualizada em 29/11/2026. | [x] |
+    | A funcionalidade da User Story desenvolvida foi validada pelo cliente? | Pendente validação da funcionalidade implementada. [Protótipo validado — US27](../../assets/evidencias/whatsapp/whatsapp-0611-validacao.png) | [] |
+
+=== "US28"
+
+    | Critério do DoD | Evidência | Status |
+    | :--- | :--- | :---: |
+    | Os critérios de aceitação foram atendidos? | [Issue US28](insira o link aqui) | [] |
+    | O código foi integrado na branch main e revisado? | [PR #91](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/91) e [PR #92](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/92), integrados na `staging` (pendente integração na `main`). | [] |
+    | Os workflows de CI/CD do projeto foram executados com sucesso? | Faltam resultados do workflow pois nao tem ci cd nas us28 ([deploy.yml](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/blob/main/.github/workflows/deploy.yml)); não há workflow de CI para o código na `main`. | [] |
+    | Os testes relacionados foram executados com sucesso? | Testes unitários do backend em [`Resultados Testes Unitários`](insira o link aqui). | [] |
+    | Os Requisitos Não Funcionais (RNFs) vinculados foram verificados? | RNF verificado em [`Evidencia RNF02`](insira o link aqui) | [] |
+    | A verificação integrada dos fluxos foi realizada com sucesso? | Não se aplica ao fluxo de dashboard/PDF (história de login); pendente validar integração do login com o acesso às telas protegidas. | [] |
+    | A documentação e evidências da entrega estão atualizadas? | Esta página de evidências, atualizada em 29/11/2026. | [x] |
+    | A funcionalidade da User Story desenvolvida foi validada pelo cliente? | Pendente validação da funcionalidade implementada. [Protótipo validado — US28](../../assets/evidencias/whatsapp/whatsapp-0611-validacao.png) | [] |
+

@@ -1,4 +1,4 @@
-# 9. DoR e DoD
+# DoR e DoD
 
 Para alinhar o desenvolvimento do FutBoard com uma abordagem híbrida (RAD e Iterativo Incremental), as definições de Preparado (DoR) e Pronto (DoD) focam em prototipação rápida, ciclos curtos de feedback e validação rigorosa dos critérios de qualidade estabelecidos na documentação pelo cliente Marcus Vinicius.
 
@@ -17,7 +17,7 @@ A US deve estar explicitamente vinculada a um Requisito Funcional, esse requisit
 
 - **A User Story está mensurável?**
 
-Devem contemplar tanto o caminho feliz quanto os fluxos de exceção, especificamente as regras de resultado vazio. Devem ter os critérios de aceitação e regras de negócio.
+Devem contemplar tanto o caminho feliz quanto os fluxos de exceção, especificamente as regras de resultado vazio. Devem ter os critérios de aceitação e regras de negócio e requisitos não funcionais.
 
 - **A User Story foi prototipada?**
 
@@ -26,6 +26,56 @@ Protótipos de interface (wireframes ou protótipos de baixa fidelidade) devem e
 - **A User Story foi validada com o cliente?**
 
 A User Story deve ter sido validada pelo cliente.
+
+
+### 9.1.1 Histórico de Aplicação do DoR e Estado na Entrada da Iteração 7
+
+O checklist do DoR foi aplicado antes do início da construção de cada ciclo para verificar se a história possuía definição, rastreabilidade, critérios/regras e representação suficientes para orientar a implementação.
+
+Na **Iteração 7** (`US01, US02, US04, US05, US07, US08`), a avaliação de prontidão antes da construção considerou:
+
+1. **Versão avaliada do protótipo:** a versão **v1 dos protótipos de baixa fidelidade** elaborada no Figma a partir de 19/10/2026 ([Ata da Reunião da Equipe 14](../atas-reunioes/reunioes-da-equipe.md#reuniao-da-equipe-14)) e validada com o cliente Marcus Vinicius na [Reunião com o cliente 5](../atas-reunioes/reunioes-cliente.md#reuniao-com-o-cliente-5) (22/10/2026) e pelo envio do fluxo em árvore via WhatsApp em 27–28/10/2026 ([Evidências da Iteração 7](evidencias-ciclos/EV_C1.md#eng-requisitos)).
+2. **Versão avaliada da história e coerência da Decisão D02 (`US01 / RF01`):** na Reunião com o cliente 5 (22/10/2026), foi tomada a decisão **[D02](evidencias-ciclos/EV_C1.md#registro-de-decisoes)**, estabelecendo `data de início` e `data de fim` obrigatórias para macrociclo, mesociclo e microciclo. No momento em que a **US01** entrou em desenvolvimento:
+   - O **[RF01](Requisitos-de-Software.md#rf01)**, os **Critérios de Aceitação** e o **protótipo de baixa fidelidade** (`US01_novo_macrociclo.jpeg`) já exigiam explicitamente `nome, data de início e data de fim`, não havendo dúvida impeditiva para a construção ([PR #22](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/22)).
+   - Contudo, a frase resumida da **Declaração da US01** no catálogo havia permanecido com a redação anterior à D02 (*"com nome e data de início"*) e os wireframes de baixa fidelidade representavam apenas as telas de formulário e estado vazio, sem frames estáticos separados para cada alerta de validação. Essa divergência documental foi apontada na inspeção retroativa de 16/11/2026, registrada como exceção de DoR (**EXC-01** e **EXC-02**) e sanada com o alinhamento da declaração da US01 ao RF01, aos critérios e ao protótipo.
+
+
+### 9.1.2 Prontidão das Iterações 8 e 9 e Relação com o Retorno do Cliente
+
+Para evitar que o simples envio de uma representação seja confundido com validação, a prontidão das histórias das **Iterações 8 e 9** relaciona-se diretamente aos retornos efetivos do técnico Marcus Vinicius e às decisões de alinhamento decorrentes dos confrontos:
+
+| Iteração | Histórias | Evidência do Retorno Efetivo do Cliente | Decisões e Ajustes Aplicados antes/durante a Construção | Situação do DoR na Entrada |
+| :---: | :--- | :--- | :--- | :--- |
+| **Iteração 8** | `US10, US11` | Retorno via WhatsApp em **03/10** sobre o cadastro/seleção e a terminologia; protótipos enviados em **31/10** ([EV_C2](evidencias-ciclos/EV_C2.md#eng-requisitos)). | **D04** (adoção do termo *"princípio tático"* no lugar de *"comportamento tático"*) e **D05** (itens digitados passam a ficar disponíveis para seleção). Divergência residual de rótulo no wireframe (`"Criar Comportamentos"`) registrada em **EXC-02**. | **Atendido com ressalva de rótulo no protótipo (`EXC-02`)** |
+| **Iteração 8** | `US16, US17, US19, US20` | Protótipos enviados em **31/10** e retorno efetivo do cliente em **03/11** (`whatsapp-0311-validacao-iteracao-8.png` em [EV_C2](evidencias-ciclos/EV_C2.md#eng-requisitos)). | **D06** (tempo da sessão passa a ser calculado pela soma líquida das atividades, sem campo manual na sessão) e **D07** (tempo da atividade informado ao adicioná-la à sessão, e não na biblioteca). | **Atendido após retorno de 03/11** |
+| **Iteração 8** | `US13, US23` | Retorno do cliente em **03/11** (`whatsapp-0311-ordem-atividade.png`), reenvio dos protótipos ajustados em **05/11** e aprovação em **06/11** (`whatsapp-0611-validacao.png` em [EV_C2](evidencias-ciclos/EV_C2.md#eng-requisitos)). | **D08** (substituição do campo Objetivo pelo campo **Ordem** para controle de atividades simultâneas da **[RN03](Requisitos-de-Software.md#rn03)**). | **Atendido após retorno de 06/11** |
+| **Iteração 9** | `US14, US22, US27, US28` | Vídeos dos protótipos enviados em **05/11** e aprovados pelo cliente em **06/11** (`whatsapp-0611-validacao.png` em [EV_C3](evidencias-ciclos/EV_C3.md#eng-requisitos)). | Reclassificação de `RF27` e `RF28` para o MVP (**D09**) e consolidação das fórmulas de tempo líquido (**[RN03](Requisitos-de-Software.md#rn03)**), variabilidade (**[RN06](Requisitos-de-Software.md#rn06)**) e estado vazio (**[RN07](Requisitos-de-Software.md#rn07)**). | **Atendido (5/5)** |
+| **Iteração 9** | `US24` | Protótipo enviado em **12/11** (`whatsapp-1211-prototipo-us24.png` em [EV_C3](evidencias-ciclos/EV_C3.md#eng-requisitos)), sem retorno específico registrado antes do início da codificação. | Estrutura de filtros por periodização e estado vazio já definida pela **[RN04](Requisitos-de-Software.md#rn04)** e **[RN07](Requisitos-de-Software.md#rn07)**; entrada em desenvolvimento registrada como exceção (**EXC-03**). | **Exceção registrada (`EXC-03` — 4/5 no DoR)** |
+
+
+### 9.1.3 Suficiência de Critérios e Regras nas Iterações 10 e 11
+
+Para orientar a construção das histórias das **Iterações 10** (`US25, US26, US32, US35, US38`) e **11** (`US36, US37, US39, US40`), o catálogo de [Requisitos de Software](Requisitos-de-Software.md#81-requisitos-funcionais-rfs) foi revisado para garantir que todas possuam:
+
+- **Critérios de aceitação verificáveis:** contemplando tanto a consolidação dos dados e aplicação combinada de filtros de periodização quanto o comportamento determinístico em consultas sem registros (mensagens orientadoras e estado visual neutro `0 min` e `0%`).
+- **Regras de negócio sem ambiguidade:**
+  - **[RN02](Requisitos-de-Software.md#rn02):** intervalos decimais contínuos em `m²/jogador` ($\le 100{,}0$; $> 100{,}0\text{ e } \le 200{,}0$; $> 200{,}0$) para a `US25` e `US35`.
+  - **[RN03](Requisitos-de-Software.md#rn03):** apuração do tempo líquido considerando o maior tempo (`max(tempo)`) entre atividades simultâneas de mesma `ordem` com durações distintas, afetando a `US25` e a `US26`.
+  - **[RN05](Requisitos-de-Software.md#rn05):** opcionalidade dos campos táticos e técnicos orientada ao técnico por decisão do usuário, garantindo que atividades sem categoria atribuída não gerem categorias inválidas nos gráficos das `US32, US36, US37, US38 e US39`.
+  - **Decisão [D10](evidencias-ciclos/EV_C4.md#registro-de-decisoes):** retorno efetivo do cliente em **12/11/2026** (`whatsapp-1211-filtro-tempo.png`) definindo um único gráfico por dimensão com alternância entre tempo absoluto (`min`) e relativo (`%` sobre o tempo total), orientando diretamente a `US26` e os gráficos das Iterações 10 e 11.
+
+
+### 9.1.4 Registro de Exceções do Definition of Ready (DoR)
+
+Quando uma história entra em construção com algum item do checklist do DoR pendente ou com ressalva identificada em confronto, a exceção é registrada abaixo com sua justificativa e forma de acompanhamento (e o checkbox correspondente no card do requisito permanece desmarcado até a efetiva comprovação):
+
+| ID | Iteração / Histórias | Critério do DoR Não Atendido na Entrada | Justificativa da Equipe | Acompanhamento e Situação Atual |
+| :---: | :--- | :--- | :--- | :--- |
+| **EXC-01** | **Iteração 7**<br>[US01](Requisitos-de-Software.md#rf01) | Coerência textual da frase da `US01` (que omitia `data de fim`, embora o campo já constasse do `RF01`, dos critérios e do protótipo após a decisão `D02`). | A decisão `D02` já havia sido acordada com o cliente em 22/10 e representada no protótipo de baixa fidelidade, não existindo dúvida técnica para a construção do formulário e da API. | Implementação concluída com `data_fim` obrigatória ([PR #22](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/22)), funcionalidade validada em vídeo pelo cliente e texto da `US01` alinhado no catálogo. (**Sanada**) |
+| **EXC-02** | **Iterações 7 e 8**<br>[US01](Requisitos-de-Software.md#rf01), [US02](Requisitos-de-Software.md#rf02), [US04](Requisitos-de-Software.md#rf04), [US07](Requisitos-de-Software.md#rf07), [US10](Requisitos-de-Software.md#rf10) | Divergências pontuais nos wireframes de baixa fidelidade apontadas nos confrontos de 16/11 (`D03` e `D04`: ausência de frames estáticos para alertas de erro, rótulo `"Selecione um macrociclo"` na `US07` e título `"Criar Comportamentos"` na `US10`). | Os critérios de aceitação, a **[RN04](Requisitos-de-Software.md#rn04)** e a decisão **D04** já especificavam o vínculo correto (`mesociclo` na `US07`), os alertas obrigatórios e o termo *"princípio tático"*, permitindo a construção sem reproduzir os erros de rótulo do wireframe. | Código implementado seguindo as regras declaradas e a decisão D04 ([PR #22](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/22), [PR #25](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/25), [PR #49](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/49), [PR #51](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/51), [PR #82](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/82)), com validação direta no software executável. (**Acompanhada no DoD**) |
+| **EXC-03** | **Iteração 9**<br>[US24](Requisitos-de-Software.md#rf24) | Validação prévia do protótipo com o cliente (`protótipo enviado em 12/11`, aguardando resposta do técnico no momento da codificação). | Os filtros de periodização e o tratamento de estado vazio seguiam a estrutura já validada com o cliente na Reunião 4 e na `US22`. | Implementada na branch `staging` ([PR #66](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/66)) com testes automatizados; aceite do cliente acompanhado diretamente na validação funcional do DoD. (**Em acompanhamento**) |
+| **EXC-04** | **Iteração 10**<br>[US25](Requisitos-de-Software.md#rf25), [US32](Requisitos-de-Software.md#rf32), [US35](Requisitos-de-Software.md#rf35), [US38](Requisitos-de-Software.md#rf38) | Validação prévia individual dos protótipos com o cliente (enviados em **12/11**, com retorno específico do cliente registrado naquela data apenas para o filtro de tempo da `US26` — decisão `D10`). | Para não comprometer o cronograma de construção da Unidade 3, a codificação iniciou após o envio dos protótipos, respaldada pelo retorno da `D10` (12/11) e da `D05` (03/10, aplicável à `US32`). | `US25` ([PR #86](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/86)) e `US35` ([PR #90](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/90)) integradas em `staging`; `US32` ([PR #84](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/84)/[PR #88](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/88)) e `US38` em desenvolvimento. Validação com o técnico será concluída sobre o incremento funcional. (**Em acompanhamento**) |
+| **EXC-05** | **Iteração 11**<br>[US36](Requisitos-de-Software.md#rf36), [US37](Requisitos-de-Software.md#rf37) | Validação prévia do protótipo com o cliente (protótipos de baixa fidelidade elaborados em [EV_C5](evidencias-ciclos/EV_C5.md), ainda não validados pelo técnico antes da codificação). | Os gráficos de Momento do Jogo (`US36`) e Fase do Jogo (`US37`) seguem exatamente o mesmo padrão visual, filtros de periodização e regra `D10` dos demais gráficos do dashboard (`US35`). | Construção antecipada e integrada na `staging` ([PR #85](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/85) e [PR #89](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/89)) com testes de back-end e front-end para permitir a homologação integrada do dashboard com o cliente. (**Em acompanhamento**) |
 
 
 ## 9.2 Definition of Done (DoD)
@@ -48,12 +98,33 @@ Os workflows de integração e entrega contínua (CI/CD) devem executar automati
 
 - **Os testes relacionados foram executados com sucesso?**
 
-Cada User Story deve ter passado em 100% dos testes unitários.
+Cada User Story relacionada a um Requisito Funcional deve ter passado em 100% dos testes unitários.
+
+- **Os Requisitos Não Funcionais (RNFs) vinculados foram verificados?**
+
+As histórias que possuem RNFs associados no backlog devem comprovar seu atendimento por meio de verificações específicas, com capturas de tela, vídeos ou métricas anexadas:
+
+  ▸ **RNF02 (Interface Responsiva):** A tela deve ser verificada nas resoluções de **360px (mobile)**, **768px (tablet)** e **1366px (desktop)** via ferramentas de desenvolvedor (DevTools) ou dispositivo real, comprovando que elementos e gráficos não ficam cortados, sobrepostos ou com barra de rolagem horizontal.  
+  ▸ **RNF03 (Eficiência no Cadastro de Treinos):** Para as histórias diretamente ligadas à montagem de treino (US13, US16, US23 e US30), o fluxo de preenchimento deve ser cronometrado, comprovando conclusão em **menos de 2 minutos** em um cenário de complexidade média com atividades da biblioteca.  
+  ▸ **RNF04 (Atualização em Tempo Real do Dashboard):** Para as histórias que alteram dados refletidos nos indicadores e gráficos, deve ser medido o tempo entre a confirmação do salvamento/edição e a re-renderização na tela, comprovando atualização em **no máximo 5 segundos**.  
+  ▸ **RNF01 (Proteção de Dados):** Aplicável às histórias de autenticação (US27 e US28), verificando o armazenamento de senhas com hash seguro (`bcrypt`) e o bloqueio de acessos não autorizados com código HTTP 401.
+
+
+
+- **A verificação integrada dos fluxos foi realizada com sucesso?**
+
+Quando a User Story fizer parte de fluxos encadeados do sistema (ex.: `Periodização → Sessão/Atividades → Dashboard Analítico → Relatório PDF`), deve ser comprovada a coerência dos dados de ponta a ponta:
+
+  ▸ Cadastrar ou editar uma sessão com atividades ou ciclos que dependem de outro, funcionam de forma encadeada, devem produzir resultados consistentes e idênticos entre a visualizaçoes, os indicadores/gráficos do Dashboard e o relatório gerado em PDF.
+  
+  ▸ Alterações ou exclusões na hierarquia de ciclos (Macro, Meso e Microciclos — **RN04**) deve refletir de forma íntegra nas opções de seleção e listagens dependentes.
+  
+  ▸ **Como comprovar:** A verificação deve ser comprovada por **teste manual**, registrando em capturas de tela que o mesmo valor cadastrado na sessão reflete perfeitamente no Dashboard e no PDF baixado. Também vale para a exclusao
 
 - **A documentação e evidências da entrega estão atualizadas?**
 
-A User Story deve ser marcada como feita e atualizada.
+A User Story deve possuir um checklist no card do backlog contendo todos os DODs e suas respectivas evidencias (fotos, prints, PRS) para garantir que todos foram seguidos e concluídos para que possa ser possível verificar quais ainda estao pendentes.
 
 - **A funcionalidade da User Story desenvolvida foi validada pelo cliente?**
 
-O cliente deve ter testado a funcionalidade implementada em seu próprio dispositivo e validado a entrega por meio de mensagens ou de vídeos.
+O cliente deve ter testado a funcionalidade implementada em seu próprio dispositivo e validado a entrega por meio de mensagens ou de vídeos. Os vídeos estarao no carrossel de evidencias.

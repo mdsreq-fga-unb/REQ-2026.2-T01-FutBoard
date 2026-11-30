@@ -1,5 +1,7 @@
 """Serializers da API de sessões e biblioteca de treinos."""
 
+from django.core.exceptions import ValidationError
+from django.db import transaction
 from rest_framework import serializers
 
 from .models import (
@@ -11,9 +13,11 @@ from .models import (
     TIPOS_SSP_VALIDOS,
     AtividadeBiblioteca,
     AtividadeSessao,
+    AtributoTecnico,
     ComportamentoTatico,
     Sessao,
     normalizar_nome_comportamento,
+    preparar_nome_atributo_tecnico,
     sincronizar_comportamentos_taticos,
 )
 
@@ -118,6 +122,40 @@ class ComportamentoTaticoSerializer(serializers.ModelSerializer):
         return nome
 
 
+class NomeAtributoTecnicoField(serializers.CharField):
+    def to_internal_value(self, data):
+        if not isinstance(data, str):
+            self.fail("invalid")
+        return super().to_internal_value(data)
+
+
+class AtributoTecnicoSerializer(serializers.ModelSerializer):
+    nome = NomeAtributoTecnicoField()
+
+    class Meta:
+        model = AtributoTecnico
+        fields = ["id", "nome"]
+        read_only_fields = ["id"]
+
+    def validate_nome(self, value):
+        try:
+            nome, _ = preparar_nome_atributo_tecnico(value)
+        except ValidationError as erro:
+            raise serializers.ValidationError(erro.messages) from erro
+        return nome
+
+    def create(self, validated_data):
+        nome, chave = preparar_nome_atributo_tecnico(validated_data["nome"])
+        atributo, criado = AtributoTecnico.objects.get_or_create(
+            chave_normalizada=chave, defaults={"nome": nome}
+        )
+        if not criado:
+            raise serializers.ValidationError(
+                {"nome": "Já existe um atributo técnico com esse nome."}
+            )
+        return atributo
+
+
 def _normalizar_lista_textos(valor, nome_campo, opcoes_validas=None):
     if valor is None:
         return []
@@ -145,7 +183,31 @@ def _normalizar_lista_textos(valor, nome_campo, opcoes_validas=None):
     return resultado
 
 
-class AtividadeBibliotecaSerializer(serializers.ModelSerializer):
+class CatalogoAtributosTecnicosMixin:
+    def validate_atributos_tecnicos(self, value):
+        nomes = _normalizar_lista_textos(value, "atributos_tecnicos")
+        for nome in nomes:
+            try:
+                preparar_nome_atributo_tecnico(nome)
+            except ValidationError as erro:
+                raise serializers.ValidationError(erro.messages) from erro
+        return nomes
+
+    @transaction.atomic
+    def create(self, validated_data):
+        atividade = super().create(validated_data)
+        AtributoTecnico.registrar_nomes(atividade.atributos_tecnicos)
+        return atividade
+
+    @transaction.atomic
+    def update(self, instance, validated_data):
+        atividade = super().update(instance, validated_data)
+        if "atributos_tecnicos" in validated_data:
+            AtributoTecnico.registrar_nomes(atividade.atributos_tecnicos)
+        return atividade
+
+
+class AtividadeBibliotecaSerializer(CatalogoAtributosTecnicosMixin, serializers.ModelSerializer):
     codigo = serializers.CharField(max_length=20, required=False, allow_blank=True)
     tipologia = serializers.CharField(max_length=50)
     sigla_tipologia = serializers.ReadOnlyField()
@@ -254,9 +316,6 @@ class AtividadeBibliotecaSerializer(serializers.ModelSerializer):
     def validate_comportamentos(self, value):
         return _normalizar_lista_textos(value, "comportamentos")
 
-    def validate_atributos_tecnicos(self, value):
-        return _normalizar_lista_textos(value, "atributos_tecnicos")
-
     def validate(self, attrs):
         instance = self.instance
         orientacao = attrs.get(
@@ -324,7 +383,7 @@ class AtividadeBibliotecaSerializer(serializers.ModelSerializer):
         return super().update(instance, validated_data)
 
 
-class AtividadeSessaoSerializer(serializers.ModelSerializer):
+class AtividadeSessaoSerializer(CatalogoAtributosTecnicosMixin, serializers.ModelSerializer):
     codigo = serializers.CharField(max_length=20, required=False, allow_blank=True)
     nome = serializers.CharField(max_length=255, required=False, allow_blank=True)
     tipologia = serializers.CharField(max_length=50, required=False, allow_blank=True)
@@ -412,9 +471,6 @@ class AtividadeSessaoSerializer(serializers.ModelSerializer):
 
     def validate_comportamentos(self, value):
         return _normalizar_lista_textos(value, "comportamentos")
-
-    def validate_atributos_tecnicos(self, value):
-        return _normalizar_lista_textos(value, "atributos_tecnicos")
 
     def validate(self, attrs):
         instance = self.instance
@@ -582,6 +638,19 @@ class InformacaoMomentoJogoItemSerializer(serializers.Serializer):
     atividades_distintas = serializers.IntegerField(read_only=True)
 
 
+class InformacaoFaseJogoItemSerializer(serializers.Serializer):
+    """Item consolidado por fase de jogo para gráfico de barras horizontais (US37)."""
+
+    id = serializers.CharField(read_only=True)
+    codigo = serializers.CharField(read_only=True)
+    nome = serializers.CharField(read_only=True)
+    fase_jogo = serializers.CharField(read_only=True)
+    minutos = serializers.IntegerField(read_only=True)
+    percentual_tempo = serializers.FloatField(read_only=True)
+    execucoes = serializers.IntegerField(read_only=True)
+    atividades_distintas = serializers.IntegerField(read_only=True)
+
+
 class ExecucaoAtividadeItemSerializer(serializers.Serializer):
     """Item individual de execução de atividade em sessão filtrada (US24 / RF24)."""
 
@@ -607,6 +676,8 @@ class ExecucaoAtividadeItemSerializer(serializers.Serializer):
     orientacao = serializers.CharField(read_only=True)
     tempo = serializers.IntegerField(read_only=True)
     dimensao_espaco = serializers.CharField(read_only=True)
+    momentos_jogo = serializers.ListField(read_only=True, required=False)
+    fases_jogo = serializers.ListField(read_only=True, required=False)
 
 
 class InformacoesAtividadesTreinoSerializer(serializers.Serializer):
@@ -620,9 +691,277 @@ class InformacoesAtividadesTreinoSerializer(serializers.Serializer):
     por_tipologia = InformacaoTipologiaItemSerializer(many=True, read_only=True)
     por_tipo_ssp = InformacaoTipoSspItemSerializer(many=True, read_only=True)
     por_momento_jogo = InformacaoMomentoJogoItemSerializer(many=True, read_only=True)
+    por_fase_jogo = InformacaoFaseJogoItemSerializer(many=True, read_only=True)
     execucoes = ExecucaoAtividadeItemSerializer(many=True, read_only=True)
     estado_vazio = serializers.BooleanField(read_only=True)
     mensagem = serializers.CharField(read_only=True, allow_null=True)
+
+
+class InformacaoAtributoTecnicoSerializer(serializers.Serializer):
+    id = serializers.CharField(read_only=True)
+    nome = serializers.CharField(read_only=True)
+    minutos = serializers.IntegerField(read_only=True)
+    percentual_tempo = serializers.FloatField(read_only=True)
+    ocorrencias = serializers.IntegerField(read_only=True)
+
+
+class InformacoesAtributosTecnicosTreinoSerializer(serializers.Serializer):
+    """RF39 (US39): Distribuição do tempo por atributo técnico registrado."""
+
+    total_atributos_distintos = serializers.IntegerField(read_only=True)
+    minutos_totais_liquidos = serializers.IntegerField(read_only=True)
+    atributos = InformacaoAtributoTecnicoSerializer(many=True, read_only=True)
+    estado_vazio = serializers.BooleanField(read_only=True)
+    mensagem = serializers.CharField(read_only=True, allow_null=True)
+
+
+class FiltrosAnaliseComparativaSerializer(serializers.Serializer):
+    macrociclo = serializers.RegexField(r"\A[0-9]+\Z", max_length=19)
+    tipologia = serializers.CharField(required=False, allow_blank=True)
+    dimensao_espaco = serializers.CharField(required=False, allow_blank=True)
+    momento_jogo = serializers.CharField(required=False, allow_blank=True)
+    fase_jogo = serializers.CharField(required=False, allow_blank=True)
+    principio_tatico = serializers.CharField(required=False, allow_blank=True)
+    comportamento = serializers.CharField(required=False, allow_blank=True)
+
+    def validate_macrociclo(self, valor):
+        identificador = int(valor)
+        if not 1 <= identificador <= 2**63 - 1:
+            raise serializers.ValidationError("Informe um identificador válido de macrociclo.")
+        return identificador
+
+    def validate(self, attrs):
+        principio = attrs.get("principio_tatico", "")
+        alias = attrs.pop("comportamento", "")
+        if principio and alias and (
+            normalizar_nome_comportamento(principio) != normalizar_nome_comportamento(alias)
+        ):
+            raise serializers.ValidationError({
+                "principio_tatico": "Informe apenas um valor para o princípio tático."
+            })
+        attrs["principio_tatico"] = principio or alias
+        return {campo: valor for campo, valor in attrs.items() if valor}
+
+
+class IdentificacaoPeriodoSerializer(serializers.Serializer):
+    id = serializers.IntegerField(read_only=True)
+    nome = serializers.CharField(read_only=True)
+
+
+class TempoComparativoSerializer(serializers.Serializer):
+    minutos_totais_liquidos = serializers.IntegerField(read_only=True)
+    minutos_filtrados = serializers.IntegerField(read_only=True)
+    percentual_tempo = serializers.FloatField(read_only=True)
+    sem_dados = serializers.BooleanField(read_only=True)
+
+
+class CicloComparativoSerializer(IdentificacaoPeriodoSerializer, TempoComparativoSerializer):
+    pass
+
+
+class MesComparativoSerializer(TempoComparativoSerializer):
+    id = serializers.CharField(read_only=True)
+    nome = serializers.CharField(read_only=True)
+    ano = serializers.IntegerField(read_only=True)
+    mes = serializers.IntegerField(read_only=True)
+
+
+class SessaoComparativaSerializer(CicloComparativoSerializer):
+    sequencia = serializers.IntegerField(read_only=True)
+    data = serializers.DateField(read_only=True)
+    microciclo_id = serializers.IntegerField(read_only=True)
+    mesociclo_id = serializers.IntegerField(read_only=True)
+
+
+class ComparativosTreinoSerializer(serializers.Serializer):
+    mesociclos = CicloComparativoSerializer(many=True, read_only=True)
+    microciclos = CicloComparativoSerializer(many=True, read_only=True)
+    meses = MesComparativoSerializer(many=True, read_only=True)
+    sessoes = SessaoComparativaSerializer(many=True, read_only=True)
+
+
+class IndicadoresComparativosSerializer(serializers.Serializer):
+    numero_sessoes = serializers.IntegerField(read_only=True)
+    minutos_totais_liquidos = serializers.IntegerField(read_only=True)
+    minutos_filtrados = serializers.IntegerField(read_only=True)
+    numero_execucoes = serializers.IntegerField(read_only=True)
+    atividades_distintas = serializers.IntegerField(read_only=True)
+    variabilidade = serializers.FloatField(read_only=True)
+
+
+class AnaliseComparativaTreinoSerializer(serializers.Serializer):
+    macrociclo = IdentificacaoPeriodoSerializer(read_only=True)
+    indicadores = IndicadoresComparativosSerializer(read_only=True)
+    comparativos = ComparativosTreinoSerializer(read_only=True)
+    estado_vazio = serializers.BooleanField(read_only=True)
+    mensagem = serializers.CharField(read_only=True, allow_null=True)
+
+
+class InformacaoEspacoItemSerializer(serializers.Serializer):
+    """Item consolidado por dimensão de espaço (Pequeno, Médio, Grande, Não Definido) — US35."""
+
+    id = serializers.CharField(read_only=True)
+    codigo = serializers.CharField(read_only=True)
+    dimensao_espaco = serializers.CharField(read_only=True)
+    nome = serializers.CharField(read_only=True)
+    rotulo = serializers.CharField(read_only=True)
+    faixa_area = serializers.CharField(read_only=True)
+    minutos = serializers.IntegerField(read_only=True)
+    minutos_brutos = serializers.IntegerField(read_only=True)
+    percentual_tempo = serializers.FloatField(read_only=True)
+    percentual_tempo_bruto = serializers.FloatField(read_only=True)
+    execucoes = serializers.IntegerField(read_only=True)
+    registros = serializers.IntegerField(read_only=True)
+    atividades_distintas = serializers.IntegerField(read_only=True)
+    area_media_por_jogador = serializers.FloatField(read_only=True, allow_null=True)
+
+
+class InformacoesEspacoTreinoSerializer(serializers.Serializer):
+    """RF35 (US35): Serializador de saída da consulta de espaço do treino em gráficos."""
+
+    total_dimensoes_utilizadas = serializers.IntegerField(read_only=True)
+    total_registros = serializers.IntegerField(read_only=True)
+    total_execucoes = serializers.IntegerField(read_only=True)
+    minutos_totais_liquidos = serializers.IntegerField(read_only=True)
+    minutos_totais_brutos = serializers.IntegerField(read_only=True)
+    espacos = InformacaoEspacoItemSerializer(many=True, read_only=True)
+    categorias = InformacaoEspacoItemSerializer(many=True, read_only=True)
+    estado_vazio = serializers.BooleanField(read_only=True)
+    mensagem = serializers.CharField(read_only=True, allow_null=True)
+
+
+class CicloHierarquiaRelatorioSerializer(serializers.Serializer):
+    """US25 (RF25): Dados de um ciclo na hierarquia da sessão."""
+
+    id = serializers.IntegerField(read_only=True, allow_null=True)
+    codigo = serializers.CharField(read_only=True, allow_blank=True, allow_null=True, required=False)
+    nome = serializers.CharField(read_only=True, allow_blank=True)
+    data_inicio = serializers.DateField(read_only=True, allow_null=True)
+    data_termino = serializers.DateField(read_only=True, allow_null=True)
+
+    def to_representation(self, instance):
+        ret = super().to_representation(instance)
+        ret["dataInicio"] = ret.get("data_inicio")
+        ret["dataTermino"] = ret.get("data_termino")
+        return ret
+
+
+class PeriodizacaoRelatorioSessaoSerializer(serializers.Serializer):
+    """US25 (RF25): Hierarquia de periodização Macrociclo -> Mesociclo -> Microciclo."""
+
+    macrociclo = CicloHierarquiaRelatorioSerializer(read_only=True)
+    mesociclo = CicloHierarquiaRelatorioSerializer(read_only=True)
+    microciclo = CicloHierarquiaRelatorioSerializer(read_only=True)
+
+
+class ItemGraficoRelatorioSessaoSerializer(serializers.Serializer):
+    """US25 (RF25): Item individual de um gráfico consolidado da sessão."""
+
+    id = serializers.CharField(read_only=True)
+    codigo = serializers.CharField(read_only=True, allow_blank=True, allow_null=True, required=False)
+    nome = serializers.CharField(read_only=True)
+    minutos = serializers.IntegerField(read_only=True)
+    execucoes = serializers.IntegerField(read_only=True)
+    percentual = serializers.FloatField(read_only=True)
+
+
+class BlocoGraficoRelatorioSessaoSerializer(serializers.Serializer):
+    """US25 (RF25): Bloco completo de gráfico com totais e estado vazio (RN07)."""
+
+    titulo = serializers.CharField(read_only=True)
+    subtitulo = serializers.CharField(read_only=True)
+    unidade = serializers.CharField(read_only=True)
+    total_minutos = serializers.IntegerField(read_only=True)
+    total_execucoes = serializers.IntegerField(read_only=True)
+    itens = ItemGraficoRelatorioSessaoSerializer(many=True, read_only=True)
+    estado_vazio = serializers.BooleanField(read_only=True)
+    mensagem_vazio = serializers.CharField(read_only=True, allow_null=True, allow_blank=True, required=False)
+
+    def to_representation(self, instance):
+        ret = super().to_representation(instance)
+        ret["totalMinutos"] = ret.get("total_minutos")
+        ret["totalExecucoes"] = ret.get("total_execucoes")
+        ret["estadoVazio"] = ret.get("estado_vazio")
+        ret["mensagemVazio"] = ret.get("mensagem_vazio")
+        return ret
+
+
+class GraficosRelatorioSessaoSerializer(serializers.Serializer):
+    """US25 (RF25): Agrupador dos 6 gráficos da sessão."""
+
+    atividades = BlocoGraficoRelatorioSessaoSerializer(read_only=True)
+    momentos_jogo = BlocoGraficoRelatorioSessaoSerializer(read_only=True)
+    fases_jogo = BlocoGraficoRelatorioSessaoSerializer(read_only=True)
+    atributos_tecnicos = BlocoGraficoRelatorioSessaoSerializer(read_only=True)
+    espacos_treino = BlocoGraficoRelatorioSessaoSerializer(read_only=True)
+    comportamentos_treino = BlocoGraficoRelatorioSessaoSerializer(read_only=True)
+
+    def to_representation(self, instance):
+        ret = super().to_representation(instance)
+        ret["momentosJogo"] = ret.get("momentos_jogo")
+        ret["fasesJogo"] = ret.get("fases_jogo")
+        ret["atributosTecnicos"] = ret.get("atributos_tecnicos")
+        ret["espacosTreino"] = ret.get("espacos_treino")
+        ret["comportamentosTreino"] = ret.get("comportamentos_treino")
+        return ret
+
+
+class AtividadeSessaoRelatorioItemSerializer(serializers.Serializer):
+    """US25 (RF25): Detalhes de uma atividade dentro da sessão no relatório."""
+
+    id = serializers.IntegerField(read_only=True, allow_null=True)
+    sessao = serializers.IntegerField(read_only=True, allow_null=True, required=False)
+    atividade_biblioteca = serializers.IntegerField(read_only=True, allow_null=True, required=False)
+    codigo = serializers.CharField(read_only=True, allow_blank=True, required=False)
+    nome = serializers.CharField(read_only=True, allow_blank=True)
+    atividade_ssp = serializers.CharField(read_only=True, allow_blank=True, required=False)
+    tipologia = serializers.CharField(read_only=True, allow_blank=True)
+    sigla_tipologia = serializers.CharField(read_only=True, allow_blank=True, required=False)
+    tipo_ssp = serializers.CharField(read_only=True, allow_blank=True)
+    orientacao = serializers.CharField(read_only=True, allow_blank=True, required=False)
+    ordem = serializers.IntegerField(read_only=True)
+    tempo = serializers.IntegerField(read_only=True)
+    comprimento = serializers.FloatField(read_only=True, allow_null=True, required=False)
+    largura = serializers.FloatField(read_only=True, allow_null=True, required=False)
+    numero_jogadores = serializers.IntegerField(read_only=True, allow_null=True, required=False)
+    area_por_jogador = serializers.FloatField(read_only=True, allow_null=True, required=False)
+    dimensao_espaco = serializers.CharField(read_only=True, allow_blank=True, required=False)
+    momentos_jogo = serializers.ListField(read_only=True, required=False)
+    fases_jogo = serializers.ListField(read_only=True, required=False)
+    comportamentos = serializers.ListField(read_only=True, required=False)
+    atributos_tecnicos = serializers.ListField(read_only=True, required=False)
+
+
+class SessaoRelatorioItemSerializer(serializers.Serializer):
+    """US25 (RF25): Detalhes consolidados da sessão selecionada."""
+
+    id = serializers.IntegerField(read_only=True, allow_null=True)
+    sequencia = serializers.IntegerField(read_only=True, allow_null=True)
+    codigo = serializers.CharField(read_only=True)
+    nome = serializers.CharField(read_only=True)
+    data = serializers.DateField(read_only=True, allow_null=True)
+    mes = serializers.CharField(read_only=True, allow_blank=True)
+    total_atividades = serializers.IntegerField(read_only=True)
+    numero_execucoes = serializers.IntegerField(read_only=True)
+    tempo_total_bruto = serializers.IntegerField(read_only=True)
+    tempo_liquido = serializers.IntegerField(read_only=True)
+    atividades = AtividadeSessaoRelatorioItemSerializer(many=True, read_only=True)
+
+    def to_representation(self, instance):
+        ret = super().to_representation(instance)
+        ret["totalAtividades"] = ret.get("total_atividades")
+        ret["numeroExecucoes"] = ret.get("numero_execucoes")
+        ret["tempoTotalBruto"] = ret.get("tempo_total_bruto")
+        ret["tempoLiquido"] = ret.get("tempo_liquido")
+        return ret
+
+
+class RelatorioSessaoSerializer(serializers.Serializer):
+    """US25 (RF25): Contrato completo de saída do relatório de sessão."""
+
+    sessao = SessaoRelatorioItemSerializer(read_only=True)
+    periodizacao = PeriodizacaoRelatorioSessaoSerializer(read_only=True)
+    graficos = GraficosRelatorioSessaoSerializer(read_only=True)
 
 
 

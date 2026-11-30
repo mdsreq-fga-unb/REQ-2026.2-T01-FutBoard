@@ -23,12 +23,16 @@ markdown_extensions:
   - attr_list
   - md_in_html
   - def_list
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
 
 extra_css:
   - stylesheets/extra.css
 
 extra_javascript:
   - javascripts/youtube-timestamps.js
+  - javascripts/requisitos-filtro.js
 
 nav:
   - Início: index.md
@@ -39,10 +43,17 @@ nav:
       - Estratégias de Software: visao-produto/estrategias-esw.md
       - Engenharia de Requisitos: visao-produto/engenharia-requisitos.md
       - Cronograma e Entregas: visao-produto/cronogramas-entregas.md
+      - Evidências por Iteração:
+          - visao-produto/evidencias-ciclos/index.md
+          - Iteração 7: visao-produto/evidencias-ciclos/EV_C1.md
+          - Iteração 8: visao-produto/evidencias-ciclos/EV_C2.md
+          - Iteração 9: visao-produto/evidencias-ciclos/EV_C3.md
+          - Iteração 10: visao-produto/evidencias-ciclos/EV_C4.md
+          - Iteração 11: visao-produto/evidencias-ciclos/EV_C5.md
       - Interação com Cliente: visao-produto/interacao-equipe-cliente.md
-      - Requisitos de Software: visao-produto/Requisitos-de-Software.md
+      - Requisitos de software: visao-produto/Requisitos-de-Software.md
       - DoR e DoD: visao-produto/dor-dod.md
-      - Backlog do Produto: visao-produto/backlog_do_produto.md
+      - Escopo do Produto: visao-produto/backlog_do_produto.md
   - Catálogo de termos do Futboard:
       - Catálogo de termos do Futboard: catalogos-termos/catalogos-termos.md    
   - Reuniões:
@@ -50,4 +61,3 @@ nav:
       - Reuniões com o cliente: atas-reunioes/reunioes-cliente.md
   - Lições Aprendidas: licoes-aprendidas.md
   - Entregas da Unidade: entregas-unidade/entregas-unidade.md
-

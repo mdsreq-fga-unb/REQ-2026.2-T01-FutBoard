@@ -5,39 +5,6 @@ import MicrocicloCard from "../components/MicrocicloCard.jsx";
 import MicrocicloModal from "../components/MicrocicloModal.jsx";
 import api from "../services/api.js";
 
-const DADOS_DEMO_PDF = [
-  {
-    id: 1,
-    nome: "Microciclo 01",
-    data_inicio: "2026-10-18",
-    data_termino: "2026-10-24",
-    mesociclo: 1,
-  },
-  {
-    id: 2,
-    nome: "Microciclo 02",
-    data_inicio: "2026-10-25",
-    data_termino: "2026-10-31",
-    mesociclo: 1,
-  },
-  {
-    id: 3,
-    nome: "Microciclo 03",
-    data_inicio: "2026-11-01",
-    data_termino: "2026-11-07",
-    mesociclo: 1,
-  },
-];
-
-const MESOS_DEMO_PDF = [
-  {
-    id: 1,
-    nome: "Mesociclo 01 - Preparação Física",
-    data_inicio: "2026-10-01",
-    data_termino: "2026-11-30",
-  },
-];
-
 function obterStatusPorDatas(dataInicio, dataTermino) {
   const hoje = new Date().toISOString().slice(0, 10);
   if (hoje < dataInicio) return "planejado";
@@ -78,22 +45,14 @@ export default function MicrociclosPage({ onSelectNav }) {
           api.get("/ciclos/mesociclos/").catch(() => ({ data: [] })),
         ]);
 
-        if (Array.isArray(respMicro.data) && respMicro.data.length > 0) {
-          setMicrociclos(respMicro.data.map(formatarMicrociclo));
-        } else {
-          // Se a lista do backend estiver vazia, exibe dados modelo do PDF para visualização
-          setMicrociclos(DADOS_DEMO_PDF.map(formatarMicrociclo));
-        }
-
-        if (Array.isArray(respMeso.data) && respMeso.data.length > 0) {
-          setMesociclos(respMeso.data);
-        } else {
-          setMesociclos(MESOS_DEMO_PDF);
-        }
+        setMicrociclos(
+          Array.isArray(respMicro.data)
+            ? respMicro.data.map(formatarMicrociclo)
+            : [],
+        );
+        setMesociclos(Array.isArray(respMeso.data) ? respMeso.data : []);
       } catch {
-        // Fallback para visualização com os dados fiéis da página 1 do PDF
-        setMicrociclos(DADOS_DEMO_PDF.map(formatarMicrociclo));
-        setMesociclos(MESOS_DEMO_PDF);
+        dispararToast("Não foi possível carregar os microciclos.");
       } finally {
         setCarregando(false);
       }

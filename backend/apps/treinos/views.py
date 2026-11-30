@@ -3,27 +3,42 @@
 from datetime import date
 
 from django.db.models import Q
+from django.shortcuts import get_object_or_404
 from rest_framework import generics
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from apps.ciclos.models import Macrociclo
+
+from .analise_comparativa import calcular_analise_comparativa_treino
 from .models import (
     SIGLAS_POR_TIPOLOGIA,
     TIPOLOGIAS_MAPA,
     AtividadeBiblioteca,
     AtividadeSessao,
+    AtributoTecnico,
     ComportamentoTatico,
     Sessao,
     calcular_indicadores_treino,
     calcular_informacoes_atividades_treino,
+    calcular_informacoes_atributos_tecnicos_treino,
+    calcular_informacoes_espaco_treino,
+    gerar_dados_relatorio_sessao,
+    normalizar_dimensao_espaco,
     normalizar_nome_comportamento,
 )
 from .serializers import (
+    AnaliseComparativaTreinoSerializer,
     AtividadeBibliotecaSerializer,
     AtividadeSessaoSerializer,
+    AtributoTecnicoSerializer,
     ComportamentoTaticoSerializer,
+    FiltrosAnaliseComparativaSerializer,
     IndicadoresTreinoSerializer,
     InformacoesAtividadesTreinoSerializer,
+    InformacoesAtributosTecnicosTreinoSerializer,
+    InformacoesEspacoTreinoSerializer,
+    RelatorioSessaoSerializer,
     SessaoSerializer,
 )
 
@@ -131,6 +146,13 @@ class ComportamentoTaticoDetailView(generics.RetrieveUpdateAPIView):
     serializer_class = ComportamentoTaticoSerializer
 
 
+class AtributoTecnicoListCreateView(generics.ListCreateAPIView):
+    """US32: lista atributos técnicos reutilizáveis e cadastra novos nomes."""
+
+    queryset = AtributoTecnico.objects.all()
+    serializer_class = AtributoTecnicoSerializer
+
+
 class AtividadeBibliotecaListCreateView(generics.ListCreateAPIView):
     """US19: Lista atividades da biblioteca e permite cadastrar uma nova atividade."""
 
@@ -169,13 +191,20 @@ def filtrar_atividades_sessao_por_parametros(queryset, query_params):
         if valor not in (None, ""):
             if not str(valor).isdigit():
                 return queryset.none()
-            queryset = queryset.filter(**{lookup: int(valor)})
+            try:
+                identificador = int(valor)
+            except ValueError:
+                return queryset.none()
+            queryset = queryset.filter(**{lookup: identificador})
 
     mes = query_params.get("mes")
     if mes not in (None, ""):
         mes_str = str(mes).strip()
         if mes_str.isdigit():
-            mes_num = int(mes_str)
+            try:
+                mes_num = int(mes_str)
+            except ValueError:
+                return queryset.none()
             if not 1 <= mes_num <= 12:
                 return queryset.none()
             queryset = queryset.filter(sessao__data__month=mes_num)
@@ -232,9 +261,26 @@ def filtrar_atividades_sessao_por_parametros(queryset, query_params):
     if orientacao not in (None, ""):
         queryset = queryset.filter(orientacao__iexact=str(orientacao).strip())
 
+    espaco = query_params.get("dimensao_espaco") or query_params.get("espaco")
+    if espaco not in (None, ""):
+        dimensao_norm = normalizar_dimensao_espaco(espaco)
+        if not dimensao_norm:
+            return queryset.none()
+        queryset = queryset.filter(dimensao_espaco=dimensao_norm)
+
     codigo = query_params.get("codigo")
     if codigo not in (None, ""):
         queryset = queryset.filter(codigo__iexact=str(codigo).strip())
+
+    momento_jogo = query_params.get("momento_jogo") or query_params.get("momento")
+    if momento_jogo not in (None, ""):
+        termo_momento = str(momento_jogo).strip()
+        queryset = queryset.filter(momentos_jogo__icontains=termo_momento)
+
+    fase_jogo = query_params.get("fase_jogo") or query_params.get("fase")
+    if fase_jogo not in (None, ""):
+        termo_fase = str(fase_jogo).strip()
+        queryset = queryset.filter(fases_jogo__icontains=termo_fase)
 
     busca = query_params.get("busca") or query_params.get("q")
     if busca not in (None, ""):
@@ -286,4 +332,74 @@ class InformacoesAtividadesTreinoView(APIView):
         )
         dados = calcular_informacoes_atividades_treino(queryset_filtrado)
         serializer = InformacoesAtividadesTreinoSerializer(dados)
+        return Response(serializer.data)
+
+
+class InformacoesAtributosTecnicosTreinoView(APIView):
+    """US39 (RF39): Consulta o tempo por atributo técnico nas atividades das sessões."""
+
+    def get(self, request):
+        parametros = request.query_params
+        filtros_periodo = {
+            nome: parametros.get(nome)
+            for nome in (
+                "macrociclo",
+                "mesociclo",
+                "microciclo",
+                "mes",
+                "sessao",
+                "data_inicio",
+                "data_termino",
+            )
+        }
+        queryset = AtividadeSessao.objects.only(
+            "sessao", "ordem", "tempo", "atributos_tecnicos"
+        ).order_by("id")
+        atividades = filtrar_atividades_sessao_por_parametros(queryset, filtros_periodo)
+        dados = calcular_informacoes_atributos_tecnicos_treino(
+            atividades.iterator(), atributo_tecnico=parametros.get("atributo_tecnico", "")
+        )
+        return Response(InformacoesAtributosTecnicosTreinoSerializer(dados).data)
+
+
+class AnaliseComparativaTreinoView(APIView):
+    """US40 (RF40): Compara tempo de treino por mesociclo, microciclo, mês e sessão."""
+
+    def get(self, request):
+        consulta = FiltrosAnaliseComparativaSerializer(data=request.query_params)
+        consulta.is_valid(raise_exception=True)
+        filtros = consulta.validated_data.copy()
+        macrociclo = get_object_or_404(Macrociclo, pk=filtros.pop("macrociclo"))
+        dados = calcular_analise_comparativa_treino(macrociclo, filtros)
+        return Response(AnaliseComparativaTreinoSerializer(dados).data)
+
+
+class InformacoesEspacoTreinoView(APIView):
+    """US35 (RF35): Retorna distribuição de tempo por dimensão de espaço do treino (RN01, RN02, RN07)."""
+
+    def get(self, request, *args, **kwargs):
+        queryset = AtividadeSessao.objects.select_related(
+            "sessao__microciclo__mesociclo__macrociclo",
+            "atividade_biblioteca",
+        ).all()
+        queryset_filtrado = filtrar_atividades_sessao_por_parametros(
+            queryset, request.query_params
+        )
+        dados = calcular_informacoes_espaco_treino(queryset_filtrado)
+        serializer = InformacoesEspacoTreinoSerializer(dados)
+        return Response(serializer.data)
+
+
+class RelatorioSessaoView(APIView):
+    """US25 (RF25): Retorna dados consolidados e gráficos para relatório individual de sessão."""
+
+    def get(self, request, pk, *args, **kwargs):
+        sessao = get_object_or_404(
+            Sessao.objects.select_related("microciclo__mesociclo__macrociclo").prefetch_related(
+                "atividades__atividade_biblioteca"
+            ),
+            pk=pk,
+        )
+        dados = gerar_dados_relatorio_sessao(sessao)
+        serializer = RelatorioSessaoSerializer(dados)
         return Response(serializer.data)

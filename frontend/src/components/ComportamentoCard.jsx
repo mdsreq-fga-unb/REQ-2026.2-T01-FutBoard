@@ -32,7 +32,7 @@ export default function ComportamentoCard({
             {comportamento.nome}
           </h2>
           <span className="font-mono text-[10px] uppercase tracking-wider text-[#8A8D80]">
-            COMPORTAMENTO TÁTICO
+            PRINCÍPIO TÁTICO
           </span>
         </div>
 
@@ -40,7 +40,7 @@ export default function ComportamentoCard({
           type="button"
           onClick={() => onEditComportamento(comportamento)}
           className="shrink-0 rounded-full p-2 text-[#0E3A29] transition hover:bg-[#F5F2EA]"
-          aria-label={`Editar comportamento ${comportamento.nome}`}
+          aria-label={`Editar princípio tático ${comportamento.nome}`}
         >
           <svg
             className="h-5 w-5"
