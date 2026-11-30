@@ -880,11 +880,11 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 **Critérios de Aceitação**
 
 - Ao preencher os dados de uma nova atividade na área "Biblioteca", o sistema deve aplicar o cálculo automático de área e classificar a dimensão, salvando de forma independente no catálogo.
-- A atividade pode ser salva mantendo campos de momento de jogo, atributos técnicos, princípios táticos, fases de jogo totalmente em branco (opcionais).
+- A atividade pode ser salva mantendo campos de momento de jogo, atributos técnicos, princípios táticos, fases de jogo, tempo, ordem totalmente em branco (opcionais).
 
 **Regras de Negócio Associadas**
 
-- **[RN01](#rn01) · Cálculo da Área por Jogador:** A área por jogador em metros quadrados é calculada pela fórmula:<br><br><code>Área (m²/jogador) = (Comprimento × Largura) ÷ Nº de Jogadores</code><br><br>Obrigatório para atividades com orientação de **Aquisição**, **Aplicação** e **Equilíbrio de Carga**. Dispensado para atividades de **PDI** (Proposta de Desenvolvimento Individual), nas quais comprimento, largura e jogadores são opcionais.
+- **[RN01](#rn01) · Cálculo da Área por Jogador:** A área por jogador em metros quadrados é calculada pela fórmula:<br><br><code>Área (m²/jogador) = (Comprimento × Largura) ÷ Nº de Jogadores</code><br><br>
 - **[RN02](#rn02) · Classificação Automática da Dimensão do Espaço:** A dimensão do espaço não é digitada pelo usuário, sendo classificada automaticamente pelo sistema a partir do resultado do cálculo da área por jogador (em <code>m²/jogador</code>, considerando valores inteiros ou decimais em intervalos contínuos):<br>• <strong>≤ 100,0 m²/jogador:</strong> Espaço Reduzido (Pequeno)<br>• <strong>> 100,0 e ≤ 200,0 m²/jogador:</strong> Espaço Médio (inclui valores decimais entre 100 e 101 m²/jogador, como 100,5 m²/jogador)<br>• <strong>> 200,0 m²/jogador:</strong> Espaço Amplo (Grande)<br>• <strong>Sem dimensões delimitadas (ex.: PDI):</strong> Não Definido
 - **[RN05](#rn05) · Preenchimento Condicional pelo Objetivo Central:** O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é **opcional** por atividade. O preenchimento deve respeitar o foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual). Essa condição é aplicada por **decisão do usuário (autonomia metodológica da equipe técnica) apoiada por orientação ao técnico**, e não por validação restritiva ou bloqueio automático do sistema, permitindo que a comissão técnica selecione livremente apenas as categorias correspondentes ao objetivo central planejado para a atividade.
 
