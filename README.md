@@ -92,3 +92,89 @@ O repositório adota duas branches principais no fluxo de integração:
 O fluxo de implantação poderá ser atualizado conforme a evolução das práticas de integração e entrega contínua adotadas pela equipe.
 
 A documentação de Engenharia de Requisitos é publicada separadamente no GitHub Pages, por meio do GitHub Actions.
+
+## 🔄 CI/CD
+
+O FutBoard utiliza práticas de **Integração Contínua (CI)** e **Entrega Contínua (CD)** para verificar a qualidade do código, integrar funcionalidades e disponibilizar a documentação e a aplicação web.
+
+### Integração Contínua (CI)
+
+O projeto utiliza o **GitHub Actions** para executar verificações automatizadas por meio do workflow [`ci.yml`](.github/workflows/ci.yml).
+
+A pipeline é acionada automaticamente na abertura ou atualização de Pull Requests e em pushes realizados na branch `main`.
+
+As verificações incluem:
+
+**Backend (Django + Django REST Framework):**
+- Verificação das configurações do Django (`manage.py check`).
+- Execução dos testes automatizados do backend.
+- Análise estática e verificação de formatação com Ruff, atualmente configuradas no workflow para o módulo `apps/ciclos`.
+
+**Frontend (React + Vite):**
+- Instalação das dependências com `npm ci`.
+- Análise estática do código utilizando ESLint.
+- Execução dos testes automatizados do frontend.
+- Geração do build de produção com Vite.
+
+Essas verificações auxiliam na identificação de erros e regressões durante o desenvolvimento e a integração das funcionalidades.
+
+### Entrega Contínua (CD)
+
+O projeto possui dois processos de publicação: a documentação de Engenharia de Requisitos e a aplicação web.
+
+**📚 Documentação — GitHub Pages**
+
+A documentação é publicada automaticamente pelo GitHub Actions, utilizando o workflow [`deploy.yml`](.github/workflows/deploy.yml).
+
+O processo utiliza **MkDocs Material** e **Mike** para gerar e gerenciar as versões da documentação.
+
+A publicação ocorre após pushes nas branches configuradas no workflow, incluindo `main`, `Entrega-Unidade-01` e `Entrega-Unidade-02`.
+
+🔗 [Acessar documentação do FutBoard](https://mdsreq-fga-unb.github.io/REQ-2026.2-T01-FutBoard/latest/)
+
+**🌐 Aplicação Web — Render**
+
+O FutBoard está implantado na plataforma **Render**, permitindo o acesso à aplicação pela internet, sem necessidade de instalação local.
+
+🔗 [Acessar aplicação FutBoard](https://req-2026-2-t01-futboard-1.onrender.com/)
+
+Atualmente, a implantação utiliza a branch `staging` como referência, conforme a configuração informada pela equipe.
+
+O processo poderá ser ajustado para utilizar a branch `main` como referência de publicação, após a definição do fluxo definitivo de entrega.
+
+A publicação da aplicação é realizada separadamente do workflow de documentação do GitHub Pages.
+
+### Fluxo de Desenvolvimento
+
+O desenvolvimento do FutBoard utiliza branches de funcionalidade, Pull Requests e revisões de código para organizar a integração das entregas.
+
+O fluxo adotado pela equipe é representado a seguir:
+
+```text
+Branch de funcionalidade
+          ↓
+Desenvolvimento e testes
+          ↓
+Pull Request para staging
+          ↓
+CI: testes, lint e build
+          ↓
+Revisão e aprovação
+          ↓
+Merge na staging
+          ↓
+Integração e validação
+          ↓
+Pull Request para main
+          ↓
+CI e revisão
+          ↓
+Merge na main
+          ↓
+Publicação da documentação
+no GitHub Pages
+```
+
+A implantação da aplicação no Render utiliza atualmente a `staging` como referência, enquanto a `main` concentra as entregas consolidadas do projeto.
+
+A separação entre integração, validação e consolidação permite organizar o desenvolvimento e reduzir o risco de incorporar alterações não verificadas à versão principal.
