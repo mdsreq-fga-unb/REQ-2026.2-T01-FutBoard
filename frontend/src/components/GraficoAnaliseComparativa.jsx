@@ -170,7 +170,8 @@ function calcularTicksReferenciaY(maxValor, metrica) {
 
 /**
  * Subcomponente de gráfico de barras verticais para uma dimensão de periodização
- * (Microciclo, Mesociclo, Mês ou Sessão), fiel ao Protótipo 2.
+ * (Microciclo, Mesociclo, Mês ou Sessão), seguindo a mesma paleta, tipografia e
+ * identidade visual de Momento de Jogo no Treino e Fases de Jogo.
  */
 function SubGraficoVerticalPeriodizacao({
   titulo,
@@ -195,6 +196,15 @@ function SubGraficoVerticalPeriodizacao({
       ? Number(item?.percentual_tempo ?? 0) || 0
       : Number(item?.minutos_filtrados ?? 0) || 0;
 
+  const totalMinutosFiltrados = lista.reduce(
+    (acc, it) => acc + (Number(it?.minutos_filtrados ?? 0) || 0),
+    0
+  );
+  const totalMinutosLiquidos = lista.reduce(
+    (acc, it) => acc + (Number(it?.minutos_totais_liquidos ?? 0) || 0),
+    0
+  );
+
   const maxValor = Math.max(0, ...lista.map((it) => obterValor(it)));
   const { tetoEscala, linhasReferencia } = calcularTicksReferenciaY(
     maxValor,
@@ -203,221 +213,184 @@ function SubGraficoVerticalPeriodizacao({
 
   // Ajusta largura dinâmica caso haja muitas sessões/períodos na temporada
   const svgWidth = Math.max(460, 74 + lista.length * 46);
-  const svgHeight = 235;
+  const svgHeight = 250;
   const marginTop = 24;
   const marginBottom = 42;
-  const marginLeft = 66;
-  const marginRight = 18;
+  const marginLeft = 64;
+  const marginRight = 20;
 
   const chartWidth = svgWidth - marginLeft - marginRight;
   const chartHeight = svgHeight - marginTop - marginBottom;
 
   const slotWidth = lista.length > 0 ? chartWidth / lista.length : 48;
-  const barWidth = Math.min(36, Math.max(14, slotWidth * 0.62));
+  const barWidth = Math.min(28, Math.max(12, slotWidth * 0.62));
 
   const formatarTickY = (val) =>
-    metrica === "percentual" ? `${val}%` : `${val} min`;
+    metrica === "percentual" ? `${val}%` : `${val}m`;
 
   const formatarValorItem = (item) =>
     metrica === "percentual"
       ? formatarPercentual(item?.percentual_tempo)
       : formatarMinutos(item?.minutos_filtrados);
 
-  const itemEmHover =
-    hoverKey !== null
-      ? lista.find(
-          (it, idx) => String(it?.id ?? idx) === String(hoverKey)
-        ) || null
-      : null;
-
   return (
-    <div className="flex h-full flex-col justify-between rounded-2xl border border-[#E4DFD2] bg-[#FAF9F5]/60 p-4 shadow-2xs">
-      {/* Título centralizado conforme o Protótipo 2 ("Tempo por Microciclo", etc.) */}
-      <div className="mb-2 text-center">
-        <h3 className="font-display text-sm font-bold tracking-tight text-[#10281E]">
+    <div className="fb-card flex h-full flex-col justify-between rounded-2xl border border-[#E4DFD2] bg-white p-5 shadow-2xs">
+      {/* Cabeçalho institucional seguindo o mesmo padrão de Momento de Jogo e Fases de Jogo */}
+      <div className="mb-3 flex items-center justify-between">
+        <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#8A8D80]">
           {titulo}
-        </h3>
+        </span>
+        {lista.length > 0 && (
+          <span className="font-mono text-xs font-medium text-[#10281E]">
+            {metrica === "percentual"
+              ? `100% = ${formatarMinutos(totalMinutosLiquidos)}`
+              : `${formatarMinutos(totalMinutosFiltrados)} totais`}
+          </span>
+        )}
       </div>
 
       {lista.length === 0 ? (
-        <div className="flex h-44 flex-col items-center justify-center text-center">
-          <p className="px-3 text-xs text-[#8A8D80]">{mensagemVazioGrupo}</p>
+        <div className="flex h-56 flex-col items-center justify-center text-center">
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#F5F2EA] text-[#8A8D80]">
+            <svg
+              className="h-6 w-6"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+            >
+              <rect x="3" y="12" width="4" height="8" rx="1" />
+              <rect x="10" y="8" width="4" height="12" rx="1" />
+              <rect x="17" y="4" width="4" height="16" rx="1" />
+            </svg>
+          </div>
+          <p className="mt-3 text-xs text-[#8A8D80]">{mensagemVazioGrupo}</p>
         </div>
       ) : (
-        <>
-          <div className="relative flex w-full justify-center overflow-x-auto select-none">
-            <svg
-              width="100%"
-              height="100%"
-              viewBox={`0 0 ${svgWidth} ${svgHeight}`}
-              className="max-h-[240px] w-full"
-              preserveAspectRatio="xMidYMid meet"
-              role="img"
-              aria-label={titulo}
-            >
-              {/* Linhas Horizontais Tracejadas de Referência (conforme Protótipo 2) */}
-              {linhasReferencia.map((valRef) => {
-                const yPos =
-                  marginTop +
-                  chartHeight -
-                  Math.min(1, valRef / tetoEscala) * chartHeight;
-                return (
-                  <g key={valRef}>
-                    <line
-                      x1={marginLeft}
-                      y1={yPos}
-                      x2={marginLeft + chartWidth}
-                      y2={yPos}
-                      stroke="#10281E"
-                      strokeDasharray="5 4"
-                      strokeWidth="1"
-                      opacity="0.7"
-                    />
-                    <text
-                      x={marginLeft - 8}
-                      y={yPos + 3.5}
-                      textAnchor="end"
-                      className="font-mono text-[10px] font-medium fill-[#10281E]"
-                    >
-                      {formatarTickY(valRef)}
-                    </text>
-                  </g>
-                );
-              })}
-
-              {/* Barras Verticais de cada Período (preservando períodos zerados) */}
-              {lista.map((item, index) => {
-                const chaveUnica = String(item?.id ?? `${tipoGrupo}-${index}`);
-                const valor = obterValor(item);
-                const proporcao =
-                  tetoEscala > 0 ? Math.min(1, valor / tetoEscala) : 0;
-                const alturaBarra = valor > 0 ? Math.max(4, proporcao * chartHeight) : 0;
-
-                const xSlot = marginLeft + index * slotWidth;
-                const xBar = xSlot + (slotWidth - barWidth) / 2;
-                const yBase = marginTop + chartHeight;
-                const yBar = yBase - alturaBarra;
-
-                const isHovered = hoverKey === chaveUnica;
-                const rotuloX = obterRotuloEixoX(
-                  item,
-                  tipoGrupo,
-                  index,
-                  multiplosAnos
-                );
-                const nomeCompleto =
-                  tipoGrupo === "sessoes" && item?.data
-                    ? `${item.nome} (${item.data})`
-                    : item?.nome || rotuloX;
-
-                return (
-                  <g
-                    key={chaveUnica}
-                    className="cursor-pointer"
-                    onMouseEnter={() => setHoverKey(chaveUnica)}
-                    onMouseLeave={() => setHoverKey(null)}
+        <div className="relative flex w-full justify-center overflow-x-auto select-none">
+          <svg
+            width="100%"
+            height="100%"
+            viewBox={`0 0 ${svgWidth} ${svgHeight}`}
+            className="max-h-[260px] w-full"
+            preserveAspectRatio="xMidYMid meet"
+            role="img"
+            aria-label={titulo}
+          >
+            {/* Linhas de Grade Horizontais Tracejadas (#E4DFD2) e Valores do Eixo Y */}
+            {[0, ...linhasReferencia].map((valRef) => {
+              const yPos =
+                marginTop +
+                chartHeight -
+                Math.min(1, valRef / tetoEscala) * chartHeight;
+              return (
+                <g key={valRef}>
+                  <line
+                    x1={marginLeft}
+                    y1={yPos}
+                    x2={marginLeft + chartWidth}
+                    y2={yPos}
+                    stroke="#E4DFD2"
+                    strokeDasharray={valRef === 0 ? "0" : "3 3"}
+                    strokeWidth="1"
+                  />
+                  <text
+                    x={marginLeft - 8}
+                    y={yPos + 3.5}
+                    textAnchor="end"
+                    className="font-mono text-[10px] fill-[#8A8D80]"
                   >
-                    <title>
-                      {`${nomeCompleto}: ${formatarMinutos(
-                        item?.minutos_filtrados
-                      )} filtrados / ${formatarMinutos(
-                        item?.minutos_totais_liquidos
-                      )} líquidos (${formatarPercentual(item?.percentual_tempo)})`}
-                    </title>
+                    {formatarTickY(valRef)}
+                  </text>
+                </g>
+              );
+            })}
 
-                    {/* Barra Vertical com preenchimento claro e borda escura fiel ao Protótipo 2 */}
-                    {alturaBarra > 0 ? (
-                      <rect
-                        x={xBar}
-                        y={yBar}
-                        width={barWidth}
-                        height={alturaBarra}
-                        rx={1.5}
-                        ry={1.5}
-                        fill={isHovered ? "#0E3A29" : "#E9E7F0"}
-                        stroke="#10281E"
-                        strokeWidth="1.15"
-                        className="transition-colors duration-150"
-                      />
-                    ) : (
-                      /* Indicador neutro na base para períodos sem correspondência (0 min / 0%) */
-                      <line
-                        x1={xBar}
-                        y1={yBase - 1}
-                        x2={xBar + barWidth}
-                        y2={yBase - 1}
-                        stroke={isHovered ? "#0E3A29" : "#8A8D80"}
-                        strokeWidth="2"
-                      />
-                    )}
+            {/* Barras Verticais de cada Período (mesmas cores #D9D6CB e hover #0E3A29 e cantos rx=3) */}
+            {lista.map((item, index) => {
+              const chaveUnica = String(item?.id ?? `${tipoGrupo}-${index}`);
+              const valor = obterValor(item);
+              const proporcao =
+                tetoEscala > 0 ? Math.min(1, valor / tetoEscala) : 0;
+              const alturaBarra =
+                valor > 0 ? Math.max(4, proporcao * chartHeight) : 0;
 
-                    {/* Valor numérico no topo da barra */}
+              const xSlot = marginLeft + index * slotWidth;
+              const xBar = xSlot + (slotWidth - barWidth) / 2;
+              const yBase = marginTop + chartHeight;
+              const yBar = yBase - alturaBarra;
+
+              const isHovered = hoverKey === chaveUnica;
+              const rotuloX = obterRotuloEixoX(
+                item,
+                tipoGrupo,
+                index,
+                multiplosAnos
+              );
+              const nomeCompleto =
+                tipoGrupo === "sessoes" && item?.data
+                  ? `${item.nome} (${item.data})`
+                  : item?.nome || rotuloX;
+
+              return (
+                <g
+                  key={chaveUnica}
+                  className="cursor-pointer"
+                  onMouseEnter={() => setHoverKey(chaveUnica)}
+                  onMouseLeave={() => setHoverKey(null)}
+                >
+                  <title>
+                    {`${nomeCompleto}: ${formatarMinutos(
+                      item?.minutos_filtrados
+                    )} filtrados / ${formatarMinutos(
+                      item?.minutos_totais_liquidos
+                    )} líquidos (${formatarPercentual(item?.percentual_tempo)})`}
+                  </title>
+
+                  {/* Barra Vertical seguindo o estilo de Momento de Jogo e Fases de Jogo */}
+                  <rect
+                    x={xBar}
+                    y={alturaBarra > 0 ? yBar : yBase - 2}
+                    width={barWidth}
+                    height={Math.max(2, alturaBarra)}
+                    rx={3}
+                    ry={3}
+                    fill={isHovered ? "#0E3A29" : "#D9D6CB"}
+                    className="transition-colors duration-150"
+                  />
+
+                  {/* Valor numérico no topo da barra */}
+                  {valor > 0 && (
                     <text
                       x={xBar + barWidth / 2}
-                      y={alturaBarra > 0 ? yBar - 5 : yBase - 5}
+                      y={yBar - 5}
                       textAnchor="middle"
-                      className={`font-mono text-[9.5px] font-bold ${
-                        isHovered
-                          ? "fill-[#0E3A29]"
-                          : valor > 0
-                            ? "fill-[#10281E]"
-                            : "fill-[#8A8D80]"
+                      className={`font-mono text-[10px] font-bold transition-colors ${
+                        isHovered ? "fill-[#0E3A29]" : "fill-[#8A8D80]"
                       }`}
                     >
                       {formatarValorItem(item)}
                     </text>
+                  )}
 
-                    {/* Identificação do período no eixo horizontal (X) */}
-                    <text
-                      x={xBar + barWidth / 2}
-                      y={yBase + 15}
-                      textAnchor="middle"
-                      className={`font-sans text-[10.5px] ${
-                        isHovered
-                          ? "font-bold fill-[#0E3A29]"
-                          : "font-medium fill-[#10281E]"
-                      }`}
-                    >
-                      {rotuloX}
-                    </text>
-                  </g>
-                );
-              })}
-
-              {/* Linha de base sólida do Eixo Horizontal (X) */}
-              <line
-                x1={marginLeft}
-                y1={marginTop + chartHeight}
-                x2={marginLeft + chartWidth}
-                y2={marginTop + chartHeight}
-                stroke="#10281E"
-                strokeWidth="1.3"
-              />
-            </svg>
-          </div>
-
-          {/* Legenda rápida do período sob o cursor */}
-          <div className="mt-1.5 flex min-h-[20px] items-center justify-between border-t border-[#E4DFD2]/60 pt-1.5 font-mono text-[10.5px] text-[#8A8D80]">
-            {itemEmHover ? (
-              <>
-                <span className="truncate font-semibold text-[#10281E]">
-                  {itemEmHover.nome}
-                  {itemEmHover.data ? ` · ${itemEmHover.data}` : ""}
-                </span>
-                <span>
-                  {formatarMinutos(itemEmHover.minutos_filtrados)} /{" "}
-                  {formatarMinutos(itemEmHover.minutos_totais_liquidos)} líq. (
-                  {formatarPercentual(itemEmHover.percentual_tempo)})
-                </span>
-              </>
-            ) : (
-              <span>
-                {lista.length}{" "}
-                {lista.length === 1 ? "período exibido" : "períodos exibidos"}
-              </span>
-            )}
-          </div>
-        </>
+                  {/* Identificação do período no eixo horizontal (X) */}
+                  <text
+                    x={xBar + barWidth / 2}
+                    y={yBase + 16}
+                    textAnchor="middle"
+                    className={`font-sans text-[11px] transition-colors ${
+                      isHovered
+                        ? "font-bold fill-[#10281E]"
+                        : "font-medium fill-[#8A8D80]"
+                    }`}
+                  >
+                    {rotuloX}
+                  </text>
+                </g>
+              );
+            })}
+          </svg>
+        </div>
       )}
     </div>
   );
@@ -431,32 +404,22 @@ function SubGraficoVerticalPeriodizacao({
  */
 export default function GraficoAnaliseComparativa({
   dadosComparativos = null,
-  macrociclos = [],
   macrocicloSelecionado = "",
-  onSelectMacrociclo = null,
   filtros = {},
   onChangeFiltro = null,
   onLimparFiltros = null,
   principiosDisponiveis = [],
   carregando = false,
   erro = "",
+  unidadeTempo = "minutos",
 }) {
-  // Preserva a métrica ('minutos' | 'percentual') mesmo quando os filtros mudam (Critério de Aceitação #4)
-  const [metrica, setMetrica] = useState("minutos");
+  const metrica = unidadeTempo === "percentual" ? "percentual" : "minutos";
 
   const comparativos = dadosComparativos?.comparativos || {
     microciclos: [],
     mesociclos: [],
     meses: [],
     sessoes: [],
-  };
-  const indicadores = dadosComparativos?.indicadores || {
-    numero_sessoes: 0,
-    minutos_totais_liquidos: 0,
-    minutos_filtrados: 0,
-    numero_execucoes: 0,
-    atividades_distintas: 0,
-    variabilidade: 0.0,
   };
 
   const temFiltroConteudoAtivo = Boolean(
@@ -502,7 +465,7 @@ export default function GraficoAnaliseComparativa({
 
   return (
     <div className="fb-card rounded-2xl border border-[#E4DFD2] bg-white p-5 shadow-2xs">
-      {/* Barra de Filtros e Controles da Análise Comparativa (fiel ao topo do Protótipo 2) */}
+      {/* Barra de Filtros da Análise Comparativa */}
       <div className="mb-4 flex flex-col gap-3">
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
           {/* 1. Tipologia da Atividade */}
@@ -510,7 +473,7 @@ export default function GraficoAnaliseComparativa({
             aria-label="Tipologia da Atividade"
             value={filtros.tipologia || ""}
             onChange={(e) => alterarCampoFiltro("tipologia", e.target.value)}
-            className="w-full rounded-xl border border-[#10281E]/30 bg-white px-3 py-2 text-xs font-medium text-[#10281E] focus:border-[#0E3A29] focus:outline-none"
+            className="w-full rounded-xl border border-[#E4DFD2] bg-[#F5F2EA]/40 px-3 py-2 text-xs font-medium text-[#10281E] focus:border-[#0E3A29] focus:outline-none"
           >
             {OPCOES_TIPOLOGIA.map((opt) => (
               <option key={opt.valor} value={opt.valor}>
@@ -526,7 +489,7 @@ export default function GraficoAnaliseComparativa({
             onChange={(e) =>
               alterarCampoFiltro("dimensao_espaco", e.target.value)
             }
-            className="w-full rounded-xl border border-[#10281E]/30 bg-white px-3 py-2 text-xs font-medium text-[#10281E] focus:border-[#0E3A29] focus:outline-none"
+            className="w-full rounded-xl border border-[#E4DFD2] bg-[#F5F2EA]/40 px-3 py-2 text-xs font-medium text-[#10281E] focus:border-[#0E3A29] focus:outline-none"
           >
             {OPCOES_DIMENSAO_ESPACO.map((opt) => (
               <option key={opt.valor} value={opt.valor}>
@@ -540,7 +503,7 @@ export default function GraficoAnaliseComparativa({
             aria-label="Momento de Jogo"
             value={filtros.momento_jogo || ""}
             onChange={(e) => alterarCampoFiltro("momento_jogo", e.target.value)}
-            className="w-full rounded-xl border border-[#10281E]/30 bg-white px-3 py-2 text-xs font-medium text-[#10281E] focus:border-[#0E3A29] focus:outline-none"
+            className="w-full rounded-xl border border-[#E4DFD2] bg-[#F5F2EA]/40 px-3 py-2 text-xs font-medium text-[#10281E] focus:border-[#0E3A29] focus:outline-none"
           >
             {OPCOES_MOMENTO_JOGO.map((opt) => (
               <option key={opt.valor} value={opt.valor}>
@@ -554,7 +517,7 @@ export default function GraficoAnaliseComparativa({
             aria-label="Fases de Jogo"
             value={filtros.fase_jogo || ""}
             onChange={(e) => alterarCampoFiltro("fase_jogo", e.target.value)}
-            className="w-full rounded-xl border border-[#10281E]/30 bg-white px-3 py-2 text-xs font-medium text-[#10281E] focus:border-[#0E3A29] focus:outline-none"
+            className="w-full rounded-xl border border-[#E4DFD2] bg-[#F5F2EA]/40 px-3 py-2 text-xs font-medium text-[#10281E] focus:border-[#0E3A29] focus:outline-none"
           >
             {OPCOES_FASE_JOGO.map((opt) => (
               <option key={opt.valor} value={opt.valor}>
@@ -570,7 +533,7 @@ export default function GraficoAnaliseComparativa({
             onChange={(e) =>
               alterarCampoFiltro("principio_tatico", e.target.value)
             }
-            className="w-full rounded-xl border border-[#10281E]/30 bg-white px-3 py-2 text-xs font-medium text-[#10281E] focus:border-[#0E3A29] focus:outline-none"
+            className="w-full rounded-xl border border-[#E4DFD2] bg-[#F5F2EA]/40 px-3 py-2 text-xs font-medium text-[#10281E] focus:border-[#0E3A29] focus:outline-none"
           >
             <option value="">Princípio Tático</option>
             {principiosDisponiveis.map((nomePrincipio) => (
@@ -581,123 +544,18 @@ export default function GraficoAnaliseComparativa({
           </select>
         </div>
 
-        {/* Linha de Controles: Seletor de Temporada (contexto obrigatório), Limpar Filtros e Alternador [Min | %] */}
-        <div className="flex flex-wrap items-center justify-between gap-2.5">
-          <div className="flex flex-wrap items-center gap-2.5">
-            {typeof onSelectMacrociclo === "function" &&
-              macrociclos.length > 0 && (
-                <div className="flex items-center gap-1.5">
-                  <label
-                    htmlFor="select-macrociclo-comparativo"
-                    className="font-mono text-[11px] font-medium text-[#8A8D80]"
-                  >
-                    Temporada:
-                  </label>
-                  <select
-                    id="select-macrociclo-comparativo"
-                    value={macrocicloSelecionado}
-                    onChange={(e) => onSelectMacrociclo(e.target.value)}
-                    className="rounded-xl border border-[#E4DFD2] bg-[#F5F2EA]/60 px-3 py-1.5 text-xs font-semibold text-[#10281E] focus:border-[#0E3A29] focus:outline-none"
-                  >
-                    {macrociclos.map((m) => (
-                      <option key={m.id} value={String(m.id)}>
-                        {m.nome}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              )}
-
-            {temFiltroConteudoAtivo && typeof onLimparFiltros === "function" && (
-              <button
-                type="button"
-                onClick={onLimparFiltros}
-                className="font-mono text-[11px] font-semibold text-[#0E3A29] hover:underline"
-              >
-                Limpar filtros comparativos
-              </button>
-            )}
-          </div>
-
-          {/* Alternador [Min | %] fiel ao Protótipo 2 */}
-          <div
-            className="inline-flex overflow-hidden rounded-lg border border-[#10281E] bg-white shadow-2xs"
-            role="group"
-            aria-label="Alternar unidade entre minutos e porcentagem"
-          >
+        {temFiltroConteudoAtivo && typeof onLimparFiltros === "function" && (
+          <div className="flex justify-end">
             <button
               type="button"
-              onClick={() => setMetrica("minutos")}
-              className={`px-3.5 py-1.5 font-mono text-xs font-bold transition ${
-                metrica === "minutos"
-                  ? "bg-[#10281E] text-white"
-                  : "bg-white text-[#10281E] hover:bg-[#F5F2EA]"
-              }`}
+              onClick={onLimparFiltros}
+              className="font-mono text-[11px] font-semibold text-[#0E3A29] hover:underline"
             >
-              Min
-            </button>
-            <button
-              type="button"
-              onClick={() => setMetrica("percentual")}
-              className={`px-3.5 py-1.5 font-mono text-xs font-bold transition ${
-                metrica === "percentual"
-                  ? "bg-[#10281E] text-white"
-                  : "bg-white text-[#10281E] hover:bg-[#F5F2EA]"
-              }`}
-            >
-              %
+              Limpar filtros comparativos
             </button>
           </div>
-        </div>
+        )}
       </div>
-
-      {/* Resumo dos Indicadores Consolidados da Análise Comparativa (US41) */}
-      {!carregando && !erro && macrocicloSelecionado && (
-        <div className="mb-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
-          <div className="rounded-xl border border-[#E4DFD2] bg-[#F5F2EA]/50 px-3 py-2 text-center">
-            <span className="block font-mono text-sm font-bold text-[#10281E]">
-              {indicadores.numero_sessoes}
-            </span>
-            <span className="text-[11px] text-[#8A8D80]">
-              Sessões c/ dados
-            </span>
-          </div>
-          <div className="rounded-xl border border-[#E4DFD2] bg-[#F5F2EA]/50 px-3 py-2 text-center">
-            <span className="block font-mono text-sm font-bold text-[#10281E]">
-              {formatarMinutos(indicadores.minutos_filtrados)}
-            </span>
-            <span className="text-[11px] text-[#8A8D80]">Tempo Filtrado</span>
-          </div>
-          <div className="rounded-xl border border-[#E4DFD2] bg-[#F5F2EA]/50 px-3 py-2 text-center">
-            <span className="block font-mono text-sm font-bold text-[#10281E]">
-              {formatarMinutos(indicadores.minutos_totais_liquidos)}
-            </span>
-            <span className="text-[11px] text-[#8A8D80]">
-              Tempo Líquido Total
-            </span>
-          </div>
-          <div className="rounded-xl border border-[#E4DFD2] bg-[#F5F2EA]/50 px-3 py-2 text-center">
-            <span className="block font-mono text-sm font-bold text-[#10281E]">
-              {indicadores.numero_execucoes}
-            </span>
-            <span className="text-[11px] text-[#8A8D80]">Execuções</span>
-          </div>
-          <div className="rounded-xl border border-[#E4DFD2] bg-[#F5F2EA]/50 px-3 py-2 text-center">
-            <span className="block font-mono text-sm font-bold text-[#10281E]">
-              {indicadores.atividades_distintas}
-            </span>
-            <span className="text-[11px] text-[#8A8D80]">
-              Atividades Distintas
-            </span>
-          </div>
-          <div className="rounded-xl border border-[#E4DFD2] bg-[#F5F2EA]/50 px-3 py-2 text-center">
-            <span className="block font-mono text-sm font-bold text-[#10281E]">
-              {formatarPercentual(indicadores.variabilidade)}
-            </span>
-            <span className="text-[11px] text-[#8A8D80]">Variabilidade</span>
-          </div>
-        </div>
-      )}
 
       {/* Tratamento de estados: Sem Macrociclo, Carregando, Erro, Aviso de Estado Vazio e Grid de Gráficos */}
       {!macrocicloSelecionado ? (

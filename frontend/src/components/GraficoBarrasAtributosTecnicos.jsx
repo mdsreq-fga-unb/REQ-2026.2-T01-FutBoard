@@ -2,7 +2,8 @@ import React, { useState } from "react";
 
 /**
  * Gráfico de barras horizontais de Atributos Técnicos do Treino (US40 / RF39-RF40).
- * Segue o protótipo oficial e a identidade visual do Dashboard do FutBoard.
+ * Segue exatamente a paleta de cores, tipografia, dimensões e identidade visual de
+ * GraficoBarrasHorizontaisAtividades.jsx (Momento de Jogo no Treino) e GraficoBarrasFasesJogo.jsx (Fases de Jogo).
  *
  * Consome diretamente o contrato retornado por `GET /api/treinos/atributos-tecnicos-treino/`:
  * {
@@ -24,18 +25,16 @@ import React, { useState } from "react";
 export default function GraficoBarrasAtributosTecnicos({
   atributos = [],
   minutosTotaisLiquidos = 0,
-  totalAtributosDistintos = 0,
   titulo = "Atributos Técnicos",
   estadoVazio = false,
   carregando = false,
   erro = "",
   mensagemVazio = "Nenhuma atividade com atributo técnico encontrada para os filtros aplicados.",
-  filtroAtributo = "",
-  opcoesAtributos = [],
-  onChangeFiltroAtributo = null,
+  unidadeTempo = "minutos",
 }) {
   const [itemHover, setItemHover] = useState(null);
-  const [metrica, setMetrica] = useState("minutos"); // 'minutos' | 'percentual'
+
+  const exibirPercentual = unidadeTempo === "percentual";
 
   // Preserva os valores exatos calculados pelo backend (sem recalcular tempo líquido ou percentuais)
   const itensNormalizados = estadoVazio
@@ -49,14 +48,14 @@ export default function GraficoBarrasAtributosTecnicos({
           const percentualTempo = Number(item.percentual_tempo ?? 0);
           const ocorrencias = Number(item.ocorrencias ?? 0);
 
-          if (!nomeExibicao || !Number.isFinite(minutos) || minutos < 0) {
+          if (!nomeExibicao || !Number.isFinite(minutos) || minutos <= 0) {
             return null;
           }
 
           return {
             id: item.id ?? `atributo-${nomeExibicao}-${index}`,
             nome: nomeExibicao,
-            minutos,
+            minutos: Math.round(minutos * 10) / 10,
             percentual_tempo: Number.isFinite(percentualTempo)
               ? percentualTempo
               : 0,
@@ -71,42 +70,54 @@ export default function GraficoBarrasAtributosTecnicos({
   // Limita até 12 atributos para manter nitidez visual no SVG
   const itensExibidos = itensNormalizados.slice(0, 12);
 
-  const obterValorMetrica = (item) =>
-    metrica === "percentual" ? item.percentual_tempo : item.minutos;
-
-  const maxValor = Math.max(
-    metrica === "percentual" ? 10 : 5,
-    ...itensExibidos.map((item) => obterValorMetrica(item) || 0)
+  const totalMinutos = itensExibidos.reduce(
+    (acc, item) => acc + (item.minutos || 0),
+    0
   );
 
-  // Dimensões do gráfico SVG alinhadas aos demais gráficos horizontais do Dashboard
+  const referenciaPercentual =
+    minutosTotaisLiquidos > 0 ? minutosTotaisLiquidos : totalMinutos;
+
+  const valorExibido = (item) =>
+    exibirPercentual ? item.percentual_tempo : item.minutos || 0;
+
+  const maiorValor = Math.max(
+    5,
+    ...itensExibidos.map((item) => Math.ceil(valorExibido(item)))
+  );
+  // Em % o eixo fecha na dezena seguinte (ex.: 58,8% → 60%) para ticks redondos
+  const maxMinutos = exibirPercentual
+    ? Math.ceil(maiorValor / 10) * 10
+    : maiorValor;
+
+  // Dimensões do gráfico SVG (mesma proporção e tamanho de GraficoBarrasHorizontaisAtividades e GraficoBarrasFasesJogo)
   const svgWidth = 460;
   const svgHeight = 270;
-  const marginTop = 18;
-  const marginBottom = 28;
-  const marginLeft = 118; // Espaço para nomes como "Cab/Reb Frontal" e "Passe de Ruptura"
-  const marginRight = 64; // Espaço para rótulo "6 min" ou "65,1%" à direita da barra
+  const marginTop = 20;
+  const marginBottom = 30;
+  const marginLeft = 104; // Espaço para os rótulos dos atributos técnicos no eixo Y
+  const marginRight = 54; // Espaço para o tempo em minutos ou % à direita das barras
 
   const chartWidth = svgWidth - marginLeft - marginRight;
   const chartHeight = svgHeight - marginTop - marginBottom;
 
   const rowSlotHeight =
-    itensExibidos.length > 0 ? chartHeight / Math.max(itensExibidos.length, 3) : 36;
-  const barHeight = Math.min(24, Math.max(14, rowSlotHeight * 0.62));
+    itensExibidos.length > 0 ? chartHeight / itensExibidos.length : 36;
+  const barHeight = Math.min(24, rowSlotHeight * 0.62);
 
-  // Ticks do eixo X
+  // Ticks do eixo X (0 até maxMinutos) com linhas de grade tracejadas (#E4DFD2)
   const xTicks = [];
   const passo =
-    maxValor <= 10
-      ? 2
-      : maxValor <= 25
-        ? 5
-        : Math.ceil(maxValor / 5);
-  for (let val = 0; val <= maxValor; val += passo) {
+    maxMinutos <= 15
+      ? 5
+      : exibirPercentual
+        ? Math.ceil(maxMinutos / 50) * 10
+        : Math.ceil(maxMinutos / 5);
+  for (let val = 0; val <= maxMinutos; val += passo) {
     xTicks.push(val);
   }
-  if (!xTicks.includes(maxValor)) {
-    xTicks.push(Math.round(maxValor * 10) / 10);
+  if (!xTicks.includes(maxMinutos)) {
+    xTicks.push(maxMinutos);
   }
 
   const formatarMinutos = (valor) => {
@@ -122,93 +133,31 @@ export default function GraficoBarrasAtributosTecnicos({
 
   const formatarPercentual = (valor) => {
     if (!Number.isFinite(valor) || valor <= 0) return "0%";
-    const formatado = Number.isInteger(valor)
-      ? String(valor)
-      : valor.toLocaleString("pt-BR", {
-          minimumFractionDigits: 1,
-          maximumFractionDigits: 2,
-        });
-    return `${formatado}%`;
+    return `${valor.toLocaleString("pt-BR", {
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 1,
+    })}%`;
   };
 
   const formatarValorBarra = (item) =>
-    metrica === "percentual"
+    exibirPercentual
       ? formatarPercentual(item.percentual_tempo)
       : formatarMinutos(item.minutos);
 
-  const totalDistintos =
-    totalAtributosDistintos > 0
-      ? totalAtributosDistintos
-      : itensNormalizados.length;
-
   return (
     <div className="fb-card flex h-full flex-col justify-between rounded-2xl border border-[#E4DFD2] bg-white p-5 shadow-2xs">
-      {/* Cabeçalho do gráfico */}
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#8A8D80]">
-            {titulo}
+      {/* Cabeçalho idêntico a GraficoBarrasHorizontaisAtividades e GraficoBarrasFasesJogo */}
+      <div className="mb-3 flex items-center justify-between">
+        <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#8A8D80]">
+          {titulo}
+        </span>
+        {!carregando && !erro && itensExibidos.length > 0 && (
+          <span className="font-mono text-xs font-medium text-[#10281E]">
+            {exibirPercentual
+              ? `100% = ${formatarMinutos(referenciaPercentual)}`
+              : `${formatarMinutos(totalMinutos)} totais`}
           </span>
-          {!carregando && !erro && itensExibidos.length > 0 && (
-            <p className="mt-0.5 font-mono text-[11px] text-[#8A8D80]">
-              {totalDistintos}{" "}
-              {totalDistintos === 1 ? "atributo" : "atributos"} · Tempo líquido:{" "}
-              <strong className="text-[#10281E]">
-                {formatarMinutos(minutosTotaisLiquidos)}
-              </strong>
-            </p>
-          )}
-        </div>
-
-        <div className="flex items-center gap-2">
-          {/* Filtro opcional por atributo técnico específico */}
-          {typeof onChangeFiltroAtributo === "function" &&
-            opcoesAtributos.length > 0 && (
-              <select
-                aria-label="Filtrar por atributo técnico"
-                value={filtroAtributo}
-                onChange={(e) => onChangeFiltroAtributo(e.target.value)}
-                className="max-w-[155px] truncate rounded-lg border border-[#E4DFD2] bg-[#F5F2EA]/50 px-2.5 py-1 text-[11px] font-medium text-[#10281E] focus:border-[#0E3A29] focus:outline-none"
-              >
-                <option value="">Todos os atributos</option>
-                {opcoesAtributos.map((nomeAtributo) => (
-                  <option key={nomeAtributo} value={nomeAtributo}>
-                    {nomeAtributo}
-                  </option>
-                ))}
-              </select>
-            )}
-
-          {/* Alternador de métrica (Min | %) */}
-          <div
-            className="inline-flex overflow-hidden rounded-lg border border-[#10281E]/20 bg-[#F5F2EA]"
-            role="group"
-            aria-label="Métrica de exibição de atributos técnicos"
-          >
-            <button
-              type="button"
-              onClick={() => setMetrica("minutos")}
-              className={`px-2.5 py-1 font-mono text-[11px] font-semibold transition ${
-                metrica === "minutos"
-                  ? "bg-[#10281E] text-white"
-                  : "bg-white text-[#10281E] hover:bg-[#F5F2EA]"
-              }`}
-            >
-              Min
-            </button>
-            <button
-              type="button"
-              onClick={() => setMetrica("percentual")}
-              className={`px-2.5 py-1 font-mono text-[11px] font-semibold transition ${
-                metrica === "percentual"
-                  ? "bg-[#10281E] text-white"
-                  : "bg-white text-[#10281E] hover:bg-[#F5F2EA]"
-              }`}
-            >
-              %
-            </button>
-          </div>
-        </div>
+        )}
       </div>
 
       {/* Estados de Carregamento, Erro ou Vazio */}
@@ -258,15 +207,10 @@ export default function GraficoBarrasAtributosTecnicos({
               <rect x="4" y="15.5" width="7" height="3.5" rx="1" />
             </svg>
           </div>
-          <p className="mt-3 px-4 text-xs text-[#8A8D80]">{mensagemVazio}</p>
-          {minutosTotaisLiquidos > 0 && (
-            <span className="mt-1 font-mono text-[11px] text-[#8A8D80]">
-              Tempo líquido do período: {formatarMinutos(minutosTotaisLiquidos)}
-            </span>
-          )}
+          <p className="mt-3 text-xs text-[#8A8D80]">{mensagemVazio}</p>
         </div>
       ) : (
-        <div className="relative flex w-full flex-col justify-center overflow-x-auto select-none">
+        <div className="relative flex w-full justify-center overflow-x-auto select-none">
           <svg
             width="100%"
             height="100%"
@@ -276,10 +220,9 @@ export default function GraficoBarrasAtributosTecnicos({
             role="img"
             aria-label={titulo}
           >
-            {/* Linhas de Grade Verticais e Ticks do Eixo X */}
+            {/* Linhas de Grade Verticais e Valores do Eixo X (mesmo padrão de Momento de Jogo e Fases de Jogo) */}
             {xTicks.map((val) => {
-              const xPos =
-                marginLeft + (maxValor > 0 ? (val / maxValor) * chartWidth : 0);
+              const xPos = marginLeft + (val / maxMinutos) * chartWidth;
               return (
                 <g key={val}>
                   <line
@@ -287,9 +230,9 @@ export default function GraficoBarrasAtributosTecnicos({
                     y1={marginTop}
                     x2={xPos}
                     y2={marginTop + chartHeight}
-                    stroke={val === 0 ? "#10281E" : "#E4DFD2"}
+                    stroke="#E4DFD2"
                     strokeDasharray={val === 0 ? "0" : "3 3"}
-                    strokeWidth={val === 0 ? "1.3" : "1"}
+                    strokeWidth="1"
                   />
                   <text
                     x={xPos}
@@ -297,24 +240,24 @@ export default function GraficoBarrasAtributosTecnicos({
                     textAnchor="middle"
                     className="font-mono text-[10px] fill-[#8A8D80]"
                   >
-                    {metrica === "percentual" ? `${val}%` : `${val}m`}
+                    {exibirPercentual ? `${val}%` : `${val}m`}
                   </text>
                 </g>
               );
             })}
 
-            {/* Barras Horizontais de Atributos Técnicos (fiel ao Protótipo 1) */}
+            {/* Barras Horizontais e Rótulos do Eixo Y */}
             {itensExibidos.map((item, index) => {
-              const valorAtual = obterValorMetrica(item);
               const barWidth =
-                maxValor > 0 ? (valorAtual / maxValor) * chartWidth : 0;
+                maxMinutos > 0
+                  ? (valorExibido(item) / maxMinutos) * chartWidth
+                  : 0;
               const ySlot = marginTop + index * rowSlotHeight;
               const yCenter = ySlot + rowSlotHeight / 2;
               const yBar = yCenter - barHeight / 2;
 
               const isHovered = itemHover?.id === item.id;
               const rotuloExibicao = item.nome;
-              const larguraBarra = valorAtual > 0 ? Math.max(4, barWidth) : 0;
 
               return (
                 <g
@@ -331,43 +274,41 @@ export default function GraficoBarrasAtributosTecnicos({
                     })`}
                   </title>
 
-                  {/* Nome do Atributo Técnico à esquerda do eixo vertical */}
+                  {/* Rótulo do Atributo Técnico no Eixo Y (esquerda) */}
                   <text
-                    x={marginLeft - 10}
+                    x={marginLeft - 12}
                     y={yCenter + 3.5}
                     textAnchor="end"
                     className={`font-sans text-[11px] transition-colors ${
                       isHovered
                         ? "font-bold fill-[#10281E]"
-                        : "font-medium fill-[#10281E]"
+                        : "font-medium fill-[#8A8D80]"
                     }`}
                   >
                     {rotuloExibicao.length > 18
-                      ? `${rotuloExibicao.slice(0, 17)}…`
+                      ? `${rotuloExibicao.slice(0, 16)}...`
                       : rotuloExibicao}
                   </text>
 
-                  {/* Barra Horizontal com contorno nítido conforme o protótipo */}
+                  {/* Barra Horizontal (mesmas cores #D9D6CB e hover #0E3A29 e cantos rx=3 de Momento de Jogo e Fases de Jogo) */}
                   <rect
                     x={marginLeft}
                     y={yBar}
-                    width={larguraBarra}
+                    width={Math.max(4, barWidth)}
                     height={barHeight}
-                    rx={2}
-                    ry={2}
-                    fill={isHovered ? "#0E3A29" : "#E9E7F0"}
-                    stroke="#10281E"
-                    strokeWidth="1.1"
+                    rx={3}
+                    ry={3}
+                    fill={isHovered ? "#0E3A29" : "#D9D6CB"}
                     className="transition-colors duration-150"
                   />
 
-                  {/* Valor numérico à direita da barra ("6 min" ou "%") */}
+                  {/* Tempo (minutos ou %) ao lado direito da barra */}
                   <text
-                    x={marginLeft + larguraBarra + 8}
+                    x={marginLeft + Math.max(4, barWidth) + 8}
                     y={yCenter + 3.5}
                     textAnchor="start"
-                    className={`font-mono text-[10.5px] font-bold transition-colors ${
-                      isHovered ? "fill-[#0E3A29]" : "fill-[#10281E]"
+                    className={`font-mono text-[10px] font-bold transition-colors ${
+                      isHovered ? "fill-[#0E3A29]" : "fill-[#8A8D80]"
                     }`}
                   >
                     {formatarValorBarra(item)}
@@ -376,27 +317,6 @@ export default function GraficoBarrasAtributosTecnicos({
               );
             })}
           </svg>
-
-          {/* Rodapé de detalhes do atributo em foco (minutos, percentual e ocorrências) */}
-          <div className="mt-2 flex min-h-[22px] items-center justify-between border-t border-[#E4DFD2]/60 pt-2 font-mono text-[11px] text-[#8A8D80]">
-            {itemHover ? (
-              <>
-                <span className="truncate font-semibold text-[#10281E]">
-                  {itemHover.nome}
-                </span>
-                <span>
-                  {formatarMinutos(itemHover.minutos)} ·{" "}
-                  {formatarPercentual(itemHover.percentual_tempo)} ·{" "}
-                  {itemHover.ocorrencias}{" "}
-                  {itemHover.ocorrencias === 1 ? "ocorrência" : "ocorrências"}
-                </span>
-              </>
-            ) : (
-              <span>
-                Passe o cursor sobre uma barra para ver minutos, % e ocorrências
-              </span>
-            )}
-          </div>
         </div>
       )}
     </div>

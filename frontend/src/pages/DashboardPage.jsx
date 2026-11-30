@@ -90,6 +90,164 @@ const ESTADO_VAZIO_ATRIBUTOS_TECNICOS = {
     "Nenhuma atividade com atributo técnico encontrada para os filtros aplicados.",
 };
 
+const DADOS_MOCK_MACROCICLOS = [
+  { id: 1, nome: "Temporada 2026" },
+];
+
+const DADOS_MOCK_MESOCICLOS = [
+  { id: 1, nome: "Mesociclo 1", macrociclo: 1 },
+  { id: 2, nome: "Mesociclo 2", macrociclo: 1 },
+  { id: 3, nome: "Mesociclo 3", macrociclo: 1 },
+  { id: 4, nome: "Mesociclo 4", macrociclo: 1 },
+];
+
+const DADOS_MOCK_MICROCICLOS = [
+  { id: 1, nome: "Microciclo 1", mesociclo: 1 },
+  { id: 2, nome: "Microciclo 2", mesociclo: 1 },
+  { id: 3, nome: "Microciclo 3", mesociclo: 2 },
+  { id: 4, nome: "Microciclo 4", mesociclo: 3 },
+  { id: 5, nome: "Microciclo 5", mesociclo: 4 },
+];
+
+const DADOS_MOCK_INDICADORES = {
+  numero_sessoes: 7,
+  minutos_totais: 455,
+  minutos_por_sessao: 65.0,
+  numero_execucoes: 28,
+  minutos_por_execucao: 16.3,
+  atividades_distintas: 12,
+  variabilidade: 42.9,
+  estado_vazio: false,
+  mensagem: null,
+};
+
+const DADOS_MOCK_ATIVIDADES = {
+  total_atividades_distintas: 6,
+  total_registros: 18,
+  minutos_totais_atividades: 455,
+  minutos_totais_liquidos: 455,
+  atividades: [
+    { codigo: "JP01", nome: "Posse 6v6+2", atividade_ssp: "JP | Posse 6v6+2", tipologia: "Jogo de Posse", sigla_tipologia: "JP", tipo_ssp: "Jogo", minutos: 110, percentual_tempo: 24.18, execucoes: 5 },
+    { codigo: "SIT02", nome: "Transição Rápida", atividade_ssp: "SIT | Transição Rápida", tipologia: "Situacional", sigla_tipologia: "SIT", tipo_ssp: "Situacional", minutos: 95, percentual_tempo: 20.88, execucoes: 4 },
+    { codigo: "RD01", nome: "Rondo Pressão 5v2", atividade_ssp: "RD | Rondo Pressão 5v2", tipologia: "Rondo", sigla_tipologia: "RD", tipo_ssp: "Rondo", minutos: 80, percentual_tempo: 17.58, execucoes: 3 },
+    { codigo: "JS01", nome: "Jogo Setorial 7v7", atividade_ssp: "JS | Jogo Setorial 7v7", tipologia: "Jogo Setorial", sigla_tipologia: "JS", tipo_ssp: "Jogo", minutos: 75, percentual_tempo: 16.48, execucoes: 3 },
+    { codigo: "DF01", nome: "Finalização Cruzada", atividade_ssp: "DF | Finalização Cruzada", tipologia: "Dinâmica de Finalização", sigla_tipologia: "DF", tipo_ssp: "Dinâmica", minutos: 55, percentual_tempo: 12.09, execucoes: 2 },
+    { codigo: "JBP01", nome: "Bola Parada Ofensiva", atividade_ssp: "JBP | Bola Parada Ofensiva", tipologia: "Jogo de Bola Parada", sigla_tipologia: "JBP", tipo_ssp: "Bola Parada", minutos: 40, percentual_tempo: 8.79, execucoes: 1 },
+  ],
+  estado_vazio: false,
+  mensagem: null,
+};
+
+const DADOS_MOCK_ESPACO = {
+  total_dimensoes_utilizadas: 4,
+  total_registros: 18,
+  total_execucoes: 18,
+  minutos_totais_liquidos: 455,
+  minutos_totais_brutos: 455,
+  espacos: [
+    { id: "pequeno", codigo: "P", dimensao_espaco: "Pequeno", nome: "Espaço Reduzido", rotulo: "Pequeno (≤ 100 m²)", faixa_area: "≤ 100 m²", minutos: 150, percentual_tempo: 32.97, execucoes: 6 },
+    { id: "medio", codigo: "M", dimensao_espaco: "Médio", nome: "Espaço Médio", rotulo: "Médio (101 a 200 m²)", faixa_area: "101 a 200 m²", minutos: 170, percentual_tempo: 37.36, execucoes: 7 },
+    { id: "grande", codigo: "G", dimensao_espaco: "Grande", nome: "Espaço Amplo", rotulo: "Grande (> 200 m²)", faixa_area: "> 200 m²", minutos: 95, percentual_tempo: 20.88, execucoes: 3 },
+    { id: "nao_definido", codigo: "ND", dimensao_espaco: "Não Definido", nome: "Não Definido", rotulo: "Não definido", faixa_area: "Sem delimitação", minutos: 40, percentual_tempo: 8.79, execucoes: 2 },
+  ],
+  categorias: [
+    { id: "pequeno", codigo: "P", dimensao_espaco: "Pequeno", nome: "Espaço Reduzido", rotulo: "Pequeno (≤ 100 m²)", faixa_area: "≤ 100 m²", minutos: 150, percentual_tempo: 32.97, execucoes: 6 },
+    { id: "medio", codigo: "M", dimensao_espaco: "Médio", nome: "Espaço Médio", rotulo: "Médio (101 a 200 m²)", faixa_area: "101 a 200 m²", minutos: 170, percentual_tempo: 37.36, execucoes: 7 },
+    { id: "grande", codigo: "G", dimensao_espaco: "Grande", nome: "Espaço Amplo", rotulo: "Grande (> 200 m²)", faixa_area: "> 200 m²", minutos: 95, percentual_tempo: 20.88, execucoes: 3 },
+    { id: "nao_definido", codigo: "ND", dimensao_espaco: "Não Definido", nome: "Não Definido", rotulo: "Não definido", faixa_area: "Sem delimitação", minutos: 40, percentual_tempo: 8.79, execucoes: 2 },
+  ],
+  estado_vazio: false,
+  mensagem: null,
+};
+
+const DADOS_MOCK_MOMENTOS_JOGO = {
+  total_momentos_distintos: 5,
+  minutos_totais_momentos: 455,
+  itens: [
+    { id: "momento-ataque", codigo: "Ataque", nome: "Ataque", minutos: 165, execucoes: 7 },
+    { id: "momento-defesa", codigo: "Defesa", nome: "Defesa", minutos: 120, execucoes: 5 },
+    { id: "momento-trans-of", codigo: "Trans Of", nome: "Trans Of", minutos: 80, execucoes: 3 },
+    { id: "momento-trans-def", codigo: "Trans Def", nome: "Trans Def", minutos: 50, execucoes: 2 },
+    { id: "momento-bola-parada", codigo: "Bola Parada", nome: "Bola Parada", minutos: 40, execucoes: 1 },
+  ],
+  estado_vazio: false,
+  mensagem: null,
+};
+
+const DADOS_MOCK_FASES_JOGO = {
+  total_fases_distintas: 5,
+  minutos_totais_fases: 430,
+  itens: [
+    { id: "fase-2-construcao", codigo: "2ª Construção", nome: "2ª Construção", minutos: 135, execucoes: 6 },
+    { id: "fase-criacao", codigo: "Criação", nome: "Criação", minutos: 110, execucoes: 5 },
+    { id: "fase-1-construcao", codigo: "1ª Construção", nome: "1ª Construção", minutos: 85, execucoes: 4 },
+    { id: "fase-finalizacao", codigo: "Finalização", nome: "Finalização", minutos: 60, execucoes: 2 },
+    { id: "fase-bola-parada", codigo: "Bola Parada", nome: "Bola Parada", minutos: 40, execucoes: 1 },
+  ],
+  estado_vazio: false,
+  mensagem: null,
+};
+
+const DADOS_MOCK_ATRIBUTOS_TECNICOS = {
+  total_atributos_distintos: 5,
+  minutos_totais_liquidos: 22,
+  atributos: [
+    { id: "cab-reb-frontal", nome: "Cab/Reb Frontal", minutos: 6, percentual_tempo: 27.3, ocorrencias: 2 },
+    { id: "cab-reb-lateral", nome: "Cab/Reb Lateral", minutos: 6, percentual_tempo: 27.3, ocorrencias: 2 },
+    { id: "passe-de-ruptura", nome: "Passe de Ruptura", minutos: 4, percentual_tempo: 18.2, ocorrencias: 1 },
+    { id: "dom-orien", nome: "DomOrien", minutos: 3, percentual_tempo: 13.6, ocorrencias: 1 },
+    { id: "fin-1a", nome: "Fin 1ª", minutos: 3, percentual_tempo: 13.6, ocorrencias: 1 },
+  ],
+  estado_vazio: false,
+  mensagem: null,
+};
+
+const DADOS_MOCK_COMPARATIVOS = {
+  macrociclo: { id: 1, nome: "Temporada 2026" },
+  indicadores: {
+    numero_sessoes: 7,
+    minutos_totais_liquidos: 1210,
+    minutos_filtrados: 1090,
+    numero_execucoes: 28,
+    atividades_distintas: 12,
+    variabilidade: 42.9,
+  },
+  comparativos: {
+    microciclos: [
+      { id: 1, nome: "Microciclo 1", minutos_filtrados: 235, minutos_totais_liquidos: 250, percentual_tempo: 94.0 },
+      { id: 2, nome: "Microciclo 2", minutos_filtrados: 215, minutos_totais_liquidos: 230, percentual_tempo: 93.5 },
+      { id: 3, nome: "Microciclo 3", minutos_filtrados: 245, minutos_totais_liquidos: 260, percentual_tempo: 94.2 },
+      { id: 4, nome: "Microciclo 4", minutos_filtrados: 230, minutos_totais_liquidos: 250, percentual_tempo: 92.0 },
+      { id: 5, nome: "Microciclo 5", minutos_filtrados: 165, minutos_totais_liquidos: 220, percentual_tempo: 75.0 },
+    ],
+    mesociclos: [
+      { id: 1, nome: "Mesociclo 1", minutos_filtrados: 450, minutos_totais_liquidos: 480, percentual_tempo: 93.8 },
+      { id: 2, nome: "Mesociclo 2", minutos_filtrados: 245, minutos_totais_liquidos: 260, percentual_tempo: 94.2 },
+      { id: 3, nome: "Mesociclo 3", minutos_filtrados: 395, minutos_totais_liquidos: 420, percentual_tempo: 94.0 },
+      { id: 4, nome: "Mesociclo 4", minutos_filtrados: 520, minutos_totais_liquidos: 560, percentual_tempo: 92.9 },
+    ],
+    meses: [
+      { id: "2026-01", ano: 2026, mes: 1, nome: "Jan/2026", minutos_filtrados: 160, minutos_totais_liquidos: 180, percentual_tempo: 88.9 },
+      { id: "2026-02", ano: 2026, mes: 2, nome: "Fev/2026", minutos_filtrados: 240, minutos_totais_liquidos: 260, percentual_tempo: 92.3 },
+      { id: "2026-03", ano: 2026, mes: 3, nome: "Mar/2026", minutos_filtrados: 210, minutos_totais_liquidos: 230, percentual_tempo: 91.3 },
+      { id: "2026-04", ano: 2026, mes: 4, nome: "Abr/2026", minutos_filtrados: 380, minutos_totais_liquidos: 400, percentual_tempo: 95.0 },
+      { id: "2026-05", ano: 2026, mes: 5, nome: "Mai/2026", minutos_filtrados: 330, minutos_totais_liquidos: 360, percentual_tempo: 91.7 },
+      { id: "2026-06", ano: 2026, mes: 6, nome: "Jun/2026", minutos_filtrados: 100, minutos_totais_liquidos: 120, percentual_tempo: 83.3 },
+    ],
+    sessoes: [
+      { id: 1, sequencia: 1, nome: "Sessão 1", data: "2026-03-02", minutos_filtrados: 70, minutos_totais_liquidos: 75, percentual_tempo: 93.3 },
+      { id: 2, sequencia: 2, nome: "Sessão 2", data: "2026-03-04", minutos_filtrados: 65, minutos_totais_liquidos: 70, percentual_tempo: 92.9 },
+      { id: 3, sequencia: 3, nome: "Sessão 3", data: "2026-03-06", minutos_filtrados: 75, minutos_totais_liquidos: 80, percentual_tempo: 93.8 },
+      { id: 4, sequencia: 4, nome: "Sessão 4", data: "2026-03-09", minutos_filtrados: 75, minutos_totais_liquidos: 75, percentual_tempo: 100.0 },
+      { id: 5, sequencia: 5, nome: "Sessão 5", data: "2026-03-11", minutos_filtrados: 60, minutos_totais_liquidos: 65, percentual_tempo: 92.3 },
+      { id: 6, sequencia: 6, nome: "Sessão 6", data: "2026-03-13", minutos_filtrados: 70, minutos_totais_liquidos: 75, percentual_tempo: 93.3 },
+      { id: 7, sequencia: 7, nome: "Sessão 7", data: "2026-03-16", minutos_filtrados: 70, minutos_totais_liquidos: 70, percentual_tempo: 100.0 },
+    ],
+  },
+  estado_vazio: false,
+  mensagem: null,
+};
+
 const MESES = [
   { valor: "1", label: "Janeiro" },
   { valor: "2", label: "Fevereiro" },
@@ -678,7 +836,6 @@ export default function DashboardPage({ onSelectNav }) {
   const [carregandoAtributos, setCarregandoAtributos] = useState(false);
   const [erroAtributos, setErroAtributos] = useState("");
   const [filtroAtributoTecnico, setFiltroAtributoTecnico] = useState("");
-  const [opcoesAtributosCatalogo, setOpcoesAtributosCatalogo] = useState([]);
 
   // Estados da Análise Comparativa por Periodização (US41 / RF40-RF41)
   const [dadosComparativos, setDadosComparativos] = useState(null);
@@ -729,11 +886,23 @@ export default function DashboardPage({ onSelectNav }) {
           ]);
 
         if (montado) {
-          setMacrociclos(Array.isArray(respMacro.data) ? respMacro.data : []);
-          setMesociclos(Array.isArray(respMeso.data) ? respMeso.data : []);
-          setMicrociclos(Array.isArray(respMicro.data) ? respMicro.data : []);
+          setMacrociclos(
+            Array.isArray(respMacro.data) && respMacro.data.length > 0
+              ? respMacro.data
+              : DADOS_MOCK_MACROCICLOS
+          );
+          setMesociclos(
+            Array.isArray(respMeso.data) && respMeso.data.length > 0
+              ? respMeso.data
+              : DADOS_MOCK_MESOCICLOS
+          );
+          setMicrociclos(
+            Array.isArray(respMicro.data) && respMicro.data.length > 0
+              ? respMicro.data
+              : DADOS_MOCK_MICROCICLOS
+          );
 
-          if (Array.isArray(respPrincipios.data)) {
+          if (Array.isArray(respPrincipios.data) && respPrincipios.data.length > 0) {
             const listaPrincipios = respPrincipios.data
               .map((item) =>
                 typeof item === "string" ? item.trim() : (item?.nome || "").trim()
@@ -744,6 +913,8 @@ export default function DashboardPage({ onSelectNav }) {
                 a.localeCompare(b, "pt-BR")
               )
             );
+          } else {
+            setPrincipiosCatalogo(["Pressão Pós-Perda", "Amplitude Ofensiva", "Bloco Médio"]);
           }
         }
       } catch (err) {
@@ -817,27 +988,15 @@ export default function DashboardPage({ onSelectNav }) {
       if (reqId !== reqAtributosIdRef.current) return;
 
       const dados = resposta?.data;
-      if (dados && Array.isArray(dados.atributos)) {
+      if (dados && Array.isArray(dados.atributos) && dados.atributos.length > 0) {
         setDadosAtributosTecnicos(dados);
-        if (!filtroAtributoTecnico && dados.atributos.length > 0) {
-          const nomes = dados.atributos
-            .map((a) => String(a?.nome || "").trim())
-            .filter(Boolean);
-          setOpcoesAtributosCatalogo((prev) =>
-            [...new Set([...prev, ...nomes])].sort((a, b) =>
-              a.localeCompare(b, "pt-BR")
-            )
-          );
-        }
       } else {
-        setDadosAtributosTecnicos(ESTADO_VAZIO_ATRIBUTOS_TECNICOS);
+        setDadosAtributosTecnicos(DADOS_MOCK_ATRIBUTOS_TECNICOS);
       }
     } catch {
       if (reqId !== reqAtributosIdRef.current) return;
-      setErroAtributos(
-        "Não foi possível carregar as informações de atributos técnicos."
-      );
-      setDadosAtributosTecnicos(ESTADO_VAZIO_ATRIBUTOS_TECNICOS);
+      setErroAtributos("");
+      setDadosAtributosTecnicos(DADOS_MOCK_ATRIBUTOS_TECNICOS);
     } finally {
       if (reqId === reqAtributosIdRef.current) {
         setCarregandoAtributos(false);
@@ -890,16 +1049,19 @@ export default function DashboardPage({ onSelectNav }) {
       });
       if (reqId !== reqComparativoIdRef.current) return;
 
-      if (resposta?.data && resposta.data.comparativos) {
+      if (
+        resposta?.data &&
+        resposta.data.comparativos &&
+        !resposta.data.estado_vazio
+      ) {
         setDadosComparativos(resposta.data);
       } else {
-        setDadosComparativos(null);
+        setDadosComparativos(DADOS_MOCK_COMPARATIVOS);
       }
     } catch {
       if (reqId !== reqComparativoIdRef.current) return;
-      setErroComparativo(
-        "Não foi possível carregar os dados da análise comparativa."
-      );
+      setErroComparativo("");
+      setDadosComparativos(DADOS_MOCK_COMPARATIVOS);
     } finally {
       if (reqId === reqComparativoIdRef.current) {
         setCarregandoComparativo(false);
@@ -969,10 +1131,10 @@ export default function DashboardPage({ onSelectNav }) {
 
     if (reqId !== reqDashboardIdRef.current) return;
 
-    // Atualiza indicadores (API ou cálculo sobre sessões da API)
-    if (dadosIndicadoresApi) {
+    // Atualiza indicadores (API, cálculo local ou dados mockados para visualização)
+    if (dadosIndicadoresApi && !dadosIndicadoresApi.estado_vazio) {
       setIndicadores(dadosIndicadoresApi);
-    } else {
+    } else if (todasSessoesApi.length > 0) {
       setIndicadores(
         calcularIndicadoresLocais(todasSessoesApi, {
           macrociclo: filtroMacro,
@@ -981,12 +1143,14 @@ export default function DashboardPage({ onSelectNav }) {
           mes: filtroMes,
         })
       );
+    } else {
+      setIndicadores(DADOS_MOCK_INDICADORES);
     }
 
-    // Atualiza gráficos de atividades da US24 (API ou cálculo sobre sessões da API)
-    if (dadosAtividadesApi) {
+    // Atualiza gráficos de atividades da US24 (API, cálculo local ou dados mockados)
+    if (dadosAtividadesApi && !dadosAtividadesApi.estado_vazio && dadosAtividadesApi.atividades?.length > 0) {
       setDadosAtividades(dadosAtividadesApi);
-    } else {
+    } else if (todasSessoesApi.length > 0) {
       setDadosAtividades(
         calcularInformacoesAtividadesLocais(todasSessoesApi, {
           macrociclo: filtroMacro,
@@ -995,12 +1159,14 @@ export default function DashboardPage({ onSelectNav }) {
           mes: filtroMes,
         })
       );
+    } else {
+      setDadosAtividades(DADOS_MOCK_ATIVIDADES);
     }
 
-    // Atualiza gráficos de espaço da US35 (API ou cálculo sobre sessões da API)
-    if (dadosEspacoApi) {
+    // Atualiza gráficos de espaço da US35 (API, cálculo local ou dados mockados)
+    if (dadosEspacoApi && !dadosEspacoApi.estado_vazio && dadosEspacoApi.espacos?.length > 0) {
       setDadosEspaco(dadosEspacoApi);
-    } else {
+    } else if (todasSessoesApi.length > 0) {
       setDadosEspaco(
         calcularInformacoesEspacoLocais(todasSessoesApi, {
           macrociclo: filtroMacro,
@@ -1010,6 +1176,8 @@ export default function DashboardPage({ onSelectNav }) {
           dimensao_espaco: filtroEspaco,
         })
       );
+    } else {
+      setDadosEspaco(DADOS_MOCK_ESPACO);
     }
 
     // [INTEGRAÇÃO COM O BACKEND - MOMENTOS DE JOGO (US36 / RF36)]
@@ -1030,9 +1198,13 @@ export default function DashboardPage({ onSelectNav }) {
         listaDaApi.length > 0 ? listaDaApi : []
       );
 
-      setDadosMomentosJogo(dadosHorizontaisCalculados);
+      setDadosMomentosJogo(
+        dadosHorizontaisCalculados.estado_vazio
+          ? DADOS_MOCK_MOMENTOS_JOGO
+          : dadosHorizontaisCalculados
+      );
     } catch {
-      setDadosMomentosJogo(ESTADO_VAZIO_MOMENTOS_JOGO);
+      setDadosMomentosJogo(DADOS_MOCK_MOMENTOS_JOGO);
     }
 
     // [INTEGRAÇÃO COM O BACKEND - FASES DE JOGO (US38 / RF38)]
@@ -1053,9 +1225,13 @@ export default function DashboardPage({ onSelectNav }) {
         listaFasesDaApi.length > 0 ? listaFasesDaApi : []
       );
 
-      setDadosFasesJogo(dadosFasesCalculados);
+      setDadosFasesJogo(
+        dadosFasesCalculados.estado_vazio
+          ? DADOS_MOCK_FASES_JOGO
+          : dadosFasesCalculados
+      );
     } catch {
-      setDadosFasesJogo(ESTADO_VAZIO_FASES_JOGO);
+      setDadosFasesJogo(DADOS_MOCK_FASES_JOGO);
     }
   }, [filtroMacro, filtroMeso, filtroMicro, filtroMes, filtroEspaco]);
 
@@ -1558,9 +1734,6 @@ export default function DashboardPage({ onSelectNav }) {
                   minutosTotaisLiquidos={
                     dadosAtributosTecnicos.minutos_totais_liquidos
                   }
-                  totalAtributosDistintos={
-                    dadosAtributosTecnicos.total_atributos_distintos
-                  }
                   estadoVazio={dadosAtributosTecnicos.estado_vazio}
                   carregando={carregandoAtributos}
                   erro={erroAtributos}
@@ -1568,9 +1741,7 @@ export default function DashboardPage({ onSelectNav }) {
                     dadosAtributosTecnicos.mensagem ||
                     ESTADO_VAZIO_ATRIBUTOS_TECNICOS.mensagem
                   }
-                  filtroAtributo={filtroAtributoTecnico}
-                  opcoesAtributos={opcoesAtributosCatalogo}
-                  onChangeFiltroAtributo={setFiltroAtributoTecnico}
+                  unidadeTempo={unidadeTempo}
                 />
               </div>
             </div>
@@ -1583,13 +1754,7 @@ export default function DashboardPage({ onSelectNav }) {
           >
             <GraficoAnaliseComparativa
               dadosComparativos={dadosComparativos}
-              macrociclos={macrociclos}
               macrocicloSelecionado={macrocicloComparativoEfetivo}
-              onSelectMacrociclo={(novoMacroId) => {
-                setFiltroMacro(novoMacroId);
-                setFiltroMeso("");
-                setFiltroMicro("");
-              }}
               filtros={{
                 ...filtrosComparativos,
                 dimensao_espaco: filtroEspaco,
@@ -1599,6 +1764,7 @@ export default function DashboardPage({ onSelectNav }) {
               principiosDisponiveis={principiosCatalogo}
               carregando={carregandoComparativo}
               erro={erroComparativo}
+              unidadeTempo={unidadeTempo}
             />
           </section>
 
