@@ -116,10 +116,10 @@
 
     | Critério do DoD | Evidência | Status |
     | :--- | :--- | :---: |
-    | Os critérios de aceitação foram atendidos? | [Issue US28](insira o link aqui) | [] |
+    | Os critérios de aceitação foram atendidos? | [Issue US28](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/issues/44#issue-6273864673) | [x] |
     | O código foi integrado na branch main e revisado? | [PR #91](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/91) e [PR #92](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/92), integrados na `main` pelo [PR #99](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/99) ([`60da765`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/commit/60da76516964389f13aefc4dc389cea26d9956ea)). | [x] |
     | Os workflows de CI/CD do projeto foram executados com sucesso? | Faltam resultados do workflow pois nao tem ci cd nas us28 ([deploy.yml](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/blob/main/.github/workflows/deploy.yml)); não há workflow de CI para o código na `main`. | [] |
-    | Os testes relacionados foram executados com sucesso? | Testes unitários do backend em [`Resultados Testes Unitários`](insira o link aqui). | [] |
+    | Os testes relacionados foram executados com sucesso? | Testes unitários do backend em [`Resultados Testes Unitários`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/issues/44#issuecomment-7280634595). | [x] |
     | Os Requisitos Não Funcionais (RNFs) vinculados foram verificados? | RNF verificado em [`Evidencia RNF02`](insira o link aqui) | [] |
     | A verificação integrada dos fluxos foi realizada com sucesso? | Não se aplica ao fluxo de dashboard/PDF (história de login); pendente validar integração do login com o acesso às telas protegidas. | [] |
     | A documentação e evidências da entrega estão atualizadas? | Esta página de evidências, atualizada em 29/11/2026. | [x] |
