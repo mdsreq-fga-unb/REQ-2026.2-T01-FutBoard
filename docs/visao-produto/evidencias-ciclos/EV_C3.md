@@ -52,7 +52,7 @@
 
 | ID | Decisão | Evidência | Impacto nos artefatos | Status |
 | :---: | :--- | :--- | :--- | :---: |
-| D09 | **16/11** — RF27 e RF28 reclassificados de Q4 para Q1 e incluídos no MVP. | [Backlog do Produto](../backlog_do_produto.md) | Atualizados: backlog, RF27, RF28, US e protótipo. A verificar: critérios e código. | [] |
+| D09 | **16/11** — RF27 e RF28 reclassificados de Q4 para Q1 e incluídos no MVP. | [Backlog do Produto](../backlog_do_produto.md) | Atualizados: backlog, RF27, RF28, US, critérios, protótipo e código implementado na branch principal ([PR #57](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/57)). | [x] |
 
 ---
 

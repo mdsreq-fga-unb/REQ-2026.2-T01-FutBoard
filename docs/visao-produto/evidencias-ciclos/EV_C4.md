@@ -52,7 +52,7 @@
 
 | ID | Decisão | Evidência | Impacto nos artefatos | Status |
 | :---: | :--- | :--- | :--- | :---: |
-| D10 | **12/11** — Um gráfico com filtro de tempo absoluto e relativo, em vez de dois gráficos; o relativo é calculado sobre o tempo total. | [Print WhatsApp 12/11](../../assets/evidencias/whatsapp/whatsapp-1211-filtro-tempo.png) | Atualizados: RF26, US e RN03. Pendentes: critérios do RF26, RF36 e RF37 e código. A verificar: protótipo. | [] |
+| D10 | **12/11** — Um gráfico com filtro de tempo absoluto e relativo, em vez de dois gráficos; o relativo é calculado sobre o tempo total. | [Print WhatsApp 12/11](../../assets/evidencias/whatsapp/whatsapp-1211-filtro-tempo.png) | Atualizados: RF26, RF36, RF37, RF38, US, RN03, critérios de aceitação, protótipos de dashboards e código frontend do dashboard ([PR #85](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/85), [PR #89](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/89)). | [x] |
 
 ---
 

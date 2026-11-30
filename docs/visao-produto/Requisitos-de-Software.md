@@ -478,8 +478,8 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 
 **Critérios de Aceitação**
 
-- Ao inserir um nome de comportamento, ele deve ser salvo e disponibilizado nas listas de seleção (dropdowns táticos) durante o cadastro de atividades.
-- O sistema não deve permitir o cadastro de comportamentos com o exato mesmo nome (duplicidade).
+- Ao inserir o nome de um princípio tático, ele deve ser salvo e disponibilizado nas listas de seleção (dropdowns táticos) durante o cadastro de atividades.
+- O sistema não deve permitir o cadastro de princípios táticos com o exato mesmo nome (duplicidade).
 
 **Regras de Negócio Associadas**
 
@@ -549,11 +549,11 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf12" markdown>
-<summary>RF12 · Excluir comportamento<span class='rf-summary-status'><span>Entrega: Escopo Adicional</span><span>Situação: Não iniciado</span><span>Itera&ccedil;&atilde;o: N&atilde;o definida</span><span>Produto: CP01</span></span></summary>
+<summary>RF12 · Excluir princípio tático<span class='rf-summary-status'><span>Entrega: Escopo Adicional</span><span>Situação: Não iniciado</span><span>Itera&ccedil;&atilde;o: N&atilde;o definida</span><span>Produto: CP01</span></span></summary>
 
 
 
-**Declaração RF:** **Excluir comportamento:** o sistema deve permitir que a equipe técnica exclua um princípio tático cadastrado.
+**Declaração RF:** **Excluir princípio tático:** o sistema deve permitir que a equipe técnica exclua um princípio tático cadastrado.
 
 
 **Declaração US:** Como membro da equipe técnica, eu quero excluir um princípio tático, para remover opções obsoletas.
@@ -1713,14 +1713,14 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf38" markdown>
-<summary>RF38 · Consultar informação de comportamento do treino<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em desenvolvimento</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 10</span><span>Produto: CP03</span></span></summary>
+<summary>RF38 · Consultar informação de princípio tático do treino<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em desenvolvimento</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 10</span><span>Produto: CP03</span></span></summary>
 
 
 
-**Declaração RF:** **Consultar informação de comportamento do treino:** o sistema deve permitir que a equipe técnica consulte, em gráfico e por meio de filtro, a informação de comportamento do treino, atualizando automaticamente as informações exibidas.
+**Declaração RF:** **Consultar informação de princípio tático do treino:** o sistema deve permitir que a equipe técnica consulte, em gráfico e por meio de filtro, a informação de princípio tático trabalhado no treino, atualizando automaticamente as informações exibidas.
 
 
-**Declaração US:** Como membro da equipe técnica, eu quero filtrar as informações de treino por comportamento, através dos gráficos para saber o quanto trabalhei os comportamentos distintos.
+**Declaração US:** Como membro da equipe técnica, eu quero filtrar as informações de treino por princípio tático, através dos gráficos para saber o quanto trabalhei os diferentes princípios.
 
 <div class='rf-meta' markdown>
 
@@ -1733,8 +1733,8 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 
 **Critérios de Aceitação**
 
-- Ao selecionar filtros de ciclo ou período, o sistema deve calcular e exibir nos gráficos a distribuição de minutagem dedicada a cada comportamento tático trabalhado (ex: cobertura, contenção, reação pós-perda, amplitude, quebrar linha, abrir o campo).
-- Se o período consultado não possuir treinos com comportamentos associados, o sistema deve apresentar os gráficos com visual neutro (`0 min` e `0%`) e exibir a mensagem: `"Sem atividades com comportamento no período."`, mantendo os filtros ativos.
+- Ao selecionar filtros de ciclo ou período, o sistema deve calcular e exibir nos gráficos a distribuição de tempo dedicada a cada princípio tático trabalhado (ex: cobertura, contenção, reação pós-perda, amplitude, quebrar linha, abrir o campo), permitindo a alternância entre tempo absoluto em minutos (`min`) e relativo em porcentagem (`%`) sobre o tempo total, em conformidade com a [Decisão D10](evidencias-ciclos/EV_C4.md#registro-de-decisoes) e o [RF26](#rf26).
+- Se o período consultado não possuir treinos com princípios táticos associados, o sistema deve apresentar os gráficos com visual neutro (`0 min` e `0%`) e exibir a mensagem: `"Sem atividades com princípio tático no período."`, mantendo os filtros ativos conforme a [RN07](#rn07).
 
 **Regras de Negócio Associadas**
 
@@ -1878,9 +1878,9 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 | **RF08** | **Editar microciclo:** o sistema deve permitir que a equipe técnica editem os dados de um microciclo anteriormente cadastrado. | [RN04](#rn04) | CP02 |
 | **RF09** | **Excluir microciclo:** o sistema deve permitir que a equipe técnica excluam um microciclo cadastrado. | [RN04](#rn04) | CP02 |
 | **RF10** | **Cadastrar princípio tático:** o sistema deve permitir que a equipe técnica cadastrem um princípio tático (ex: ofensivo, defensivo), para uso nas atividades. | [RN05](#rn05) | CP01 |
-| **RF11** | **Editar comportamento:** o sistema deve permitir que a equipe técnica editem um princípio tático já cadastrado. | [RN05](#rn05) | CP01 |
-| **RF12** | **Excluir comportamento:** o sistema deve permitir que a equipe técnica excluam um princípio tático cadastrado. | - | CP01 |
-| **RF13** | **Cadastrar atividade na sessão:** o sistema deve permitir que a equipe técnica cadastrem uma nova atividade diretamente em uma sessão, informando dados invariáveis (tipologia e tipo de SSP) e, de forma opcional, espaço, orientação, comportamento, momento e fase do jogo, calculando a área por jogador ([RN01](#rn01)), atribuindo a dimensão do espaço ([RN02](#rn02)), controlando a simultaneidade ([RN03](#rn03)) e respeitando o foco central ([RN05](#rn05)). | [RN01](#rn01), [RN02](#rn02), [RN03](#rn03), [RN05](#rn05) | CP01 |
+| **RF11** | **Editar princípio tático:** o sistema deve permitir que a equipe técnica edite um princípio tático já cadastrado. | [RN05](#rn05) | CP01 |
+| **RF12** | **Excluir princípio tático:** o sistema deve permitir que a equipe técnica exclua um princípio tático cadastrado. | - | CP01 |
+| **RF13** | **Cadastrar atividade na sessão:** o sistema deve permitir que a equipe técnica cadastre uma nova atividade diretamente em uma sessão, informando dados invariáveis (tipologia e tipo de SSP) e, de forma opcional, espaço, orientação, princípio tático, momento e fase do jogo, calculando a área por jogador ([RN01](#rn01)), atribuindo a dimensão do espaço ([RN02](#rn02)), controlando a simultaneidade ([RN03](#rn03)) e respeitando o foco central ([RN05](#rn05)). | [RN01](#rn01), [RN02](#rn02), [RN03](#rn03), [RN05](#rn05) | CP01 |
 | **RF14** | **Editar atividade na sessão:** o sistema deve permitir que a equipe técnica editem os dados de uma atividade incluída em uma sessão, recalculando automaticamente as métricas de espaço ([RN01](#rn01), [RN02](#rn02)) e ordem de simultaneidade ([RN03](#rn03)). | [RN01](#rn01), [RN02](#rn02), [RN03](#rn03), [RN05](#rn05) | CP01 |
 | **RF15** | **Excluir atividade na sessão:** o sistema deve permitir que a equipe técnica excluam uma atividade de uma sessão, sem afetar o registro dela na biblioteca. | - | CP01 |
 | **RF16** | **Cadastrar sessão:** o sistema deve permitir que a equipe técnica cadastrem uma nova sessão de treino vinculada à periodização (macrociclo, mesociclo e microciclo), contendo a data e o número sequencial da sessão, apurando o tempo real da sessão sem duplicidade de atividades simultâneas ([RN03](#rn03)). | [RN03](#rn03), [RN04](#rn04) | CP01 |
@@ -1905,7 +1905,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 | **RF35** | **Consultar informação de espaço do treino:** o sistema deve permitir consultar, em gráfico e filtro, a informação de espaço com base nas faixas da [RN02](#rn02) calculadas pela [RN01](#rn01), com tratamento neutro para ausência de dados ([RN07](#rn07)). | [RN01](#rn01), [RN02](#rn02), [RN07](#rn07) | CP03 |
 | **RF36** | **Consultar informação de momento do jogo do treino:** o sistema deve permitir consultar, em gráfico e filtro, a distribuição dos momentos do jogo trabalhados ([RN05](#rn05)), tratando períodos sem registros ([RN07](#rn07)). | [RN05](#rn05), [RN07](#rn07) | CP03 |
 | **RF37** | **Consultar informação de fase do jogo do treino:** o sistema deve permitir consultar, em gráfico e filtro, a informação de fase do jogo ([RN05](#rn05)), tratando períodos sem registros ([RN07](#rn07)). | [RN05](#rn05), [RN07](#rn07) | CP03 |
-| **RF38** | **Consultar informação de comportamento do treino:** o sistema deve permitir consultar, em gráfico e filtro, a informação de princípio tático ([RN05](#rn05)), tratando períodos sem registros ([RN07](#rn07)). | [RN05](#rn05), [RN07](#rn07) | CP03 |
+| **RF38** | **Consultar informação de princípio tático do treino:** o sistema deve permitir consultar, em gráfico e filtro, a informação de princípio tático ([RN05](#rn05)), com suporte à alternância de tempo absoluto e relativo ([D10](evidencias-ciclos/EV_C4.md#registro-de-decisoes)), tratando períodos sem registros ([RN07](#rn07)). | [RN05](#rn05), [RN07](#rn07) | CP03 |
 | **RF39** | **Consultar informação de atributo técnico do treino:** o sistema deve permitir consultar, em gráfico e filtro, a informação de atributos técnicos trabalhados ([RN05](#rn05)), tratando períodos sem registros ([RN07](#rn07)). | [RN05](#rn05), [RN07](#rn07) | CP03 |
 | **RF40** | **Consultar análise comparativa por periodização:** o sistema deve permitir consultar a análise comparativa respeitando a hierarquia da periodização ([RN04](#rn04)), com indicativo neutro se um dos ciclos não contiver treinos ([RN07](#rn07)). | [RN04](#rn04), [RN07](#rn07) | CP03 |
 

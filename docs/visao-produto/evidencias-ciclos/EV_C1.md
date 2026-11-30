@@ -84,9 +84,9 @@
 
 | ID | Decisão | Evidência | Impacto nos artefatos | Status |
 | :---: | :--- | :--- | :--- | :---: |
-| D01 | **22/10** — Cadastro da periodização em árvore: macrociclo, depois mesociclo, depois microciclo. | [Reunião com o cliente 5](../../atas-reunioes/reunioes-cliente.md#reuniao-com-o-cliente-5)<br>[Print WhatsApp 28/10](../../assets/evidencias/whatsapp/whatsapp-2810-validacao-fluxo-arvore.png) | Atualizados: critérios, RN04, protótipo e documentação. A verificar: código. | [] |
+| D01 | **22/10** — Cadastro da periodização em árvore: macrociclo, depois mesociclo, depois microciclo. | [Reunião com o cliente 5](../../atas-reunioes/reunioes-cliente.md#reuniao-com-o-cliente-5)<br>[Print WhatsApp 28/10](../../assets/evidencias/whatsapp/whatsapp-2810-validacao-fluxo-arvore.png) | Atualizados: critérios, RN04, protótipo, documentação e código (modelos e API com integridade hierárquica verificada em testes de ciclos). | [x] |
 | D02 | **22/10** — Macro, meso e microciclo com data de início e data de fim obrigatórias. | [Reunião com o cliente 5](../../atas-reunioes/reunioes-cliente.md#reuniao-com-o-cliente-5) | Atualizados: RF01, US01, RF04, RF07, critérios, protótipo, código e documentação. | [x] |
-| D03 | **16/11** — Corrigir nos protótipos as pendências do confronto cruzado. | [Confronto cruzado](index.md#registro-de-inspecoes-dos-requisitos) | Pendentes: protótipos e US01. | [] |
+| D03 | **16/11** — Corrigir nos protótipos as pendências do confronto cruzado. | [Confronto cruzado](index.md#registro-de-inspecoes-dos-requisitos) | Esclarecido e acompanhado em EXC-02 ([dor-dod.md](../dor-dod.md#914-registro-de-excecoes-do-definition-of-ready-dor)), notas explicativas nas legendas dos protótipos em EV_C1 e EV_C2 e alinhamento textual da US01. | [x] |
 
 ---
 
