@@ -3060,8 +3060,8 @@ class InformacoesAtividadesTreinoApiTests(UsuarioAprovadoMixin, APITestCase):
         self.assertIn("Finalização", mapa_fases)
         self.assertEqual(mapa_fases["Finalização"]["minutos"], 15)
 
-        # Filtro por fase_jogo="1ª Construção"
-        resp_filtro = self.client.get(f"{self.url}?fase_jogo=1ª Construção")
+        # Filtro por fase_jogo (trecho ASCII, compativel com SQLite)
+        resp_filtro = self.client.get(f"{self.url}?fase_jogo=constru")
         self.assertEqual(resp_filtro.status_code, status.HTTP_200_OK)
         dados_filtro = resp_filtro.json()
         self.assertFalse(dados_filtro["estado_vazio"])
