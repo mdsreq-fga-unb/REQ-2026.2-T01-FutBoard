@@ -2797,13 +2797,12 @@ class InformacoesComportamentosTreinoUnitTests(SimpleTestCase):
         self.assertEqual(item["percentual_tempo"], 100.0)
 
 
-class InformacoesComportamentosTreinoApiTests(UsuarioAprovadoMixin, APITestCase):
+class InformacoesComportamentosTreinoApiTests(APITestCase):
     """Testes automatizados da US39 / RF39 com dados da planilha oficial (05_Comportamentos)."""
 
     url = "/api/treinos/comportamentos-treino/"
 
     def setUp(self):
-        super().setUp()
         self.macro = Macrociclo.objects.create(
             nome="2026",
             data_inicio=date(2026, 8, 1),
