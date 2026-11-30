@@ -1,43 +1,40 @@
+# FutBoard ⚽📋
+
+> **Repositório da disciplina de Requisitos de Software — 2026.2 — Turma 01**  
+> **Universidade de Brasília (UnB) — Faculdade de Ciências e Tecnologias em Engenharia (FCTE)**
+
+---
+
+## 📖 Sobre o Projeto
+
+O **FutBoard** é uma aplicação web desenvolvida para otimizar o planejamento, gerenciamento e análise dos treinamentos de futebol de base, tendo como público-alvo inicial a comissão técnica da categoria Sub-17 do **Canaã Esporte Clube**. O projeto surgiu da necessidade de substituir o acompanhamento esportivo fragmentado, anteriormente realizado por meio de planilhas e dashboards estáticos, por uma solução centralizada e estruturada.
+
+A plataforma permite organizar o planejamento esportivo em **macrociclos, mesociclos, microciclos e sessões de treinamento**, além de registrar atividades, acompanhar indicadores em dashboards analíticos e gerar relatórios em PDF. Desenvolvido no contexto da disciplina de **Requisitos de Software da UnB**, o FutBoard teve seu MVP implementado e disponibilizado online, a partir de um processo iterativo de desenvolvimento e validação com o cliente.
+
+---
+
 ## 🌐 Acesse o FutBoard
 
-O **FutBoard** está disponível online. Acesse a aplicação para explorar suas funcionalidades de planejamento, gerenciamento e análise de treinamentos de futebol.
+O FutBoard está disponível online para demonstração de suas funcionalidades, sem necessidade de instalação.
 
 ### 🚀 Aplicação Web
 
-**🔗 [Clique aqui para acessar o FutBoard](https://req-2026-2-t01-futboard-1.onrender.com/)**
+**🔗 [Acessar o FutBoard](https://req-2026-2-t01-futboard-1.onrender.com/)**
 
 ### 🔐 Credenciais de Demonstração
 
-Para conhecer o sistema, utilize as seguintes credenciais:
+Utilize as seguintes credenciais para explorar o sistema:
 
 | Campo | Credencial |
 |---|---|
 | **E-mail** | `demo@futboard.com` |
 | **Senha** | `Requisitos123` |
 
-### 📋 Como utilizar
+> **Nota:** As credenciais são destinadas à demonstração do sistema. Por estar hospedada no Render, a aplicação pode apresentar um tempo de carregamento inicial maior após períodos de inatividade, dependendo da configuração do serviço.
 
-1. Acesse o site pelo link disponibilizado acima.
-2. Entre utilizando as credenciais de demonstração.
-3. Explore o planejamento esportivo por macrociclos, mesociclos e microciclos.
-4. Consulte as sessões de treinamento e a biblioteca de atividades.
-5. Visualize os indicadores e gráficos no dashboard.
+---
 
-> **Nota:** As credenciais são destinadas à demonstração das funcionalidades do FutBoard.
-
-## Sobre o Projeto
-
-O **FutBoard** é uma aplicação web desenvolvida para otimizar o planejamento, o gerenciamento e a análise dos treinamentos de equipes de futebol de base, tendo como público-alvo inicial a comissão técnica da categoria Sub-17 do **Canaã Esporte Clube**.
-
-O projeto surgiu da necessidade de substituir processos fragmentados de acompanhamento esportivo, anteriormente realizados por meio de planilhas e dashboards estáticos, por uma solução centralizada e estruturada que facilite a organização das informações e apoie a tomada de decisão da comissão técnica.
-
-A aplicação permite organizar o planejamento esportivo em **macrociclos, mesociclos, microciclos e sessões de treinamento**, além de cadastrar atividades, comportamentos táticos e atributos técnicos. O sistema também disponibiliza um **dashboard analítico**, com indicadores e visualizações gráficas dos treinamentos registrados, e permite a **geração de relatórios individuais em PDF**.
-
-Desenvolvido no contexto da disciplina de **Requisitos de Software da Universidade de Brasília (UnB/FCTE)**, no semestre 2026.2, o FutBoard foi construído a partir de práticas de Engenharia de Requisitos, incluindo elicitação, análise, modelagem, priorização, validação com o cliente e desenvolvimento iterativo.
-
-O **MVP (Produto Mínimo Viável)** encontra-se implementado e disponibilizado em ambiente web, permitindo que suas funcionalidades sejam acessadas e demonstradas sem necessidade de instalação local.
-
-##  Funcionalidades
+## ✨ Funcionalidades
 
 O **FutBoard** centraliza o planejamento, gerenciamento e análise dos treinamentos de futebol, oferecendo à comissão técnica as seguintes funcionalidades:
 
@@ -47,105 +44,237 @@ O **FutBoard** centraliza o planejamento, gerenciamento e análise dos treinamen
 - 📚 **Biblioteca de Atividades:** Cadastro e reutilização de atividades, comportamentos táticos e atributos técnicos.
 - 📊 **Dashboard Analítico:** Visualização de indicadores, gráficos e análises comparativas dos treinamentos.
 - 📄 **Relatórios:** Geração de relatórios individuais de sessões de treinamento em PDF.
-## Implantação da Aplicação
 
-O FutBoard está hospedado na plataforma **Render**, permitindo o acesso à aplicação web sem necessidade de instalação local.
+---
 
-**Ambiente publicado:** [FutBoard — Render](https://req-2026-2-t01-futboard-1.onrender.com/)
+## 📚 Documentação
 
-Atualmente, o processo de implantação utiliza a branch `staging` como referência para a versão disponibilizada no ambiente hospedado.
+A documentação de Engenharia de Requisitos do FutBoard está disponível no **GitHub Pages**, utilizando **MkDocs Material** para organização e publicação dos artefatos produzidos ao longo do projeto.
 
-O repositório adota duas branches principais no fluxo de integração:
+| Versão | Acesso |
+|---|---|
+| 📖 Documentação Atual (`main`) | [Acessar documentação](https://mdsreq-fga-unb.github.io/REQ-2026.2-T01-FutBoard/latest/) |
+| 📦 Entrega — Unidade 02 | [Acessar entrega](https://mdsreq-fga-unb.github.io/REQ-2026.2-T01-FutBoard/Entrega-Unidade-02/) |
+| 📦 Entrega — Unidade 01 | [Acessar entrega](https://mdsreq-fga-unb.github.io/REQ-2026.2-T01-FutBoard/Entrega-Unidade-01/) |
 
-- **`staging`:** ambiente de integração e validação das funcionalidades desenvolvidas.
-- **`main`:** branch principal do repositório, destinada à consolidação das entregas do projeto.
+A documentação contempla a visão do produto, elicitação e análise de requisitos, backlog, protótipos, critérios de aceitação, rastreabilidade, planejamento e evidências de validação com o cliente.
 
-O fluxo de implantação poderá ser atualizado conforme a evolução das práticas de integração e entrega contínua adotadas pela equipe.
+---
 
-A documentação de Engenharia de Requisitos é publicada separadamente no GitHub Pages, por meio do GitHub Actions.
+## 🛠️ Arquitetura e Stack Tecnológica
+
+O FutBoard utiliza uma **arquitetura cliente-servidor**, com frontend e backend desacoplados, comunicação por API REST e persistência em banco de dados relacional.
+
+| Camada | Tecnologias | Responsabilidade |
+|---|---|---|
+| **Frontend** | React 19, Vite 6, Tailwind CSS 3, Sass e Axios | Interface, navegação e visualização dos dados. |
+| **Backend** | Python 3.12, Django 5.2 e Django REST Framework | API REST, autenticação e regras de negócio. |
+| **Banco de Dados** | PostgreSQL 16 | Armazenamento dos usuários, ciclos e treinamentos. |
+| **Infraestrutura** | Docker, Docker Compose e Render | Ambiente de desenvolvimento e hospedagem. |
+| **Documentação** | MkDocs Material e GitHub Pages | Publicação dos artefatos de Engenharia de Requisitos. |
+| **CI/CD** | GitHub Actions | Testes automatizados e publicação da documentação. |
+
+A comunicação entre frontend e backend é realizada por requisições HTTP à API REST, com autenticação baseada em **JSON Web Tokens (JWT)**.
+
+---
+
+## 📂 Estrutura do Projeto
+
+O repositório está organizado em módulos para separar as responsabilidades da aplicação.
+
+```text
+REQ-2026.2-T01-FutBoard/
+│
+├── .github/
+│   └── workflows/
+│       ├── ci.yml                 # Integração contínua
+│       └── deploy.yml             # Publicação da documentação
+│
+├── backend/                        # API Django + DRF
+│   ├── apps/
+│   │   ├── ciclos/                # Macrociclos, mesociclos e microciclos
+│   │   ├── treinos/               # Sessões, atividades, dashboard e relatórios
+│   │   └── usuarios/              # Autenticação e controle de acesso
+│   ├── futboard_core/             # Configurações do Django
+│   ├── manage.py
+│   └── requirements.txt
+│
+├── frontend/                       # Aplicação React + Vite
+│   ├── src/
+│   │   ├── components/            # Componentes reutilizáveis
+│   │   ├── pages/                 # Páginas da aplicação
+│   │   └── services/              # Integração com a API
+│   └── package.json
+│
+├── docs/                           # Documentação de Requisitos
+├── .env.example                    # Modelo de variáveis de ambiente
+├── docker-compose.yml              # Orquestração dos serviços
+├── mkdocs.yml                      # Configuração do MkDocs
+└── README.md                       # Documentação principal
+```
+
+---
+
+## 🚀 Como Executar o Projeto Localmente
+
+O FutBoard utiliza **Docker Compose** para facilitar a configuração e execução do frontend, backend e banco de dados.
+
+### 1. Pré-requisitos
+
+Certifique-se de ter instalado:
+
+- [Git](https://git-scm.com/)
+- [Docker](https://www.docker.com/)
+- Docker Compose v2
+
+### 2. Clonar o repositório
+
+```bash
+git clone https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard.git
+
+cd REQ-2026.2-T01-FutBoard
+```
+
+### 3. Configurar as variáveis de ambiente
+
+Na raiz do projeto, crie o arquivo `.env` a partir do modelo disponível:
+
+**Linux/macOS:**
+
+```bash
+cp .env.example .env
+```
+
+**Windows (PowerShell):**
+
+```powershell
+Copy-Item .env.example .env
+```
+
+O arquivo `.env.example` contém as configurações padrão para desenvolvimento local.
+
+> **Importante:** Nunca versione o arquivo `.env` contendo credenciais ou informações sensíveis.
+
+### 4. Iniciar a aplicação
+
+Execute:
+
+```bash
+docker compose up -d --build
+```
+
+O Docker Compose inicializará automaticamente:
+
+1. **PostgreSQL:** banco de dados da aplicação.
+2. **Backend Django:** API REST e aplicação das migrações pendentes.
+3. **Frontend React:** interface web do FutBoard.
+
+### 5. Acessar os serviços
+
+Após a inicialização, os serviços estarão disponíveis nos seguintes endereços:
+
+| Serviço | Endereço |
+|---|---|
+| 🌐 Frontend | http://localhost:5173 |
+| ⚙️ API REST | http://localhost:8000/api/ |
+| 💚 Healthcheck | http://localhost:8000/api/health/ |
+| 🔐 Django Admin | http://localhost:8000/admin/ |
+| 🗄️ PostgreSQL | localhost:5432 |
+
+### 6. Criar um usuário administrador
+
+Para administrar contas no ambiente local, crie um superusuário:
+
+```bash
+docker compose exec backend python manage.py createsuperuser
+```
+
+Siga as instruções do terminal e utilize as credenciais criadas para acessar o Django Admin.
+
+O administrador poderá gerenciar as solicitações de acesso, incluindo aprovação, recusa e revogação de contas.
+
+> **Nota:** As credenciais da demonstração online não são criadas automaticamente no ambiente local.
+
+---
 
 ## 🔄 CI/CD
 
-O FutBoard utiliza práticas de **Integração Contínua (CI)** e **Entrega Contínua (CD)** para verificar a qualidade do código, integrar funcionalidades e disponibilizar a documentação e a aplicação web.
+O FutBoard utiliza **GitHub Actions** para integração contínua e publicação da documentação, além do **Render** para hospedagem da aplicação.
 
 ### Integração Contínua (CI)
 
-O projeto utiliza o **GitHub Actions** para executar verificações automatizadas por meio do workflow [`ci.yml`](.github/workflows/ci.yml).
+O workflow [`ci.yml`](.github/workflows/ci.yml) é executado em Pull Requests e pushes na `main`, realizando:
 
-A pipeline é acionada automaticamente na abertura ou atualização de Pull Requests e em pushes realizados na branch `main`.
-
-As verificações incluem:
-
-**Backend (Django + Django REST Framework):**
-- Verificação das configurações do Django (`manage.py check`).
-- Execução dos testes automatizados do backend.
-- Análise estática e verificação de formatação com Ruff, atualmente configuradas no workflow para o módulo `apps/ciclos`.
-
-**Frontend (React + Vite):**
-- Instalação das dependências com `npm ci`.
-- Análise estática do código utilizando ESLint.
-- Execução dos testes automatizados do frontend.
-- Geração do build de produção com Vite.
-
-Essas verificações auxiliam na identificação de erros e regressões durante o desenvolvimento e a integração das funcionalidades.
+- **Backend:** verificações do Django, testes automatizados e análise com Ruff (atualmente configurada para `apps/ciclos`).
+- **Frontend:** lint com ESLint, testes automatizados e build de produção com Vite.
 
 ### Entrega Contínua (CD)
 
-O projeto possui dois processos de publicação: a documentação de Engenharia de Requisitos e a aplicação web.
+- **Documentação:** publicada automaticamente no GitHub Pages pelo workflow [`deploy.yml`](.github/workflows/deploy.yml).
+- **Aplicação:** hospedada no Render, utilizando atualmente a branch `staging` como referência de implantação.
 
-**📚 Documentação — GitHub Pages**
-
-A documentação é publicada automaticamente pelo GitHub Actions, utilizando o workflow [`deploy.yml`](.github/workflows/deploy.yml).
-
-O processo utiliza **MkDocs Material** e **Mike** para gerar e gerenciar as versões da documentação.
-
-A publicação ocorre após pushes nas branches configuradas no workflow, incluindo `main`, `Entrega-Unidade-01` e `Entrega-Unidade-02`.
-
-🔗 [Acessar documentação do FutBoard](https://mdsreq-fga-unb.github.io/REQ-2026.2-T01-FutBoard/latest/)
-
-**🌐 Aplicação Web — Render**
-
-O FutBoard está implantado na plataforma **Render**, permitindo o acesso à aplicação pela internet, sem necessidade de instalação local.
-
-🔗 [Acessar aplicação FutBoard](https://req-2026-2-t01-futboard-1.onrender.com/)
-
-Atualmente, a implantação utiliza a branch `staging` como referência, conforme a configuração informada pela equipe.
-
-O processo poderá ser ajustado para utilizar a branch `main` como referência de publicação, após a definição do fluxo definitivo de entrega.
-
-A publicação da aplicação é realizada separadamente do workflow de documentação do GitHub Pages.
-
-### Fluxo de Desenvolvimento
-
-O desenvolvimento do FutBoard utiliza branches de funcionalidade, Pull Requests e revisões de código para organizar a integração das entregas.
-
-O fluxo adotado pela equipe é representado a seguir:
+O fluxo de desenvolvimento adotado pela equipe é:
 
 ```text
 Branch de funcionalidade
           ↓
-Desenvolvimento e testes
+Pull Request + CI
           ↓
-Pull Request para staging
+Revisão e integração na staging
           ↓
-CI: testes, lint e build
-          ↓
-Revisão e aprovação
-          ↓
-Merge na staging
-          ↓
-Integração e validação
+Validação das funcionalidades
           ↓
 Pull Request para main
           ↓
-CI e revisão
-          ↓
-Merge na main
-          ↓
-Publicação da documentação
-no GitHub Pages
+Consolidação da entrega
 ```
 
-A implantação da aplicação no Render utiliza atualmente a `staging` como referência, enquanto a `main` concentra as entregas consolidadas do projeto.
+A configuração de implantação da aplicação poderá ser ajustada para utilizar a `main` como referência, conforme a definição do fluxo definitivo de entrega.
 
-A separação entre integração, validação e consolidação permite organizar o desenvolvimento e reduzir o risco de incorporar alterações não verificadas à versão principal.
+---
+
+## 💻 Comandos Úteis
+
+Os principais comandos para desenvolvimento e manutenção local são:
+
+| Comando | Descrição |
+|---|---|
+| `docker compose up -d` | Inicia os serviços. |
+| `docker compose down` | Encerra os serviços. |
+| `docker compose ps` | Exibe o estado dos contêineres. |
+| `docker compose logs -f` | Acompanha os logs da aplicação. |
+| `docker compose exec backend python manage.py migrate` | Aplica as migrações do banco. |
+| `docker compose exec backend python manage.py test` | Executa os testes do backend. |
+| `docker compose exec backend python manage.py check` | Verifica as configurações do Django. |
+| `docker compose exec frontend npm test` | Executa os testes do frontend. |
+| `docker compose exec frontend npm run lint` | Executa a análise estática do frontend. |
+| `docker compose exec frontend npm run build` | Gera o build do frontend. |
+
+Para reconstruir as imagens após alterações nas dependências:
+
+```bash
+docker compose up -d --build
+```
+
+Para executar as verificações de qualidade do backend com Ruff:
+
+```bash
+docker compose exec backend ruff check .
+docker compose exec backend ruff format --check .
+```
+
+> **Atenção:** O comando `docker compose down -v` também remove os volumes associados ao projeto, podendo apagar os dados do banco de desenvolvimento.
+
+---
+
+## 👥 Equipe e Cliente
+
+O FutBoard foi desenvolvido por estudantes da **Universidade de Brasília (UnB/FCTE)**, no contexto da disciplina de Requisitos de Software — 2026.2, Turma 01.
+
+**Cliente:** Canaã Esporte Clube — Comissão Técnica Sub-17.
+
+As informações sobre a equipe de desenvolvimento, reuniões, entregas e validações estão disponíveis na [documentação oficial do projeto](https://mdsreq-fga-unb.github.io/REQ-2026.2-T01-FutBoard/latest/).
+
+---
+
+**FutBoard ⚽ — Planejamento, organização e análise de treinamentos em uma única plataforma.**
