@@ -25,6 +25,19 @@ Para conhecer o sistema, utilize as seguintes credenciais:
 
 > **Nota:** As credenciais são destinadas à demonstração das funcionalidades do FutBoard.
 
+## Sobre o Projeto
+
+O **FutBoard** é uma aplicação web desenvolvida para otimizar o planejamento, o gerenciamento e a análise dos treinamentos de equipes de futebol de base, tendo como público-alvo inicial a comissão técnica da categoria Sub-17 do **Canaã Esporte Clube**.
+
+O projeto surgiu da necessidade de substituir processos fragmentados de acompanhamento esportivo, anteriormente realizados por meio de planilhas e dashboards estáticos, por uma solução centralizada e estruturada que facilite a organização das informações e apoie a tomada de decisão da comissão técnica.
+
+A aplicação permite organizar o planejamento esportivo em **macrociclos, mesociclos, microciclos e sessões de treinamento**, além de cadastrar atividades, comportamentos táticos e atributos técnicos. O sistema também disponibiliza um **dashboard analítico**, com indicadores e visualizações gráficas dos treinamentos registrados, e permite a **geração de relatórios individuais em PDF**.
+
+Desenvolvido no contexto da disciplina de **Requisitos de Software da Universidade de Brasília (UnB/FCTE)**, no semestre 2026.2, o FutBoard foi construído a partir de práticas de Engenharia de Requisitos, incluindo elicitação, análise, modelagem, priorização, validação com o cliente e desenvolvimento iterativo.
+
+O **MVP (Produto Mínimo Viável)** encontra-se implementado e disponibilizado em ambiente web, permitindo que suas funcionalidades sejam acessadas e demonstradas sem necessidade de instalação local.
+
+
 ### Implantação da Aplicação
 
 O FutBoard está hospedado na plataforma **Render**, permitindo o acesso à aplicação web sem necessidade de instalação local.
