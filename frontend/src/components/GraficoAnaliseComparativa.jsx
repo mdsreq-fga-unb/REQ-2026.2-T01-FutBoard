@@ -1,46 +1,5 @@
 import React, { useState } from "react";
 
-const OPCOES_TIPOLOGIA = [
-  { valor: "", label: "Tipologia da Atividade" },
-  { valor: "Confrontos", label: "CF — Confrontos" },
-  { valor: "Jogo Condicionante", label: "JC — Jogo Condicionante" },
-  { valor: "Jogo de Posse", label: "JP — Jogo de Posse" },
-  { valor: "Rondo", label: "RD — Rondo" },
-  { valor: "Jogo Setorial", label: "JS — Jogo Setorial" },
-  { valor: "Situacional", label: "SIT — Situacional" },
-  { valor: "Dinâmica de Passe", label: "DP — Dinâmica de Passe" },
-  { valor: "Dinâmica de Finalização", label: "DF — Dinâmica de Finalização" },
-  { valor: "Dinâmica ProtDef", label: "DPD — Dinâmica ProtDef" },
-  { valor: "Coletivo Direcionado", label: "CD — Coletivo Direcionado" },
-  { valor: "Jogo de Bola Parada", label: "JBP — Jogo de Bola Parada" },
-];
-
-const OPCOES_DIMENSAO_ESPACO = [
-  { valor: "", label: "Dimensão do Espaço" },
-  { valor: "Pequeno", label: "Pequeno (≤ 100 m²)" },
-  { valor: "Médio", label: "Médio (101 a 200 m²)" },
-  { valor: "Grande", label: "Grande (> 200 m²)" },
-  { valor: "Não Definido", label: "Não Definido" },
-];
-
-const OPCOES_MOMENTO_JOGO = [
-  { valor: "", label: "Momento de Jogo" },
-  { valor: "Ataque", label: "Ataque" },
-  { valor: "Defesa", label: "Defesa" },
-  { valor: "Trans Of", label: "Transição Ofensiva (Trans Of)" },
-  { valor: "Trans Def", label: "Transição Defensiva (Trans Def)" },
-  { valor: "Bola Parada", label: "Bola Parada" },
-];
-
-const OPCOES_FASE_JOGO = [
-  { valor: "", label: "Fases de Jogo" },
-  { valor: "1ª Construção", label: "1ª Construção" },
-  { valor: "2ª Construção", label: "2ª Construção" },
-  { valor: "Criação", label: "Criação" },
-  { valor: "Finalização", label: "Finalização" },
-  { valor: "Bola Parada", label: "Bola Parada" },
-];
-
 const ABREVIACOES_MES = [
   "Jan",
   "Fev",
@@ -407,11 +366,43 @@ export default function GraficoAnaliseComparativa({
   filtros = {},
   onChangeFiltro = null,
   onLimparFiltros = null,
+  tipologiasDisponiveis = [],
+  dimensoesDisponiveis = [],
+  momentosDisponiveis = [],
+  fasesDisponiveis = [],
   principiosDisponiveis = [],
   carregando = false,
   unidadeTempo = "minutos",
 }) {
   const metrica = unidadeTempo === "percentual" ? "percentual" : "minutos";
+
+  const opcoesTipologia = [
+    { valor: "", label: "Tipologia da Atividade" },
+    ...tipologiasDisponiveis.map((item) =>
+      typeof item === "string" ? { valor: item, label: item } : item
+    ),
+  ];
+
+  const opcoesDimensaoEspaco = [
+    { valor: "", label: "Dimensão do Espaço" },
+    ...dimensoesDisponiveis.map((item) =>
+      typeof item === "string" ? { valor: item, label: item } : item
+    ),
+  ];
+
+  const opcoesMomentoJogo = [
+    { valor: "", label: "Momento de Jogo" },
+    ...momentosDisponiveis.map((item) =>
+      typeof item === "string" ? { valor: item, label: item } : item
+    ),
+  ];
+
+  const opcoesFaseJogo = [
+    { valor: "", label: "Fases de Jogo" },
+    ...fasesDisponiveis.map((item) =>
+      typeof item === "string" ? { valor: item, label: item } : item
+    ),
+  ];
 
   const comparativos = dadosComparativos?.comparativos || {
     microciclos: [],
@@ -473,7 +464,7 @@ export default function GraficoAnaliseComparativa({
             onChange={(e) => alterarCampoFiltro("tipologia", e.target.value)}
             className="w-full rounded-xl border border-[#E4DFD2] bg-[#F5F2EA]/40 px-3 py-2 text-xs font-medium text-[#10281E] focus:border-[#0E3A29] focus:outline-none"
           >
-            {OPCOES_TIPOLOGIA.map((opt) => (
+            {opcoesTipologia.map((opt) => (
               <option key={opt.valor} value={opt.valor}>
                 {opt.label}
               </option>
@@ -489,7 +480,7 @@ export default function GraficoAnaliseComparativa({
             }
             className="w-full rounded-xl border border-[#E4DFD2] bg-[#F5F2EA]/40 px-3 py-2 text-xs font-medium text-[#10281E] focus:border-[#0E3A29] focus:outline-none"
           >
-            {OPCOES_DIMENSAO_ESPACO.map((opt) => (
+            {opcoesDimensaoEspaco.map((opt) => (
               <option key={opt.valor} value={opt.valor}>
                 {opt.label}
               </option>
@@ -503,7 +494,7 @@ export default function GraficoAnaliseComparativa({
             onChange={(e) => alterarCampoFiltro("momento_jogo", e.target.value)}
             className="w-full rounded-xl border border-[#E4DFD2] bg-[#F5F2EA]/40 px-3 py-2 text-xs font-medium text-[#10281E] focus:border-[#0E3A29] focus:outline-none"
           >
-            {OPCOES_MOMENTO_JOGO.map((opt) => (
+            {opcoesMomentoJogo.map((opt) => (
               <option key={opt.valor} value={opt.valor}>
                 {opt.label}
               </option>
@@ -517,7 +508,7 @@ export default function GraficoAnaliseComparativa({
             onChange={(e) => alterarCampoFiltro("fase_jogo", e.target.value)}
             className="w-full rounded-xl border border-[#E4DFD2] bg-[#F5F2EA]/40 px-3 py-2 text-xs font-medium text-[#10281E] focus:border-[#0E3A29] focus:outline-none"
           >
-            {OPCOES_FASE_JOGO.map((opt) => (
+            {opcoesFaseJogo.map((opt) => (
               <option key={opt.valor} value={opt.valor}>
                 {opt.label}
               </option>

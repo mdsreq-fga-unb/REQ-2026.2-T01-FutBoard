@@ -685,6 +685,10 @@ export default function DashboardPage({ onSelectNav }) {
     fase_jogo: "",
     principio_tatico: "",
   });
+  const [tipologiasCatalogo, setTipologiasCatalogo] = useState([]);
+  const [dimensoesCatalogo, setDimensoesCatalogo] = useState([]);
+  const [momentosCatalogo, setMomentosCatalogo] = useState([]);
+  const [fasesCatalogo, setFasesCatalogo] = useState([]);
   const [principiosCatalogo, setPrincipiosCatalogo] = useState([]);
 
   const [carregando, setCarregando] = useState(false);
@@ -710,47 +714,121 @@ export default function DashboardPage({ onSelectNav }) {
   // É só estado de exibição: trocar não refaz a consulta nem limpa os filtros.
   const [unidadeTempo, setUnidadeTempo] = useState("minutos");
 
-  // Carrega opções de ciclos e princípios táticos para os filtros
-  useEffect(() => {
-    let montado = true;
-    const carregarCiclos = async () => {
-      try {
-        const [respMacro, respMeso, respMicro, respPrincipios] =
-          await Promise.all([
-            api.get("/ciclos/macrociclos/").catch(() => ({ data: [] })),
-            api.get("/ciclos/mesociclos/").catch(() => ({ data: [] })),
-            api.get("/ciclos/microciclos/").catch(() => ({ data: [] })),
-            api.get("/treinos/comportamentos/").catch(() => ({ data: [] })),
-          ]);
+  // Carrega opções de ciclos e filtros de conteúdo cadastrados no banco de dados
+  const carregarOpcoesFiltrosBanco = useCallback(async () => {
+    try {
+      const [
+        respMacro,
+        respMeso,
+        respMicro,
+        respPrincipios,
+        respAtvSessao,
+        respBiblioteca,
+      ] = await Promise.all([
+        api.get("/ciclos/macrociclos/").catch(() => ({ data: [] })),
+        api.get("/ciclos/mesociclos/").catch(() => ({ data: [] })),
+        api.get("/ciclos/microciclos/").catch(() => ({ data: [] })),
+        api.get("/treinos/comportamentos/").catch(() => ({ data: [] })),
+        api.get("/treinos/atividades-sessao/").catch(() => ({ data: [] })),
+        api.get("/treinos/biblioteca/").catch(() => ({ data: [] })),
+      ]);
 
-        if (montado) {
-          setMacrociclos(Array.isArray(respMacro.data) ? respMacro.data : []);
-          setMesociclos(Array.isArray(respMeso.data) ? respMeso.data : []);
-          setMicrociclos(Array.isArray(respMicro.data) ? respMicro.data : []);
+      setMacrociclos(Array.isArray(respMacro.data) ? respMacro.data : []);
+      setMesociclos(Array.isArray(respMeso.data) ? respMeso.data : []);
+      setMicrociclos(Array.isArray(respMicro.data) ? respMicro.data : []);
 
-          if (Array.isArray(respPrincipios.data)) {
-            const listaPrincipios = respPrincipios.data
-              .map((item) =>
-                typeof item === "string" ? item.trim() : (item?.nome || "").trim()
-              )
-              .filter(Boolean);
-            setPrincipiosCatalogo(
-              [...new Set(listaPrincipios)].sort((a, b) =>
-                a.localeCompare(b, "pt-BR")
-              )
-            );
-          }
-        }
-      } catch (err) {
-        console.warn("Não foi possível carregar os ciclos para filtros:", err);
+      const todasAtividadesBanco = [
+        ...(Array.isArray(respAtvSessao.data) ? respAtvSessao.data : []),
+        ...(Array.isArray(respBiblioteca.data) ? respBiblioteca.data : []),
+      ];
+
+      const setTipologias = new Map();
+      const setDimensoes = new Set();
+      const setMomentos = new Set();
+      const setFases = new Set();
+      const setPrincipios = new Set();
+
+      if (Array.isArray(respPrincipios.data)) {
+        respPrincipios.data.forEach((item) => {
+          const nome =
+            typeof item === "string" ? item.trim() : (item?.nome || "").trim();
+          if (nome) setPrincipios.add(nome);
+        });
       }
-    };
 
-    carregarCiclos();
-    return () => {
-      montado = false;
-    };
+      todasAtividadesBanco.forEach((atv) => {
+        if (!atv || typeof atv !== "object") return;
+
+        const tip = String(atv.tipologia || "").trim();
+        const sigla = String(atv.sigla_tipologia || "").trim();
+        if (tip && !setTipologias.has(tip)) {
+          setTipologias.set(tip, {
+            valor: tip,
+            label: sigla ? `${sigla} — ${tip}` : tip,
+          });
+        }
+
+        const { dimensao } = classificarDimensaoEspaco(atv);
+        const dimCadastrada = String(atv.dimensao_espaco || dimensao || "").trim();
+        if (dimCadastrada) {
+          setDimensoes.add(dimCadastrada);
+        }
+
+        if (Array.isArray(atv.momentos_jogo)) {
+          atv.momentos_jogo.forEach((m) => {
+            const texto = String(m || "").trim();
+            if (texto) {
+              setMomentos.add(MAPA_MOMENTOS_EXIBICAO[texto] || texto);
+            }
+          });
+        }
+
+        if (Array.isArray(atv.fases_jogo)) {
+          atv.fases_jogo.forEach((f) => {
+            const texto =
+              typeof f === "object" && f !== null
+                ? String(f.nome || f.fase_jogo || f.fase || "").trim()
+                : String(f || "").trim();
+            if (texto) setFases.add(texto);
+          });
+        }
+
+        if (Array.isArray(atv.comportamentos)) {
+          atv.comportamentos.forEach((c) => {
+            const texto =
+              typeof c === "object" && c !== null
+                ? String(c.nome || "").trim()
+                : String(c || "").trim();
+            if (texto) setPrincipios.add(texto);
+          });
+        }
+      });
+
+      setTipologiasCatalogo(
+        Array.from(setTipologias.values()).sort((a, b) =>
+          a.label.localeCompare(b.label, "pt-BR")
+        )
+      );
+      setDimensoesCatalogo(
+        Array.from(setDimensoes).sort((a, b) => a.localeCompare(b, "pt-BR"))
+      );
+      setMomentosCatalogo(
+        Array.from(setMomentos).sort((a, b) => a.localeCompare(b, "pt-BR"))
+      );
+      setFasesCatalogo(
+        Array.from(setFases).sort((a, b) => a.localeCompare(b, "pt-BR"))
+      );
+      setPrincipiosCatalogo(
+        Array.from(setPrincipios).sort((a, b) => a.localeCompare(b, "pt-BR"))
+      );
+    } catch (err) {
+      console.warn("Não foi possível carregar os filtros do banco:", err);
+    }
   }, []);
+
+  useEffect(() => {
+    carregarOpcoesFiltrosBanco();
+  }, [carregarOpcoesFiltrosBanco]);
 
   // Mesociclos filtrados pelo Macrociclo selecionado
   const mesociclosFiltrados = useMemo(() => {
@@ -1050,6 +1128,7 @@ export default function DashboardPage({ onSelectNav }) {
   }, [buscarAnaliseComparativa]);
 
   const atualizarTodosOsDados = () => {
+    carregarOpcoesFiltrosBanco();
     buscarIndicadores();
     buscarAtributosTecnicos();
     buscarAnaliseComparativa();
@@ -1561,6 +1640,10 @@ export default function DashboardPage({ onSelectNav }) {
               }}
               onChangeFiltro={alterarFiltroComparativo}
               onLimparFiltros={limparFiltrosComparativos}
+              tipologiasDisponiveis={tipologiasCatalogo}
+              dimensoesDisponiveis={dimensoesCatalogo}
+              momentosDisponiveis={momentosCatalogo}
+              fasesDisponiveis={fasesCatalogo}
               principiosDisponiveis={principiosCatalogo}
               carregando={carregandoComparativo}
               unidadeTempo={unidadeTempo}
