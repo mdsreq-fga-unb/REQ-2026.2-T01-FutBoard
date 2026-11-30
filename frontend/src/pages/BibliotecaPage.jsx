@@ -44,8 +44,8 @@ export default function BibliotecaPage({ onSelectNav }) {
           setAtividades(resposta.data);
         }
       } catch {
-        // Mantém a lista vazia caso a API não esteja ligada para testar o protótipo de estado vazio
         setAtividades([]);
+        dispararToast("Não foi possível carregar as atividades da biblioteca.");
       } finally {
         setCarregando(false);
       }
@@ -182,6 +182,10 @@ export default function BibliotecaPage({ onSelectNav }) {
         dadosErro?.tipo_ssp?.[0] ||
         dadosErro?.dimensao_espaco?.[0] ||
         dadosErro?.codigo?.[0] ||
+        dadosErro?.atributos_tecnicos?.[0] ||
+        dadosErro?.comportamentos?.[0] ||
+        dadosErro?.momentos_jogo?.[0] ||
+        dadosErro?.fases_jogo?.[0] ||
         dadosErro?.detail ||
         erro.message ||
         "Não foi possível salvar a atividade.";

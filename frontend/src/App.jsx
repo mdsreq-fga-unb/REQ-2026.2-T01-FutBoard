@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import AutenticacaoLayout from "./components/AutenticacaoLayout.jsx";
+import AtributosTecnicosPage from "./pages/AtributosTecnicosPage.jsx";
 import BibliotecaPage from "./pages/BibliotecaPage.jsx";
 import ComportamentosPage from "./pages/ComportamentosPage.jsx";
 import CriarContaPage from "./pages/CriarContaPage.jsx";
@@ -19,6 +20,7 @@ import {
 const paginasInternas = {
   dashboard: DashboardPage,
   comportamentos: ComportamentosPage,
+  "atributos-tecnicos": AtributosTecnicosPage,
   macrociclos: MacrociclosPage,
   mesociclos: MesociclosPage,
   microciclos: MicrociclosPage,
