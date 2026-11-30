@@ -3,6 +3,7 @@
 from django.urls import path
 
 from .views import (
+    AnaliseComparativaTreinoView,
     AtividadeBibliotecaDetailView,
     AtividadeBibliotecaListCreateView,
     AtividadeSessaoDetailView,
@@ -12,6 +13,9 @@ from .views import (
     ComportamentoTaticoListCreateView,
     IndicadoresTreinoView,
     InformacoesAtividadesTreinoView,
+    InformacoesAtributosTecnicosTreinoView,
+    InformacoesEspacoTreinoView,
+    RelatorioSessaoView,
     SessaoDetailView,
     SessaoListCreateView,
 )
@@ -28,6 +32,11 @@ urlpatterns = [
         "sessoes/<int:pk>/",
         SessaoDetailView.as_view(),
         name="sessao-detail",
+    ),
+    path(
+        "sessoes/<int:pk>/relatorio/",
+        RelatorioSessaoView.as_view(),
+        name="sessao-relatorio",
     ),
     path(
         "comportamentos/",
@@ -73,5 +82,20 @@ urlpatterns = [
         "atividades-treino/",
         InformacoesAtividadesTreinoView.as_view(),
         name="informacoes-atividades-treino",
+    ),
+    path(
+        "atributos-tecnicos-treino/",
+        InformacoesAtributosTecnicosTreinoView.as_view(),
+        name="informacoes-atributos-tecnicos-treino",
+    ),
+    path(
+        "analise-comparativa/",
+        AnaliseComparativaTreinoView.as_view(),
+        name="analise-comparativa-treino",
+    ),
+    path(
+        "espacos/",
+        InformacoesEspacoTreinoView.as_view(),
+        name="informacoes-espaco-treino",
     ),
 ]

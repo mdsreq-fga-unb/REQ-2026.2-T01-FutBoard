@@ -42,7 +42,7 @@ export default function ComportamentoModal({
     nomes.forEach((nome, indice) => {
       const nomeNormalizado = normalizarNome(nome);
       if (!nomeNormalizado) {
-        novosErros[indice] = "O nome do comportamento é obrigatório.";
+        novosErros[indice] = "O nome do princípio tático é obrigatório.";
         return;
       }
       const chave = nomeNormalizado
@@ -99,8 +99,8 @@ export default function ComportamentoModal({
               className="font-display text-xl font-bold text-[#10281E]"
             >
               {isEditing
-                ? "Editar comportamento tático"
-                : "Novos comportamentos táticos"}
+                ? "Editar princípio tático"
+                : "Novos princípios táticos"}
             </h2>
           </div>
 
@@ -209,7 +209,7 @@ export default function ComportamentoModal({
                 type="button"
                 onClick={adicionarCampo}
                 className="inline-flex items-center gap-1.5 rounded-full border border-[#E4DFD2] bg-white px-3.5 py-1.5 text-xs font-medium text-[#10281E] transition hover:border-[#0E3A29] hover:bg-[#F5F2EA]"
-                aria-label="Adicionar outro comportamento"
+                aria-label="Adicionar outro princípio tático"
               >
                 <svg
                   className="h-3.5 w-3.5 text-[#0E3A29]"
@@ -246,8 +246,8 @@ export default function ComportamentoModal({
                 {isEditing
                   ? "Salvar alterações"
                   : nomes.length > 1
-                    ? "Criar comportamentos"
-                    : "Criar comportamento"}
+                    ? "Criar princípios táticos"
+                    : "Criar princípio tático"}
               </span>
             </button>
           </div>

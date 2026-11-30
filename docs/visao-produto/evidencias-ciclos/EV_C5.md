@@ -1,0 +1,96 @@
+# Evidências — Iteração 11
+**Período:** 16/11/2026 a 23/11/2026 <br>
+**Histórias trabalhadas:** [US37](../Requisitos-de-Software.md#rf37), [US39](../Requisitos-de-Software.md#rf39), [US40](../Requisitos-de-Software.md#rf40), [US36](../Requisitos-de-Software.md#rf36)
+
+---
+
+## Engenharia de Requisitos { #eng-requisitos }
+
+### Gravações e Atas
+
+| Evidência | Descrição |
+| :--- | :--- |
+| — | Iteração em andamento (16/11 a 23/11): os protótipos das **US36, US37, US39 e US40** ainda não foram apresentados ao cliente. |
+
+### Protótipos
+
+=== "Baixa Fidelidade"
+
+    === "US37"
+        ![Gráfico de tempo por fase do jogo](../../assets/evidencias/US38_consulta_fase_jogo.png)
+        *Figura 1: Gráfico de tempo por fase do jogo.*
+
+    === "US39"
+        ![Gráfico de tempo por atributo técnico](../../assets/evidencias/US40_consulta_atributo_tecnico.png)
+        *Figura 1: Gráfico de tempo por atributo técnico.*
+
+    === "US40"
+        ![Gráficos comparativos por microciclo, mesociclo, mês e sessão](../../assets/evidencias/US41_analise_comparativa.png)
+        *Figura 1: Gráficos comparativos por microciclo, mesociclo, mês e sessão.*
+
+    === "US36"
+        ![Gráfico de tempo por momento do jogo](../../assets/evidencias/US37_consulta_momento_jogo.png)
+        *Figura 1: Gráfico de tempo por momento do jogo.*
+
+### Registro de Decisões e Matriz de Impacto { #registro-de-decisoes }
+
+Nenhuma decisão registrada nesta iteração até 16/11/2026. A [D10](EV_C4.md#registro-de-decisoes), da Iteração 10, também afeta a US36 e a US37.
+
+---
+
+## Definition of Done { #dod }
+
+### Checklist por História — Iteração 11
+
+=== "US37"
+
+    | Critério do DoD | Evidência | Status |
+    | :--- | :--- | :---: |
+    | Os critérios de aceitação foram atendidos? | [Issue US37](insira o link aqui) | [] |
+    | O código foi integrado na branch main e revisado? | [PR #89](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/89), integrado na `staging` (pendente integração na `main`). | [] |
+    | Os workflows de CI/CD do projeto foram executados com sucesso? | Faltam resultados do workflow pois nao tem ci cd nas us37 ([deploy.yml](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/blob/main/.github/workflows/deploy.yml)); não há workflow de CI para o código na `main`. | [] |
+    | Os testes relacionados foram executados com sucesso? | Testes unitários do backend em [`Resultados Testes Unitários`](insira o link aqui). | [] |
+    | Os Requisitos Não Funcionais (RNFs) vinculados foram verificados? | RNF verificado em [`Evidencia RNF02`](insira o link aqui) | [] |
+    | A verificação integrada dos fluxos foi realizada com sucesso? | Pendente: verificação ainda não registrada. | [] |
+    | A documentação e evidências da entrega estão atualizadas? | Esta página de evidências, atualizada em 29/11/2026. | [x] |
+    | A funcionalidade da User Story desenvolvida foi validada pelo cliente? | Pendente: protótipo e funcionalidade ainda não apresentados ao cliente. | [] |
+
+=== "US39"
+
+    | Critério do DoD | Evidência | Status |
+    | :--- | :--- | :---: |
+    | Os critérios de aceitação foram atendidos? | [Issue US39](insira o link aqui) | [] |
+    | O código foi integrado na branch main e revisado? | [PR](insira o link aqui), pendente integração na `staging` e na `main`. | [] |
+    | Os workflows de CI/CD do projeto foram executados com sucesso? | Faltam resultados do workflow pois nao tem ci cd nas us39 ([deploy.yml](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/blob/main/.github/workflows/deploy.yml)); não há workflow de CI para o código na `main`. | [] |
+    | Os testes relacionados foram executados com sucesso? | Testes unitários do backend em [`Resultados Testes Unitários`](insira o link aqui). | [] |
+    | Os Requisitos Não Funcionais (RNFs) vinculados foram verificados? | RNF verificado em [`Evidencia RNF02`](insira o link aqui) | [] |
+    | A verificação integrada dos fluxos foi realizada com sucesso? | Pendente: verificação ainda não registrada. | [] |
+    | A documentação e evidências da entrega estão atualizadas? | Esta página de evidências, atualizada em 29/11/2026. | [x] |
+    | A funcionalidade da User Story desenvolvida foi validada pelo cliente? | Pendente: protótipo e funcionalidade ainda não apresentados ao cliente. | [] |
+
+=== "US40"
+
+    | Critério do DoD | Evidência | Status |
+    | :--- | :--- | :---: |
+    | Os critérios de aceitação foram atendidos? | [Issue US40](insira o link aqui) | [] |
+    | O código foi integrado na branch main e revisado? | [PR](insira o link aqui), pendente integração na `staging` e na `main`. | [] |
+    | Os workflows de CI/CD do projeto foram executados com sucesso? | Faltam resultados do workflow pois nao tem ci cd nas us40 ([deploy.yml](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/blob/main/.github/workflows/deploy.yml)); não há workflow de CI para o código na `main`. | [] |
+    | Os testes relacionados foram executados com sucesso? | Testes unitários do backend em [`Resultados Testes Unitários`](insira o link aqui). | [] |
+    | Os Requisitos Não Funcionais (RNFs) vinculados foram verificados? | RNF verificado em [`Evidencia RNF02`](insira o link aqui) | [] |
+    | A verificação integrada dos fluxos foi realizada com sucesso? | Pendente: verificação ainda não registrada. | [] |
+    | A documentação e evidências da entrega estão atualizadas? | Esta página de evidências, atualizada em 29/11/2026. | [x] |
+    | A funcionalidade da User Story desenvolvida foi validada pelo cliente? | Pendente: protótipo e funcionalidade ainda não apresentados ao cliente. | [] |
+
+=== "US36"
+
+    | Critério do DoD | Evidência | Status |
+    | :--- | :--- | :---: |
+    | Os critérios de aceitação foram atendidos? | [Issue US36](insira o link aqui) | [] |
+    | O código foi integrado na branch main e revisado? | [PR #85](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/85), integrado na `staging` (pendente integração na `main`). | [] |
+    | Os workflows de CI/CD do projeto foram executados com sucesso? | Faltam resultados do workflow pois nao tem ci cd nas us36 ([deploy.yml](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/blob/main/.github/workflows/deploy.yml)); não há workflow de CI para o código na `main`. | [] |
+    | Os testes relacionados foram executados com sucesso? | Testes unitários do backend em [`Resultados Testes Unitários`](insira o link aqui). | [] |
+    | Os Requisitos Não Funcionais (RNFs) vinculados foram verificados? | RNF verificado em [`Evidencia RNF02`](insira o link aqui) | [] |
+    | A verificação integrada dos fluxos foi realizada com sucesso? | Pendente: verificação ainda não registrada. | [] |
+    | A documentação e evidências da entrega estão atualizadas? | Esta página de evidências, atualizada em 29/11/2026. | [x] |
+    | A funcionalidade da User Story desenvolvida foi validada pelo cliente? | Pendente: protótipo e funcionalidade ainda não apresentados ao cliente. | [] |
+
