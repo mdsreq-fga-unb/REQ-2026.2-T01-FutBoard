@@ -1033,6 +1033,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#915-matriz-de-resolucao-de-divergencias-de-representacao-prototipo-requisitos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1.5 Matriz de Resolução de Divergências de Representação (Protótipo × Requisitos)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1445,6 +1456,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#915-matriz-de-resolucao-de-divergencias-de-representacao-prototipo-requisitos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1.5 Matriz de Resolução de Divergências de Representação (Protótipo × Requisitos)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1535,8 +1557,8 @@
 <td style="text-align: center;"><strong>Iteração 8</strong></td>
 <td style="text-align: left;"><code>US16, US17, US19, US20</code></td>
 <td style="text-align: left;">Protótipos enviados em <strong>31/10</strong> e retorno efetivo do cliente em <strong>03/11</strong> (<code>whatsapp-0311-validacao-iteracao-8.png</code> em <a href="../evidencias-ciclos/EV_C2/#eng-requisitos">EV_C2</a>).</td>
-<td style="text-align: left;"><strong>D06</strong> (tempo da sessão passa a ser calculado pela soma líquida das atividades, sem campo manual na sessão) e <strong>D07</strong> (tempo da atividade informado ao adicioná-la à sessão, e não na biblioteca).</td>
-<td style="text-align: left;"><strong>Atendido após retorno de 03/11</strong></td>
+<td style="text-align: left;"><strong>D06</strong> (tempo da sessão passa a ser calculado pela soma líquida das atividades, sem campo manual na sessão) e <strong>D07</strong> (tempo da atividade informado ao adicioná-la à sessão, e não na biblioteca). Divergência residual de campos no wireframe inicial da <code>US16</code> (campo manual de duração e vínculo de ciclo) esclarecida em <strong>EXC-02</strong> e alinhada à <strong><a href="../Requisitos-de-Software/#rn04">RN04</a></strong>.</td>
+<td style="text-align: left;"><strong>Atendido com ressalva de representação (<code>EXC-02</code>)</strong></td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>Iteração 8</strong></td>
@@ -1593,10 +1615,10 @@
 </tr>
 <tr>
 <td style="text-align: center;"><strong>EXC-02</strong></td>
-<td style="text-align: left;"><strong>Iterações 7 e 8</strong><br><a href="../Requisitos-de-Software/#rf01">US01</a>, <a href="../Requisitos-de-Software/#rf02">US02</a>, <a href="../Requisitos-de-Software/#rf04">US04</a>, <a href="../Requisitos-de-Software/#rf07">US07</a>, <a href="../Requisitos-de-Software/#rf10">US10</a></td>
-<td style="text-align: left;">Divergências pontuais nos wireframes de baixa fidelidade apontadas nos confrontos de 16/11 (<code>D03</code> e <code>D04</code>: ausência de frames estáticos para alertas de erro, rótulo <code>"Selecione um macrociclo"</code> na <code>US07</code> e título <code>"Criar Comportamentos"</code> na <code>US10</code>).</td>
-<td style="text-align: left;">Os critérios de aceitação, a <strong><a href="../Requisitos-de-Software/#rn04">RN04</a></strong> e a decisão <strong>D04</strong> já especificavam o vínculo correto (<code>mesociclo</code> na <code>US07</code>), os alertas obrigatórios e o termo <em>"princípio tático"</em>, permitindo a construção sem reproduzir os erros de rótulo do wireframe.</td>
-<td style="text-align: left;">Código implementado seguindo as regras declaradas e a decisão D04 (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/22">PR #22</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/25">PR #25</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/49">PR #49</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/51">PR #51</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/82">PR #82</a>), com validação direta no software executável. (<strong>Acompanhada no DoD</strong>)</td>
+<td style="text-align: left;"><strong>Iterações 7 e 8</strong><br><a href="../Requisitos-de-Software/#rf01">US01</a>, <a href="../Requisitos-de-Software/#rf02">US02</a>, <a href="../Requisitos-de-Software/#rf04">US04</a>, <a href="../Requisitos-de-Software/#rf07">US07</a>, <a href="../Requisitos-de-Software/#rf10">US10</a>, <a href="../Requisitos-de-Software/#rf16">US16</a></td>
+<td style="text-align: left;">Divergências pontuais nos wireframes de baixa fidelidade apontadas nos confrontos de 16/11 (<code>D03</code>, <code>D04</code>, <code>D06</code>: ausência de frames estáticos para alertas de erro, rótulo <code>"Selecione um macrociclo"</code> na <code>US07</code>, título <code>"Criar Comportamentos"</code> na <code>US10</code>, e presença de campo manual de tempo e ambiguidade no microciclo na <code>US16</code>).</td>
+<td style="text-align: left;">Os critérios de aceitação, as regras estruturais (<strong><a href="../Requisitos-de-Software/#rn03">RN03</a></strong>, <strong><a href="../Requisitos-de-Software/#rn04">RN04</a></strong>) e as decisões <strong>D04</strong> e <strong>D06</strong> já especificavam o vínculo correto (<code>mesociclo</code> na <code>US07</code>, <code>microciclo</code> obrigatório na <code>US16</code>), o cálculo dinâmico da duração da sessão (sem input manual), os alertas obrigatórios e o termo <em>"princípio tático"</em>, permitindo a construção sem reproduzir os desvios visuais do wireframe inicial.</td>
+<td style="text-align: left;">Código implementado seguindo estritamente as regras declaradas e as decisões D04/D06 (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/22">PR #22</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/25">PR #25</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/49">PR #49</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/51">PR #51</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/54">PR #54</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/82">PR #82</a>), com validação direta no software executável. (<strong>Acompanhada no DoD</strong>)</td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>EXC-03</strong></td>
@@ -1618,6 +1640,49 @@
 <td style="text-align: left;">Validação prévia do protótipo com o cliente (protótipos de baixa fidelidade elaborados em <a href="../evidencias-ciclos/EV_C5/">EV_C5</a>, ainda não validados pelo técnico antes da codificação).</td>
 <td style="text-align: left;">Os gráficos de Momento do Jogo (<code>US36</code>) e Fase do Jogo (<code>US37</code>) seguem exatamente o mesmo padrão visual, filtros de periodização e regra <code>D10</code> dos demais gráficos do dashboard (<code>US35</code>).</td>
 <td style="text-align: left;">Construção antecipada e integrada na <code>staging</code> (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/85">PR #85</a> e <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/89">PR #89</a>) com testes de back-end e front-end para permitir a homologação integrada do dashboard com o cliente. (<strong>Em acompanhamento</strong>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="915-matriz-de-resolucao-de-divergencias-de-representacao-prototipo-requisitos">9.1.5 Matriz de Resolução de Divergências de Representação (Protótipo × Requisitos)</h3>
+<p>A tabela abaixo sintetiza o tratamento das divergências de representação levantadas nos confrontos entre os wireframes iniciais de baixa fidelidade e os requisitos de software, explicitando qual versão orientou a construção e validação do sistema:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">História</th>
+<th style="text-align: left;">Divergência Identificada no Protótipo Inicial</th>
+<th style="text-align: left;">Decisão / Regra Vigente que Prevaleceu</th>
+<th style="text-align: left;">Comportamento Implementado e Validado</th>
+<th style="text-align: left;">Versão de Referência</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><a href="../Requisitos-de-Software/#rf07">US07</a></strong></td>
+<td style="text-align: left;">O wireframe inicial (<code>US07_novo_microciclo.jpeg</code>) exibia o rótulo incorreto <code>"Selecione um macrociclo"</code> no campo de vínculo superior.</td>
+<td style="text-align: left;"><strong><a href="../Requisitos-de-Software/#rn04">RN04</a></strong> (Hierarquia estrita: Macrociclo $\rightarrow$ Mesociclo $\rightarrow$ Microciclo $\rightarrow$ Sessão).</td>
+<td style="text-align: left;">O formulário e a API exigem estritamente a seleção de um <strong>mesociclo</strong> pertencente ao macrociclo ativo (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/25">PR #25</a>).</td>
+<td style="text-align: left;">Regra RN04 e software executável (modal <code>MicrocicloModal.jsx</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><a href="../Requisitos-de-Software/#rf10">US10</a></strong></td>
+<td style="text-align: left;">O wireframe inicial (<code>US10_cadastrar_comportamento.jpeg</code>) exibia o título antigo <code>"Criar Comportamentos"</code>.</td>
+<td style="text-align: left;"><strong>Decisão D04</strong> (03/10/2026) e <strong><a href="../Requisitos-de-Software/#rf10">RF10</a></strong>: padronização técnica do termo para <em>"princípio tático"</em>.</td>
+<td style="text-align: left;">O título da modal, os critérios de aceitação, o catálogo e a interface adotam uniformemente <em>"princípio tático"</em> (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/49">PR #49</a>).</td>
+<td style="text-align: left;">Decisão D04 e software executável (modal <code>ComportamentoModal.jsx</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><a href="../Requisitos-de-Software/#rf16">US16</a></strong></td>
+<td style="text-align: left;">Versões preliminares do wireframe continham campo de entrada manual de duração da sessão (<em>"Tempo de treino"</em>) e representação ambígua de ciclos.</td>
+<td style="text-align: left;"><strong>Decisões D06 e D07</strong> (03/11/2026), <strong><a href="../Requisitos-de-Software/#rn03">RN03</a></strong> e <strong><a href="../Requisitos-de-Software/#rn04">RN04</a></strong>: duração calculada dinamicamente pelo somatório das ordens de atividades; microciclo obrigatório.</td>
+<td style="text-align: left;">O formulário de sessão solicita apenas número sequencial/identificador, data e seleção obrigatória do microciclo; o tempo total da sessão é calculado e exibido em tempo real com base nas atividades adicionadas (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/54">PR #54</a>).</td>
+<td style="text-align: left;">Decisão D06, RN03/RN04 e software executável (modal <code>SessaoModal.jsx</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Alertas e Estados Vazios</strong></td>
+<td style="text-align: left;">Protótipos estáticos representavam formulários preenchidos, sem telas dedicadas para cada mensagem de erro/validação ou lista sem itens.</td>
+<td style="text-align: left;"><strong><a href="../Requisitos-de-Software/#rn07">RN07</a></strong>, <strong>Decisão D03</strong> e Critérios de Aceitação de cada história.</td>
+<td style="text-align: left;">Estados vazios foram padronizados com mensagens orientadoras (ex.: <em>"Nenhum ciclo cadastrado"</em> / <code>0 min</code>) e validações exibidas inline via <em>toast notifications</em> ou <em>feedback</em> visual no formulário, dispensando frames estáticos adicionais no Figma.</td>
+<td style="text-align: left;">Critérios de aceitação e software executável.</td>
 </tr>
 </tbody>
 </table>
