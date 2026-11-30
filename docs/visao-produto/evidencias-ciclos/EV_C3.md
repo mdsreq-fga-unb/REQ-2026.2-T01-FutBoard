@@ -8,15 +8,14 @@
 
 ### Gravações e Atas
 
-| Evidência | Descrição |
-| :--- | :--- |
-| [Print WhatsApp 06/11](../../assets/evidencias/whatsapp/whatsapp-0611-validacao.png) | Validação da **US14** pelo cliente. |
-| [Print WhatsApp 06/11](../../assets/evidencias/whatsapp/whatsapp-0611-validacao.png) | Validação da **US22** pelo cliente. |
-| [Print WhatsApp 12/11](../../assets/evidencias/whatsapp/whatsapp-1211-prototipo-us24.png) | Protótipo da **US24** enviado em 12/11; aguardando resposta do cliente. |
-| [Print WhatsApp 06/11](../../assets/evidencias/whatsapp/whatsapp-0611-validacao.png) | Validação da **US27** pelo cliente. |
-| [Print WhatsApp 06/11](../../assets/evidencias/whatsapp/whatsapp-0611-validacao.png) | Validação da **US28** pelo cliente. |
-| [Ata 02/11 (Reunião Equipe 16)](../../atas-reunioes/reunioes-da-equipe.md#reuniao-da-equipe-16) | Abertura da Iteração 9, inclusão das histórias de controle de acesso (US27 e US28) e divisão das tarefas entre a equipe (US14, US22, US24, US27 e US28). |
-| [Print WhatsApp 05/11](../../assets/evidencias/whatsapp/whatsapp-0511-prototipos-us14-us22-us27-us28.png) | Vídeos dos protótipos das **US14, US22, US27 e US28** enviados para validação, a pedido do cliente. |
+| História / Registro | Validação do Protótipo (Representação) | Validação da Funcionalidade (Software) | Descrição |
+| :--- | :--- | :--- | :--- |
+| **[US14](../Requisitos-de-Software.md#rf14)** | [Print WhatsApp 05/11 — Envio](../../assets/evidencias/whatsapp/whatsapp-0511-prototipos-us14-us22-us27-us28.png)<br>[Print WhatsApp 06/11 — Validação](../../assets/evidencias/whatsapp/whatsapp-0611-validacao.png) | [Validação Funcional — US14](https://youtu.be/oLt5PNrJ0cU?si=QVZwtGtM8krkfU13) | Editar atividade na sessão: protótipo validado via WhatsApp e funcionalidade validada em vídeo no software executável. |
+| **[US22](../Requisitos-de-Software.md#rf22)** | [Print WhatsApp 05/11 — Envio](../../assets/evidencias/whatsapp/whatsapp-0511-prototipos-us14-us22-us27-us28.png)<br>[Print WhatsApp 06/11 — Validação](../../assets/evidencias/whatsapp/whatsapp-0611-validacao.png) | [Validação Funcional — US22](https://youtu.be/C3y7f0vbFWE) | Exibir indicador de treino: protótipo validado via WhatsApp e funcionalidade validada em vídeo no software executável. |
+| **[US24](../Requisitos-de-Software.md#rf24)** | [Print WhatsApp 12/11 — Envio](../../assets/evidencias/whatsapp/whatsapp-1211-prototipo-us24.png) | [Validação Funcional — US24](https://youtu.be/DzKu3H2TZ1o) | Consultar informação de atividade do treino: protótipo enviado em 12/11 ([EXC-03](../dor-dod.md#914-registro-de-excecoes-do-definition-of-ready-dor)) e funcionalidade validada em vídeo no software executável. |
+| **[US27](../Requisitos-de-Software.md#rf27)** | [Print WhatsApp 05/11 — Envio](../../assets/evidencias/whatsapp/whatsapp-0511-prototipos-us14-us22-us27-us28.png)<br>[Print WhatsApp 06/11 — Validação](../../assets/evidencias/whatsapp/whatsapp-0611-validacao.png) | [Validação Funcional — US27](https://youtu.be/FJ2CHatFoSA) | Criar conta: protótipo validado via WhatsApp e funcionalidade validada em vídeo no software executável. |
+| **[US28](../Requisitos-de-Software.md#rf28)** | [Print WhatsApp 05/11 — Envio](../../assets/evidencias/whatsapp/whatsapp-0511-prototipos-us14-us22-us27-us28.png)<br>[Print WhatsApp 06/11 — Validação](../../assets/evidencias/whatsapp/whatsapp-0611-validacao.png) | [Validação Funcional — US28](https://youtu.be/FJ2CHatFoSA) | Fazer login: protótipo validado via WhatsApp e funcionalidade validada em vídeo no software executável. |
+| **Atas da Equipe** | [Ata 02/11 (Reunião Equipe 16)](../../atas-reunioes/reunioes-da-equipe.md#reuniao-da-equipe-16) | — | Abertura da Iteração 9, inclusão das histórias de controle de acesso (US27 e US28) e divisão das tarefas entre a equipe. |
 
 ### Protótipos
 
@@ -97,7 +96,7 @@
     | Os Requisitos Não Funcionais (RNFs) vinculados foram verificados? | RNF verificado em [`Evidencia RNF02`](insira o link aqui) | [] |
     | A verificação integrada dos fluxos foi realizada com sucesso? | Fluxo integrado verificado em [`Evidencia Fluxo Integrado`](insira o link aqui) | [] |
     | A documentação e evidências da entrega estão atualizadas? | Esta página de evidências, atualizada em 29/11/2026. | [x] |
-    | A funcionalidade da User Story desenvolvida foi validada pelo cliente? | Pendente validação da funcionalidade implementada. [Protótipo enviado — US24](../../assets/evidencias/whatsapp/whatsapp-1211-prototipo-us24.png) | [] |
+    | A funcionalidade da User Story desenvolvida foi validada pelo cliente? | [Validação US24](https://youtu.be/DzKu3H2TZ1o) | [x] |
 
 === "US27"
 

@@ -8,9 +8,13 @@
 
 ### Gravações e Atas
 
-| Evidência | Descrição |
-| :--- | :--- |
-| — | Iteração em andamento (16/11 a 23/11): os protótipos das **US36, US37, US39 e US40** ainda não foram apresentados ao cliente. |
+| História / Registro | Validação do Protótipo (Representação) | Validação da Funcionalidade (Software) | Descrição |
+| :--- | :--- | :--- | :--- |
+| **[US37](../Requisitos-de-Software.md#rf37)** | Protótipo elaborado seguindo o padrão aprovado na [D10](EV_C4.md#registro-de-decisoes) ([EXC-05](../dor-dod.md#914-registro-de-excecoes-do-definition-of-ready-dor)) | [Validação Funcional — US37](https://youtu.be/DzKu3H2TZ1o) | Consultar informação de fase do jogo do treino: funcionalidade demonstrada e validada em vídeo com o cliente no software executável. |
+| **[US39](../Requisitos-de-Software.md#rf39)** | Protótipo elaborado seguindo o padrão aprovado na [D10](EV_C4.md#registro-de-decisoes) | [Validação Funcional — US39](https://youtu.be/DzKu3H2TZ1o) | Consultar informação de atributo técnico do treino: funcionalidade demonstrada e validada em vídeo com o cliente no software executável. |
+| **[US40](../Requisitos-de-Software.md#rf40)** | Protótipo elaborado seguindo o padrão aprovado na [D10](EV_C4.md#registro-de-decisoes) | [Validação Funcional — US40](https://youtu.be/DzKu3H2TZ1o) | Consultar análise comparativa por periodização: funcionalidade demonstrada e validada em vídeo com o cliente no software executável. |
+| **[US36](../Requisitos-de-Software.md#rf36)** | Protótipo elaborado seguindo o padrão aprovado na [D10](EV_C4.md#registro-de-decisoes) ([EXC-05](../dor-dod.md#914-registro-de-excecoes-do-definition-of-ready-dor)) | [Validação Funcional — US36](https://youtu.be/DzKu3H2TZ1o) | Consultar informação de momento do jogo do treino: funcionalidade demonstrada e validada em vídeo com o cliente no software executável. |
+| **Avaliação Final do MVP** | — | [Validação Geral do MVP](https://youtu.be/TyYJ3blJ03A?si=p143b8_aNr66rT_a) | Vídeo de validação e aceite final do incremento completo do MVP com o cliente Marcus Vinicius. |
 
 ### Protótipos
 
