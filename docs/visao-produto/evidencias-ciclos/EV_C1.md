@@ -168,3 +168,12 @@
     | A documentação e evidências da entrega estão atualizadas? | Esta página de evidências, atualizada em 29/11/2026. | [x] |
     | A funcionalidade da User Story desenvolvida foi validada pelo cliente? | [Validação US08](https://youtu.be/Iq24Y1mtWh4) | [x] |
 
+---
+
+<div class="admonition info">
+<p class="admonition-title">US disponíveis ao final da Iteração 7 (19/10/2026 a 26/10/2026)</p>
+<ul>
+<li>Nenhuma US completa (backend e frontend integrados) foi disponibilizada neste período.</li>
+</ul>
+</div>
+

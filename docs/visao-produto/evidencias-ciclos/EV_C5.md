@@ -98,3 +98,32 @@ Nenhuma decisão registrada nesta iteração até 16/11/2026. A [D10](EV_C4.md#r
     | A documentação e evidências da entrega estão atualizadas? | Esta página de evidências, atualizada em 29/11/2026. | [x] |
     | A funcionalidade da User Story desenvolvida foi validada pelo cliente? | [Validação US36](https://youtu.be/DzKu3H2TZ1o) | [x] |
 
+---
+
+<div class="admonition info">
+<p class="admonition-title">US disponíveis ao final da Iteração 11 (16/11/2026 a 23/11/2026) e Pós-Iteração 11 (26/11/2026 a 30/11/2026)</p>
+<p><strong>Iteração 11 (16/11/2026 a 23/11/2026)</strong></p>
+<ul>
+<li><strong>US13</strong> — Cadastrar atividade na sessão</li>
+<li><strong>US14</strong> — Editar atividade na sessão</li>
+<li><strong>US20</strong> — Editar atividade na biblioteca</li>
+<li><strong>US22</strong> — Exibir indicador de treino</li>
+<li><strong>US23</strong> — Reutilizar atividade cadastrada</li>
+<li><strong>US24</strong> — Consultar informação de atividade do treino</li>
+</ul>
+<p><strong>Pós-Iteração 11 (26/11/2026 a 30/11/2026)</strong></p>
+<ul>
+<li><strong>US25</strong> — Gerar relatório de treino</li>
+<li><strong>US26</strong> — Alternar unidade de tempo</li>
+<li><strong>US27</strong> — Criar conta</li>
+<li><strong>US28</strong> — Fazer login</li>
+<li><strong>US32</strong> — Registrar atributo técnico da atividade</li>
+<li><strong>US35</strong> — Consultar informação de espaço do treino</li>
+<li><strong>US36</strong> — Consultar informação de momento do jogo do treino</li>
+<li><strong>US37</strong> — Consultar informação de fase do jogo do treino</li>
+<li><strong>US38</strong> — Consultar informação de comportamento do treino</li>
+<li><strong>US39</strong> — Consultar informação de atributo técnico do treino</li>
+<li><strong>US40</strong> — Consultar análise comparativa por periodização</li>
+</ul>
+</div>
+

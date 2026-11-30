@@ -124,3 +124,15 @@
     | A documentação e evidências da entrega estão atualizadas? | Esta página de evidências, atualizada em 29/11/2026. | [x] |
     | A funcionalidade da User Story desenvolvida foi validada pelo cliente? | [Validação US28](https://youtu.be/FJ2CHatFoSA) | [x] |
 
+---
+
+<div class="admonition info">
+<p class="admonition-title">US disponíveis ao final da Iteração 9 (02/11/2026 a 09/11/2026)</p>
+<ul>
+<li><strong>US07</strong> — Cadastrar microciclo</li>
+<li><strong>US08</strong> — Editar microciclo</li>
+<li><strong>US16</strong> — Cadastrar sessão</li>
+<li><strong>US17</strong> — Editar sessão</li>
+</ul>
+</div>
+

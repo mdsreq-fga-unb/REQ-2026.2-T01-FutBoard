@@ -200,3 +200,13 @@
     | A documentação e evidências da entrega estão atualizadas? | Esta página de evidências, atualizada em 29/11/2026. | [x] |
     | A funcionalidade da User Story desenvolvida foi validada pelo cliente? | [Validação US13](https://youtu.be/oLt5PNrJ0cU?si=QVZwtGtM8krkfU13) | [x] |
 
+---
+
+<div class="admonition info">
+<p class="admonition-title">US disponíveis ao final da Iteração 8 (26/10/2026 a 02/11/2026)</p>
+<ul>
+<li><strong>US01</strong> — Cadastrar macrociclo</li>
+<li><strong>US02</strong> — Editar macrociclo</li>
+</ul>
+</div>
+
