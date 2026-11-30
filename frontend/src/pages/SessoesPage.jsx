@@ -7,7 +7,7 @@ import api from "../services/api.js";
 import { montarDadosRelatorioSessao } from "../services/relatorioSessaoService.js";
 import { gerarEBaixarPdfSessao } from "../services/geradorPdfSessao.js";
 
-export default function SessoesPage({ onSelectNav }) {
+export default function SessoesPage({ onSelectNav, contextoNavegacao }) {
   const [sessoes, setSessoes] = useState([]);
   const [microciclos, setMicrociclos] = useState([]);
   const [mesociclos, setMesociclos] = useState([]);
@@ -15,7 +15,9 @@ export default function SessoesPage({ onSelectNav }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Controle do Modal de Cadastro e Edição
-  const [modalOpen, setModalOpen] = useState(false);
+  const [modalOpen, setModalOpen] = useState(
+    Boolean(contextoNavegacao?.abrirCadastro),
+  );
   const [sessaoEditando, setSessaoEditando] = useState(null);
   const [toastMsg, setToastMsg] = useState("");
 
@@ -519,10 +521,15 @@ export default function SessoesPage({ onSelectNav }) {
 
       {/* Modal de Cadastro e Edição de Sessão */}
       <SessaoModal
-        key={sessaoEditando ? `edit-${sessaoEditando.id}` : `new-${modalOpen}`}
+        key={
+          sessaoEditando
+            ? `edit-${sessaoEditando.id}`
+            : `new-${modalOpen}-${microciclos.length}-${contextoNavegacao?.defaultMicrocicloId ?? ""}`
+        }
         isOpen={modalOpen}
         initialData={sessaoEditando}
         microciclos={microciclos}
+        defaultMicrocicloId={contextoNavegacao?.defaultMicrocicloId}
         onClose={fecharModal}
         onSave={salvarSessao}
       />

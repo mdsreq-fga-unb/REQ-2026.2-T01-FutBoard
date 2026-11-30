@@ -1,10 +1,13 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Sidebar from "../components/Sidebar.jsx";
 import GraficoRoscaAtividades from "../components/GraficoRoscaAtividades.jsx";
 import GraficoBarrasAtividades from "../components/GraficoBarrasAtividades.jsx";
 import GraficoRoscaEspaco from "../components/GraficoRoscaEspaco.jsx";
 import GraficoBarrasHorizontaisAtividades from "../components/GraficoBarrasHorizontaisAtividades.jsx";
+import AlternarUnidadeTempo from "../components/AlternarUnidadeTempo.jsx";
 import GraficoBarrasFasesJogo from "../components/GraficoBarrasFasesJogo.jsx";
+import GraficoBarrasAtributosTecnicos from "../components/GraficoBarrasAtributosTecnicos.jsx";
+import GraficoAnaliseComparativa from "../components/GraficoAnaliseComparativa.jsx";
 import api from "../services/api.js";
 
 const MAPA_MOMENTOS_EXIBICAO = {
@@ -76,6 +79,14 @@ const ESTADO_VAZIO_FASES_JOGO = {
   itens: [],
   estado_vazio: true,
   mensagem: "Nenhuma fase de jogo registrada no período.",
+};
+
+const ESTADO_VAZIO_ATRIBUTOS_TECNICOS = {
+  total_atributos_distintos: 0,
+  minutos_totais_liquidos: 0,
+  atributos: [],
+  estado_vazio: true,
+  mensagem: "Nenhuma atributo técnico registrado no período.",
 };
 
 const MESES = [
@@ -655,15 +666,40 @@ export default function DashboardPage({ onSelectNav }) {
   const [indicadores, setIndicadores] = useState(ESTADO_VAZIO_PADRAO);
   const [dadosAtividades, setDadosAtividades] = useState(ESTADO_VAZIO_ATIVIDADES);
   const [dadosEspaco, setDadosEspaco] = useState(ESTADO_VAZIO_ESPACO);
-  const [unidadeEspaco, setUnidadeEspaco] = useState("ambos");
   const [dadosMomentosJogo, setDadosMomentosJogo] = useState(
     ESTADO_VAZIO_MOMENTOS_JOGO
   );
   const [dadosFasesJogo, setDadosFasesJogo] = useState(ESTADO_VAZIO_FASES_JOGO);
+  const [dadosAtributosTecnicos, setDadosAtributosTecnicos] = useState(
+    ESTADO_VAZIO_ATRIBUTOS_TECNICOS
+  );
+  const [carregandoAtributos, setCarregandoAtributos] = useState(false);
+  const [filtroAtributoTecnico, setFiltroAtributoTecnico] = useState("");
+
+  // Estados da Análise Comparativa por Periodização (US41 / RF40-RF41)
+  const [dadosComparativos, setDadosComparativos] = useState(null);
+  const [carregandoComparativo, setCarregandoComparativo] = useState(false);
+  const [filtrosComparativos, setFiltrosComparativos] = useState({
+    tipologia: "",
+    momento_jogo: "",
+    fase_jogo: "",
+    principio_tatico: "",
+  });
+  const [tipologiasCatalogo, setTipologiasCatalogo] = useState([]);
+  const [dimensoesCatalogo, setDimensoesCatalogo] = useState([]);
+  const [momentosCatalogo, setMomentosCatalogo] = useState([]);
+  const [fasesCatalogo, setFasesCatalogo] = useState([]);
+  const [principiosCatalogo, setPrincipiosCatalogo] = useState([]);
+
   const [carregando, setCarregando] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // Filtros de periodização e dimensão (US22 / US24 / US35)
+  // Contadores de geração de requisição para evitar que respostas antigas sobrescrevam consultas mais recentes
+  const reqDashboardIdRef = useRef(0);
+  const reqAtributosIdRef = useRef(0);
+  const reqComparativoIdRef = useRef(0);
+
+  // Filtros de periodização e dimensão (US22 / US24 / US35 / US40 / US41)
   const [macrociclos, setMacrociclos] = useState([]);
   const [mesociclos, setMesociclos] = useState([]);
   const [microciclos, setMicrociclos] = useState([]);
@@ -674,32 +710,125 @@ export default function DashboardPage({ onSelectNav }) {
   const [filtroMes, setFiltroMes] = useState("");
   const [filtroEspaco, setFiltroEspaco] = useState("");
 
-  // Carrega opções de ciclos para os filtros
-  useEffect(() => {
-    let montado = true;
-    const carregarCiclos = async () => {
-      try {
-        const [respMacro, respMeso, respMicro] = await Promise.all([
-          api.get("/ciclos/macrociclos/").catch(() => ({ data: [] })),
-          api.get("/ciclos/mesociclos/").catch(() => ({ data: [] })),
-          api.get("/ciclos/microciclos/").catch(() => ({ data: [] })),
-        ]);
+  // Unidade de tempo dos gráficos (US26): "minutos" (absoluto) ou "percentual" (relativo).
+  // É só estado de exibição: trocar não refaz a consulta nem limpa os filtros.
+  const [unidadeTempo, setUnidadeTempo] = useState("minutos");
 
-        if (montado) {
-          setMacrociclos(Array.isArray(respMacro.data) ? respMacro.data : []);
-          setMesociclos(Array.isArray(respMeso.data) ? respMeso.data : []);
-          setMicrociclos(Array.isArray(respMicro.data) ? respMicro.data : []);
-        }
-      } catch (err) {
-        console.warn("Não foi possível carregar os ciclos para filtros:", err);
+  // Carrega opções de ciclos e filtros de conteúdo cadastrados no banco de dados
+  const carregarOpcoesFiltrosBanco = useCallback(async () => {
+    try {
+      const [
+        respMacro,
+        respMeso,
+        respMicro,
+        respPrincipios,
+        respAtvSessao,
+        respBiblioteca,
+      ] = await Promise.all([
+        api.get("/ciclos/macrociclos/").catch(() => ({ data: [] })),
+        api.get("/ciclos/mesociclos/").catch(() => ({ data: [] })),
+        api.get("/ciclos/microciclos/").catch(() => ({ data: [] })),
+        api.get("/treinos/comportamentos/").catch(() => ({ data: [] })),
+        api.get("/treinos/atividades-sessao/").catch(() => ({ data: [] })),
+        api.get("/treinos/biblioteca/").catch(() => ({ data: [] })),
+      ]);
+
+      setMacrociclos(Array.isArray(respMacro.data) ? respMacro.data : []);
+      setMesociclos(Array.isArray(respMeso.data) ? respMeso.data : []);
+      setMicrociclos(Array.isArray(respMicro.data) ? respMicro.data : []);
+
+      const todasAtividadesBanco = [
+        ...(Array.isArray(respAtvSessao.data) ? respAtvSessao.data : []),
+        ...(Array.isArray(respBiblioteca.data) ? respBiblioteca.data : []),
+      ];
+
+      const setTipologias = new Map();
+      const setDimensoes = new Set();
+      const setMomentos = new Set();
+      const setFases = new Set();
+      const setPrincipios = new Set();
+
+      if (Array.isArray(respPrincipios.data)) {
+        respPrincipios.data.forEach((item) => {
+          const nome =
+            typeof item === "string" ? item.trim() : (item?.nome || "").trim();
+          if (nome) setPrincipios.add(nome);
+        });
       }
-    };
 
-    carregarCiclos();
-    return () => {
-      montado = false;
-    };
+      todasAtividadesBanco.forEach((atv) => {
+        if (!atv || typeof atv !== "object") return;
+
+        const tip = String(atv.tipologia || "").trim();
+        const sigla = String(atv.sigla_tipologia || "").trim();
+        if (tip && !setTipologias.has(tip)) {
+          setTipologias.set(tip, {
+            valor: tip,
+            label: sigla ? `${sigla} — ${tip}` : tip,
+          });
+        }
+
+        const { dimensao } = classificarDimensaoEspaco(atv);
+        const dimCadastrada = String(atv.dimensao_espaco || dimensao || "").trim();
+        if (dimCadastrada) {
+          setDimensoes.add(dimCadastrada);
+        }
+
+        if (Array.isArray(atv.momentos_jogo)) {
+          atv.momentos_jogo.forEach((m) => {
+            const texto = String(m || "").trim();
+            if (texto) {
+              setMomentos.add(MAPA_MOMENTOS_EXIBICAO[texto] || texto);
+            }
+          });
+        }
+
+        if (Array.isArray(atv.fases_jogo)) {
+          atv.fases_jogo.forEach((f) => {
+            const texto =
+              typeof f === "object" && f !== null
+                ? String(f.nome || f.fase_jogo || f.fase || "").trim()
+                : String(f || "").trim();
+            if (texto) setFases.add(texto);
+          });
+        }
+
+        if (Array.isArray(atv.comportamentos)) {
+          atv.comportamentos.forEach((c) => {
+            const texto =
+              typeof c === "object" && c !== null
+                ? String(c.nome || "").trim()
+                : String(c || "").trim();
+            if (texto) setPrincipios.add(texto);
+          });
+        }
+      });
+
+      setTipologiasCatalogo(
+        Array.from(setTipologias.values()).sort((a, b) =>
+          a.label.localeCompare(b.label, "pt-BR")
+        )
+      );
+      setDimensoesCatalogo(
+        Array.from(setDimensoes).sort((a, b) => a.localeCompare(b, "pt-BR"))
+      );
+      setMomentosCatalogo(
+        Array.from(setMomentos).sort((a, b) => a.localeCompare(b, "pt-BR"))
+      );
+      setFasesCatalogo(
+        Array.from(setFases).sort((a, b) => a.localeCompare(b, "pt-BR"))
+      );
+      setPrincipiosCatalogo(
+        Array.from(setPrincipios).sort((a, b) => a.localeCompare(b, "pt-BR"))
+      );
+    } catch (err) {
+      console.warn("Não foi possível carregar os filtros do banco:", err);
+    }
   }, []);
+
+  useEffect(() => {
+    carregarOpcoesFiltrosBanco();
+  }, [carregarOpcoesFiltrosBanco]);
 
   // Mesociclos filtrados pelo Macrociclo selecionado
   const mesociclosFiltrados = useMemo(() => {
@@ -713,8 +842,129 @@ export default function DashboardPage({ onSelectNav }) {
     return microciclos.filter((m) => String(m.mesociclo) === String(filtroMeso));
   }, [microciclos, filtroMeso]);
 
+  // Determina o macrociclo de contexto obrigatório da Análise Comparativa (US41)
+  const macrocicloComparativoEfetivo = useMemo(() => {
+    if (filtroMacro) return String(filtroMacro);
+
+    if (filtroMeso) {
+      const meso = mesociclos.find((m) => String(m.id) === String(filtroMeso));
+      if (meso?.macrociclo) return String(meso.macrociclo);
+    }
+
+    if (filtroMicro) {
+      const micro = microciclos.find(
+        (m) => String(m.id) === String(filtroMicro)
+      );
+      if (micro?.mesociclo) {
+        const meso = mesociclos.find(
+          (m) => String(m.id) === String(micro.mesociclo)
+        );
+        if (meso?.macrociclo) return String(meso.macrociclo);
+      }
+    }
+
+    if (macrociclos.length > 0 && macrociclos[0]?.id !== undefined) {
+      return String(macrociclos[0].id);
+    }
+
+    return "";
+  }, [filtroMacro, filtroMeso, filtroMicro, macrociclos, mesociclos, microciclos]);
+
+  // Consulta dedicada da US40: GET /api/treinos/atributos-tecnicos-treino/
+  const buscarAtributosTecnicos = useCallback(async () => {
+    const reqId = ++reqAtributosIdRef.current;
+    setCarregandoAtributos(true);
+
+    const params = {};
+    if (filtroMacro) params.macrociclo = filtroMacro;
+    if (filtroMeso) params.mesociclo = filtroMeso;
+    if (filtroMicro) params.microciclo = filtroMicro;
+    if (filtroMes) params.mes = filtroMes;
+    if (filtroAtributoTecnico) params.atributo_tecnico = filtroAtributoTecnico;
+
+    try {
+      const resposta = await api.get("/treinos/atributos-tecnicos-treino/", {
+        params,
+      });
+      if (reqId !== reqAtributosIdRef.current) return;
+
+      const dados = resposta?.data;
+      if (dados && Array.isArray(dados.atributos) && dados.atributos.length > 0) {
+        setDadosAtributosTecnicos(dados);
+      } else {
+        setDadosAtributosTecnicos(ESTADO_VAZIO_ATRIBUTOS_TECNICOS);
+      }
+    } catch {
+      if (reqId !== reqAtributosIdRef.current) return;
+      setDadosAtributosTecnicos(ESTADO_VAZIO_ATRIBUTOS_TECNICOS);
+    } finally {
+      if (reqId === reqAtributosIdRef.current) {
+        setCarregandoAtributos(false);
+      }
+    }
+  }, [
+    filtroMacro,
+    filtroMeso,
+    filtroMicro,
+    filtroMes,
+    filtroAtributoTecnico,
+  ]);
+
+  // Consulta dedicada da US41: GET /api/treinos/analise-comparativa/
+  const buscarAnaliseComparativa = useCallback(async () => {
+    const reqId = ++reqComparativoIdRef.current;
+
+    if (!macrocicloComparativoEfetivo) {
+      setDadosComparativos(null);
+      setCarregandoComparativo(false);
+      return;
+    }
+
+    setCarregandoComparativo(true);
+
+    const params = {
+      macrociclo: macrocicloComparativoEfetivo,
+    };
+    if (filtrosComparativos.tipologia) {
+      params.tipologia = filtrosComparativos.tipologia;
+    }
+    if (filtroEspaco) {
+      params.dimensao_espaco = filtroEspaco;
+    }
+    if (filtrosComparativos.momento_jogo) {
+      params.momento_jogo = filtrosComparativos.momento_jogo;
+    }
+    if (filtrosComparativos.fase_jogo) {
+      params.fase_jogo = filtrosComparativos.fase_jogo;
+    }
+    if (filtrosComparativos.principio_tatico) {
+      params.principio_tatico = filtrosComparativos.principio_tatico;
+    }
+
+    try {
+      const resposta = await api.get("/treinos/analise-comparativa/", {
+        params,
+      });
+      if (reqId !== reqComparativoIdRef.current) return;
+
+      if (resposta?.data && resposta.data.comparativos) {
+        setDadosComparativos(resposta.data);
+      } else {
+        setDadosComparativos(null);
+      }
+    } catch {
+      if (reqId !== reqComparativoIdRef.current) return;
+      setDadosComparativos(null);
+    } finally {
+      if (reqId === reqComparativoIdRef.current) {
+        setCarregandoComparativo(false);
+      }
+    }
+  }, [macrocicloComparativoEfetivo, filtroEspaco, filtrosComparativos]);
+
   // Busca indicadores gerais (US22), gráficos de atividades (US24) e dimensão do espaço (US35)
   const buscarIndicadores = useCallback(async () => {
+    const reqId = ++reqDashboardIdRef.current;
     setCarregando(true);
     let dadosIndicadoresApi = null;
     let dadosAtividadesApi = null;
@@ -736,6 +986,8 @@ export default function DashboardPage({ onSelectNav }) {
         api.get("/treinos/sessoes/").catch(() => null),
         api.get("/treinos/atividades-sessao/").catch(() => null),
       ]);
+
+      if (reqId !== reqDashboardIdRef.current) return;
 
       if (respInd?.data && typeof respInd.data.numero_sessoes === "number") {
         dadosIndicadoresApi = respInd.data;
@@ -765,8 +1017,12 @@ export default function DashboardPage({ onSelectNav }) {
     } catch {
       // Backend offline no ambiente local
     } finally {
-      setCarregando(false);
+      if (reqId === reqDashboardIdRef.current) {
+        setCarregando(false);
+      }
     }
+
+    if (reqId !== reqDashboardIdRef.current) return;
 
     // Atualiza indicadores (API ou cálculo sobre sessões da API)
     if (dadosIndicadoresApi) {
@@ -863,6 +1119,42 @@ export default function DashboardPage({ onSelectNav }) {
     buscarIndicadores();
   }, [buscarIndicadores]);
 
+  useEffect(() => {
+    buscarAtributosTecnicos();
+  }, [buscarAtributosTecnicos]);
+
+  useEffect(() => {
+    buscarAnaliseComparativa();
+  }, [buscarAnaliseComparativa]);
+
+  const atualizarTodosOsDados = () => {
+    carregarOpcoesFiltrosBanco();
+    buscarIndicadores();
+    buscarAtributosTecnicos();
+    buscarAnaliseComparativa();
+  };
+
+  const alterarFiltroComparativo = (campo, valor) => {
+    if (campo === "dimensao_espaco") {
+      setFiltroEspaco(valor);
+      return;
+    }
+    setFiltrosComparativos((prev) => ({
+      ...prev,
+      [campo]: valor,
+    }));
+  };
+
+  const limparFiltrosComparativos = () => {
+    setFiltroEspaco("");
+    setFiltrosComparativos({
+      tipologia: "",
+      momento_jogo: "",
+      fase_jogo: "",
+      principio_tatico: "",
+    });
+  };
+
   // Limpa todos os filtros ativos mantendo a tela estável
   const limparFiltros = () => {
     setFiltroMacro("");
@@ -870,9 +1162,27 @@ export default function DashboardPage({ onSelectNav }) {
     setFiltroMicro("");
     setFiltroMes("");
     setFiltroEspaco("");
+    setFiltroAtributoTecnico("");
+    setFiltrosComparativos({
+      tipologia: "",
+      momento_jogo: "",
+      fase_jogo: "",
+      principio_tatico: "",
+    });
   };
 
-  const temFiltroAtivo = Boolean(filtroMacro || filtroMeso || filtroMicro || filtroMes || filtroEspaco);
+  const temFiltroAtivo = Boolean(
+    filtroMacro ||
+      filtroMeso ||
+      filtroMicro ||
+      filtroMes ||
+      filtroEspaco ||
+      filtroAtributoTecnico ||
+      filtrosComparativos.tipologia ||
+      filtrosComparativos.momento_jogo ||
+      filtrosComparativos.fase_jogo ||
+      filtrosComparativos.principio_tatico
+  );
 
   // Formatação de números
   const formatarNumero = (num) => {
@@ -881,6 +1191,18 @@ export default function DashboardPage({ onSelectNav }) {
       minimumFractionDigits: Number.isInteger(num) ? 0 : 1,
       maximumFractionDigits: 1,
     });
+  };
+
+  // Base do tempo relativo (RN03): tempo líquido do período filtrado
+  const minutosReferencia = Number(indicadores.minutos_totais) || 0;
+  const exibirPercentual = unidadeTempo === "percentual";
+
+  // Converte minutos em % do tempo líquido do período (US26)
+  const formatarTempo = (minutos) => {
+    if (!exibirPercentual) return formatarNumero(minutos);
+    const percentual =
+      minutosReferencia > 0 ? ((Number(minutos) || 0) / minutosReferencia) * 100 : 0;
+    return `${formatarNumero(Math.round(percentual * 10) / 10)}%`;
   };
 
   return (
@@ -930,12 +1252,16 @@ export default function DashboardPage({ onSelectNav }) {
 
         <button
           type="button"
-          onClick={buscarIndicadores}
-          disabled={carregando}
+          onClick={atualizarTodosOsDados}
+          disabled={carregando || carregandoAtributos || carregandoComparativo}
           className="inline-flex items-center gap-1.5 rounded-full bg-[#C6E96B] px-3 py-1.5 text-xs font-semibold text-[#10281E] transition hover:bg-[#b8dd5d]"
         >
           <svg
-            className={`h-3.5 w-3.5 ${carregando ? "animate-spin" : ""}`}
+            className={`h-3.5 w-3.5 ${
+              carregando || carregandoAtributos || carregandoComparativo
+                ? "animate-spin"
+                : ""
+            }`}
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -979,13 +1305,19 @@ export default function DashboardPage({ onSelectNav }) {
               {/* Botão de atualização rápida (RNF04) */}
               <button
                 type="button"
-                onClick={buscarIndicadores}
-                disabled={carregando}
+                onClick={atualizarTodosOsDados}
+                disabled={
+                  carregando || carregandoAtributos || carregandoComparativo
+                }
                 className="hidden sm:inline-flex items-center gap-2 rounded-xl border border-[#E4DFD2] bg-white px-3.5 py-2 text-xs font-semibold text-[#10281E] shadow-2xs transition hover:bg-[#F5F2EA] active:scale-95"
                 title="Recalcular e atualizar indicadores (RNF04)"
               >
                 <svg
-                  className={`h-4 w-4 text-[#0E3A29] ${carregando ? "animate-spin" : ""}`}
+                  className={`h-4 w-4 text-[#0E3A29] ${
+                    carregando || carregandoAtributos || carregandoComparativo
+                      ? "animate-spin"
+                      : ""
+                  }`}
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -997,7 +1329,11 @@ export default function DashboardPage({ onSelectNav }) {
                     d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
                   />
                 </svg>
-                <span>{carregando ? "Atualizando..." : "Atualizar dados"}</span>
+                <span>
+                  {carregando || carregandoAtributos || carregandoComparativo
+                    ? "Atualizando..."
+                    : "Atualizar dados"}
+                </span>
               </button>
             </div>
           </div>
@@ -1021,7 +1357,7 @@ export default function DashboardPage({ onSelectNav }) {
                 title="Tempo líquido: atividades com a mesma ordem contam uma única vez"
               >
                 <span className="font-mono text-3xl font-bold tracking-tight text-[#10281E] sm:text-4xl">
-                  {indicadores.minutos_totais}
+                  {formatarTempo(indicadores.minutos_totais)}
                 </span>
                 <span className="mt-3 text-xs font-medium text-[#10281E] sm:text-[13px]">
                   Tempo Total
@@ -1031,7 +1367,7 @@ export default function DashboardPage({ onSelectNav }) {
               {/* 3. Min/Sessão */}
               <div className="fb-card flex min-h-[120px] flex-col items-center justify-center rounded-2xl border border-[#E4DFD2] bg-white p-4 text-center shadow-2xs transition hover:border-[#0E3A29]/30">
                 <span className="font-mono text-3xl font-bold tracking-tight text-[#10281E] sm:text-4xl">
-                  {formatarNumero(indicadores.minutos_por_sessao)}
+                  {formatarTempo(indicadores.minutos_por_sessao)}
                 </span>
                 <span className="mt-3 text-xs font-medium text-[#10281E] sm:text-[13px]">
                   Min/Sessão
@@ -1054,7 +1390,7 @@ export default function DashboardPage({ onSelectNav }) {
               {/* 5. Min/Execução */}
               <div className="fb-card flex min-h-[120px] flex-col items-center justify-center rounded-2xl border border-[#E4DFD2] bg-white p-4 text-center shadow-2xs transition hover:border-[#0E3A29]/30">
                 <span className="font-mono text-3xl font-bold tracking-tight text-[#10281E] sm:text-4xl">
-                  {formatarNumero(indicadores.minutos_por_execucao)}
+                  {formatarTempo(indicadores.minutos_por_execucao)}
                 </span>
                 <span className="mt-3 text-xs font-medium text-[#10281E] sm:text-[13px]">
                   Min/Execução
@@ -1110,106 +1446,114 @@ export default function DashboardPage({ onSelectNav }) {
               )}
             </div>
 
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
-              {/* Macrociclo */}
-              <div>
-                <label className="block text-[11px] font-medium text-[#8A8D80] mb-1">
-                  Macrociclo
-                </label>
-                <select
-                  value={filtroMacro}
-                  onChange={(e) => {
-                    setFiltroMacro(e.target.value);
-                    setFiltroMeso("");
-                    setFiltroMicro("");
-                  }}
-                  className="w-full rounded-xl border border-[#E4DFD2] bg-[#F5F2EA]/40 px-3 py-2 text-xs font-medium text-[#10281E] focus:border-[#0E3A29] focus:outline-none"
-                >
-                  <option value="">Selecionar macrociclo</option>
-                  {macrociclos.map((m) => (
-                    <option key={m.id} value={m.id}>
-                      {m.nome}
-                    </option>
-                  ))}
-                </select>
+            {/* Selects de periodização + alternador Min | % à direita (conforme protótipo da US26) */}
+            <div className="flex flex-col gap-3 lg:flex-row lg:items-end">
+              <div className="grid flex-1 grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+                {/* Macrociclo */}
+                <div>
+                  <label className="block text-[11px] font-medium text-[#8A8D80] mb-1">
+                    Macrociclo
+                  </label>
+                  <select
+                    value={filtroMacro}
+                    onChange={(e) => {
+                      setFiltroMacro(e.target.value);
+                      setFiltroMeso("");
+                      setFiltroMicro("");
+                    }}
+                    className="w-full rounded-xl border border-[#E4DFD2] bg-[#F5F2EA]/40 px-3 py-2 text-xs font-medium text-[#10281E] focus:border-[#0E3A29] focus:outline-none"
+                  >
+                    <option value="">Selecionar macrociclo</option>
+                    {macrociclos.map((m) => (
+                      <option key={m.id} value={m.id}>
+                        {m.nome}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                {/* Mesociclo */}
+                <div>
+                  <label className="block text-[11px] font-medium text-[#8A8D80] mb-1">
+                    Mesociclo
+                  </label>
+                  <select
+                    value={filtroMeso}
+                    onChange={(e) => {
+                      setFiltroMeso(e.target.value);
+                      setFiltroMicro("");
+                    }}
+                    className="w-full rounded-xl border border-[#E4DFD2] bg-[#F5F2EA]/40 px-3 py-2 text-xs font-medium text-[#10281E] focus:border-[#0E3A29] focus:outline-none"
+                  >
+                    <option value="">Selecionar mesociclo</option>
+                    {mesociclosFiltrados.map((m) => (
+                      <option key={m.id} value={m.id}>
+                        {m.nome}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                {/* Microciclo */}
+                <div>
+                  <label className="block text-[11px] font-medium text-[#8A8D80] mb-1">
+                    Microciclo
+                  </label>
+                  <select
+                    value={filtroMicro}
+                    onChange={(e) => setFiltroMicro(e.target.value)}
+                    className="w-full rounded-xl border border-[#E4DFD2] bg-[#F5F2EA]/40 px-3 py-2 text-xs font-medium text-[#10281E] focus:border-[#0E3A29] focus:outline-none"
+                  >
+                    <option value="">Selecionar microciclo</option>
+                    {microciclosFiltrados.map((m) => (
+                      <option key={m.id} value={m.id}>
+                        {m.nome}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                {/* Dimensão do Espaço (US35 / RF35) */}
+                <div>
+                  <label className="block text-[11px] font-medium text-[#8A8D80] mb-1">
+                    Dimensão do espaço
+                  </label>
+                  <select
+                    value={filtroEspaco}
+                    onChange={(e) => setFiltroEspaco(e.target.value)}
+                    className="w-full rounded-xl border border-[#E4DFD2] bg-[#F5F2EA]/40 px-3 py-2 text-xs font-medium text-[#10281E] focus:border-[#0E3A29] focus:outline-none"
+                  >
+                    {OPCOES_DIMENSAO_ESPACO.map((opt) => (
+                      <option key={opt.valor} value={opt.valor}>
+                        {opt.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                {/* Mês */}
+                <div>
+                  <label className="block text-[11px] font-medium text-[#8A8D80] mb-1">
+                    Mês
+                  </label>
+                  <select
+                    value={filtroMes}
+                    onChange={(e) => setFiltroMes(e.target.value)}
+                    className="w-full rounded-xl border border-[#E4DFD2] bg-[#F5F2EA]/40 px-3 py-2 text-xs font-medium text-[#10281E] focus:border-[#0E3A29] focus:outline-none"
+                  >
+                    <option value="">Todos os meses</option>
+                    {MESES.map((mes) => (
+                      <option key={mes.valor} value={mes.valor}>
+                        {mes.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
               </div>
 
-              {/* Mesociclo */}
-              <div>
-                <label className="block text-[11px] font-medium text-[#8A8D80] mb-1">
-                  Mesociclo
-                </label>
-                <select
-                  value={filtroMeso}
-                  onChange={(e) => {
-                    setFiltroMeso(e.target.value);
-                    setFiltroMicro("");
-                  }}
-                  className="w-full rounded-xl border border-[#E4DFD2] bg-[#F5F2EA]/40 px-3 py-2 text-xs font-medium text-[#10281E] focus:border-[#0E3A29] focus:outline-none"
-                >
-                  <option value="">Selecionar mesociclo</option>
-                  {mesociclosFiltrados.map((m) => (
-                    <option key={m.id} value={m.id}>
-                      {m.nome}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              {/* Microciclo */}
-              <div>
-                <label className="block text-[11px] font-medium text-[#8A8D80] mb-1">
-                  Microciclo
-                </label>
-                <select
-                  value={filtroMicro}
-                  onChange={(e) => setFiltroMicro(e.target.value)}
-                  className="w-full rounded-xl border border-[#E4DFD2] bg-[#F5F2EA]/40 px-3 py-2 text-xs font-medium text-[#10281E] focus:border-[#0E3A29] focus:outline-none"
-                >
-                  <option value="">Selecionar microciclo</option>
-                  {microciclosFiltrados.map((m) => (
-                    <option key={m.id} value={m.id}>
-                      {m.nome}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              {/* Dimensão do Espaço (US35 / RF35) */}
-              <div>
-                <label className="block text-[11px] font-medium text-[#8A8D80] mb-1">
-                  Dimensão do espaço
-                </label>
-                <select
-                  value={filtroEspaco}
-                  onChange={(e) => setFiltroEspaco(e.target.value)}
-                  className="w-full rounded-xl border border-[#E4DFD2] bg-[#F5F2EA]/40 px-3 py-2 text-xs font-medium text-[#10281E] focus:border-[#0E3A29] focus:outline-none"
-                >
-                  {OPCOES_DIMENSAO_ESPACO.map((opt) => (
-                    <option key={opt.valor} value={opt.valor}>
-                      {opt.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              {/* Mês */}
-              <div>
-                <label className="block text-[11px] font-medium text-[#8A8D80] mb-1">
-                  Mês
-                </label>
-                <select
-                  value={filtroMes}
-                  onChange={(e) => setFiltroMes(e.target.value)}
-                  className="w-full rounded-xl border border-[#E4DFD2] bg-[#F5F2EA]/40 px-3 py-2 text-xs font-medium text-[#10281E] focus:border-[#0E3A29] focus:outline-none"
-                >
-                  <option value="">Todos os meses</option>
-                  {MESES.map((mes) => (
-                    <option key={mes.valor} value={mes.valor}>
-                      {mes.label}
-                    </option>
-                  ))}
-                </select>
+              {/* Unidade de tempo dos gráficos (US26) */}
+              <div className="flex justify-end lg:shrink-0">
+                <AlternarUnidadeTempo valor={unidadeTempo} onChange={setUnidadeTempo} />
               </div>
             </div>
           </section>
@@ -1220,8 +1564,7 @@ export default function DashboardPage({ onSelectNav }) {
               espacos={dadosEspaco.espacos}
               categorias={dadosEspaco.categorias}
               minutosTotais={dadosEspaco.minutos_totais_liquidos}
-              unidade={unidadeEspaco}
-              onToggleUnidade={(novaUnidade) => setUnidadeEspaco(novaUnidade)}
+              unidadeTempo={unidadeTempo}
             />
           </section>
 
@@ -1232,6 +1575,8 @@ export default function DashboardPage({ onSelectNav }) {
               <GraficoRoscaAtividades
                 atividades={dadosAtividades.atividades}
                 minutosTotais={dadosAtividades.minutos_totais_atividades}
+                unidadeTempo={unidadeTempo}
+                minutosReferencia={minutosReferencia}
               />
 
               {/* Gráfico 2: Barras Verticais (Qtd Execuções por Atividade) */}
@@ -1247,6 +1592,8 @@ export default function DashboardPage({ onSelectNav }) {
                   dadosMomentosJogo.mensagem ||
                   ESTADO_VAZIO_MOMENTOS_JOGO.mensagem
                 }
+                unidadeTempo={unidadeTempo}
+                minutosReferencia={minutosReferencia}
               />
 
               {/* Gráfico 4: Barras Horizontais das Fases de Jogo (US38 / RF38) */}
@@ -1257,8 +1604,50 @@ export default function DashboardPage({ onSelectNav }) {
                 mensagemVazio={
                   dadosFasesJogo.mensagem || ESTADO_VAZIO_FASES_JOGO.mensagem
                 }
+                unidadeTempo={unidadeTempo}
+                minutosReferencia={minutosReferencia}
               />
+
+              {/* Gráfico 5: Barras Horizontais de Atributos Técnicos (US40 / RF39-RF40) */}
+              <div className="lg:col-span-2">
+                <GraficoBarrasAtributosTecnicos
+                  atributos={dadosAtributosTecnicos.atributos}
+                  minutosTotaisLiquidos={
+                    dadosAtributosTecnicos.minutos_totais_liquidos
+                  }
+                  estadoVazio={dadosAtributosTecnicos.estado_vazio}
+                  carregando={carregandoAtributos}
+                  mensagemVazio={
+                    dadosAtributosTecnicos.mensagem ||
+                    ESTADO_VAZIO_ATRIBUTOS_TECNICOS.mensagem
+                  }
+                  unidadeTempo={unidadeTempo}
+                />
+              </div>
             </div>
+          </section>
+
+          {/* Gráfico 6: Análise Comparativa por Periodização (US41 / RF40-RF41) */}
+          <section
+            aria-label="Análise Comparativa por Periodização"
+            className="mb-6"
+          >
+            <GraficoAnaliseComparativa
+              dadosComparativos={dadosComparativos}
+              filtros={{
+                ...filtrosComparativos,
+                dimensao_espaco: filtroEspaco,
+              }}
+              onChangeFiltro={alterarFiltroComparativo}
+              onLimparFiltros={limparFiltrosComparativos}
+              tipologiasDisponiveis={tipologiasCatalogo}
+              dimensoesDisponiveis={dimensoesCatalogo}
+              momentosDisponiveis={momentosCatalogo}
+              fasesDisponiveis={fasesCatalogo}
+              principiosDisponiveis={principiosCatalogo}
+              carregando={carregandoComparativo}
+              unidadeTempo={unidadeTempo}
+            />
           </section>
 
           {/* Tratamento e Estabilidade em Consultas com Resultado Vazio (RN07) */}

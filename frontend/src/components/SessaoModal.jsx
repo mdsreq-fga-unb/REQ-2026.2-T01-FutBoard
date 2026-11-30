@@ -38,6 +38,7 @@ export default function SessaoModal({
   isOpen,
   initialData = null,
   microciclos = [],
+  defaultMicrocicloId = null,
   onClose,
   onSave,
 }) {
@@ -55,7 +56,9 @@ export default function SessaoModal({
       ? String(initialData.microcicloId)
       : initialData?.microciclo !== undefined && initialData?.microciclo !== null
         ? String(initialData.microciclo)
-        : "",
+        : defaultMicrocicloId !== undefined && defaultMicrocicloId !== null
+          ? String(defaultMicrocicloId)
+          : "",
   );
   const [erro, setErro] = useState("");
 
@@ -141,6 +144,8 @@ export default function SessaoModal({
       atividade_biblioteca:
         dadosAtividade.bibliotecaId ||
         dadosAtividade.atividade_biblioteca ||
+        atividadeEditando?.atividade_biblioteca ||
+        atividadeEditando?.bibliotecaId ||
         null,
       codigo: codigoNormalizado || "",
       nome: dadosAtividade.nome,
@@ -154,10 +159,18 @@ export default function SessaoModal({
       comprimento: dadosAtividade.comprimento ?? null,
       largura: dadosAtividade.largura ?? null,
       numero_jogadores: dadosAtividade.numero_jogadores ?? null,
-      momentos_jogo: dadosAtividade.momentos_jogo || [],
-      fases_jogo: dadosAtividade.fases_jogo || [],
-      comportamentos: dadosAtividade.comportamentos || [],
-      atributos_tecnicos: dadosAtividade.atributos_tecnicos || [],
+      momentos_jogo: Array.isArray(dadosAtividade.momentos_jogo)
+        ? [...dadosAtividade.momentos_jogo]
+        : [],
+      fases_jogo: Array.isArray(dadosAtividade.fases_jogo)
+        ? [...dadosAtividade.fases_jogo]
+        : [],
+      comportamentos: Array.isArray(dadosAtividade.comportamentos)
+        ? [...dadosAtividade.comportamentos]
+        : [],
+      atributos_tecnicos: Array.isArray(dadosAtividade.atributos_tecnicos)
+        ? [...dadosAtividade.atributos_tecnicos]
+        : [],
     };
 
     if (atividadeEditando) {
@@ -315,6 +328,7 @@ export default function SessaoModal({
           tipologia: atv.tipologia,
           sigla_tipologia: atv.sigla_tipologia,
           tipo_ssp: atv.tipo_ssp,
+          orientacao: atv.orientacao || "",
           ordem: prev.length + novasAtividades.length + 1,
           tempo: atv.tempo || 15,
           comprimento: atv.comprimento ?? null,
@@ -322,10 +336,18 @@ export default function SessaoModal({
           numero_jogadores: atv.numero_jogadores ?? null,
           area_por_jogador: atv.area_por_jogador ?? null,
           dimensao_espaco: atv.dimensao_espaco || "Não Definido",
-          momentos_jogo: atv.momentos_jogo || [],
-          fases_jogo: atv.fases_jogo || [],
-          comportamentos: atv.comportamentos || [],
-          atributos_tecnicos: atv.atributos_tecnicos || [],
+          momentos_jogo: Array.isArray(atv.momentos_jogo)
+            ? [...atv.momentos_jogo]
+            : [],
+          fases_jogo: Array.isArray(atv.fases_jogo)
+            ? [...atv.fases_jogo]
+            : [],
+          comportamentos: Array.isArray(atv.comportamentos)
+            ? [...atv.comportamentos]
+            : [],
+          atributos_tecnicos: Array.isArray(atv.atributos_tecnicos)
+            ? [...atv.atributos_tecnicos]
+            : [],
         });
       });
 
@@ -650,6 +672,20 @@ export default function SessaoModal({
                             <p className="mt-1 truncate text-xs font-semibold text-[#10281E]">
                               {atv.nome}
                             </p>
+
+                            {Array.isArray(atv.atributos_tecnicos) &&
+                              atv.atributos_tecnicos.length > 0 && (
+                                <div className="mt-1 flex flex-wrap gap-1">
+                                  {atv.atributos_tecnicos.map((attr) => (
+                                    <span
+                                      key={attr}
+                                      className="rounded-md border border-[#C6E96B]/80 bg-[#C6E96B]/25 px-1.5 py-0.5 font-mono text-[10px] text-[#0E3A29]"
+                                    >
+                                      {attr}
+                                    </span>
+                                  ))}
+                                </div>
+                              )}
                           </div>
 
                           <div className="flex shrink-0 items-center gap-1">

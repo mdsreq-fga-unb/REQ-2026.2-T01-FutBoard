@@ -12,14 +12,16 @@ function obterStatusPorDatas(dataInicio, dataTermino) {
   return "em_andamento";
 }
 
-export default function MicrociclosPage({ onSelectNav }) {
+export default function MicrociclosPage({ onSelectNav, contextoNavegacao }) {
   const [microciclos, setMicrociclos] = useState([]);
   const [mesociclos, setMesociclos] = useState([]);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [carregando, setCarregando] = useState(true);
 
   // Controle do Modal de Cadastro (US07) e Edição (US08)
-  const [modalOpen, setModalOpen] = useState(false);
+  const [modalOpen, setModalOpen] = useState(
+    Boolean(contextoNavegacao?.abrirCadastro),
+  );
   const [microEditando, setMicroEditando] = useState(null);
   const [toastMsg, setToastMsg] = useState("");
 
@@ -163,6 +165,15 @@ export default function MicrociclosPage({ onSelectNav }) {
 
         setMicrociclos((prev) => [novoItem, ...prev]);
         dispararToast("Microciclo criado");
+        setModalOpen(false);
+        setMicroEditando(null);
+        if (onSelectNav) {
+          onSelectNav("sessoes", {
+            abrirCadastro: true,
+            defaultMicrocicloId: novoItem?.id,
+          });
+        }
+        return;
       }
 
       setModalOpen(false);
@@ -350,10 +361,15 @@ export default function MicrociclosPage({ onSelectNav }) {
 
       {/* Modal de Cadastro e Edição */}
       <MicrocicloModal
-        key={microEditando ? `edit-${microEditando.id}` : `new-${modalOpen}`}
+        key={
+          microEditando
+            ? `edit-${microEditando.id}`
+            : `new-${modalOpen}-${mesociclos.length}-${contextoNavegacao?.defaultMesocicloId ?? ""}`
+        }
         isOpen={modalOpen}
         initialData={microEditando}
         mesociclos={mesociclos}
+        defaultMesocicloId={contextoNavegacao?.defaultMesocicloId}
         onClose={fecharModal}
         onSave={salvarMicrociclo}
       />

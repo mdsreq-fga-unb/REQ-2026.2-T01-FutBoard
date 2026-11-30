@@ -25,7 +25,7 @@ function formatarDoisDigitos(valor) {
   return valor < 10 ? `0${valor}` : valor;
 }
 
-export default function MesociclosPage({ onSelectNav }) {
+export default function MesociclosPage({ onSelectNav, contextoNavegacao }) {
   const [mesociclos, setMesociclos] = useState([]);
   const [macrociclos, setMacrociclos] = useState([]);
   const [microciclos, setMicrociclos] = useState([]);
@@ -33,7 +33,9 @@ export default function MesociclosPage({ onSelectNav }) {
   const [carregando, setCarregando] = useState(true);
 
   // Controle do Modal de Cadastro (US04) e Edição (US05)
-  const [modalOpen, setModalOpen] = useState(false);
+  const [modalOpen, setModalOpen] = useState(
+    Boolean(contextoNavegacao?.abrirCadastro),
+  );
   const [mesoEditando, setMesoEditando] = useState(null);
   const [toastMsg, setToastMsg] = useState("");
 
@@ -149,8 +151,18 @@ export default function MesociclosPage({ onSelectNav }) {
           ...payload,
           macrociclo: dados.macrociclo,
         });
-        setMesociclos((prev) => [formatarMesociclo(resposta.data), ...prev]);
+        const novoMeso = formatarMesociclo(resposta.data);
+        setMesociclos((prev) => [novoMeso, ...prev]);
         dispararToast("Mesociclo cadastrado com sucesso.");
+        setModalOpen(false);
+        setMesoEditando(null);
+        if (onSelectNav) {
+          onSelectNav("microciclos", {
+            abrirCadastro: true,
+            defaultMesocicloId: novoMeso?.id,
+          });
+        }
+        return;
       }
 
       setModalOpen(false);
@@ -345,10 +357,15 @@ export default function MesociclosPage({ onSelectNav }) {
 
       {/* Modal de Cadastro e Edição */}
       <MesocicloModal
-        key={mesoEditando ? `edit-${mesoEditando.id}` : `new-${modalOpen}`}
+        key={
+          mesoEditando
+            ? `edit-${mesoEditando.id}`
+            : `new-${modalOpen}-${macrociclos.length}-${contextoNavegacao?.defaultMacrocicloId ?? ""}`
+        }
         isOpen={modalOpen}
         initialData={mesoEditando}
         macrociclos={macrociclos}
+        defaultMacrocicloId={contextoNavegacao?.defaultMacrocicloId}
         onClose={fecharModal}
         onSave={salvarMesociclo}
       />

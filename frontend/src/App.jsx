@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import AutenticacaoLayout from "./components/AutenticacaoLayout.jsx";
+import AtributosTecnicosPage from "./pages/AtributosTecnicosPage.jsx";
 import BibliotecaPage from "./pages/BibliotecaPage.jsx";
 import ComportamentosPage from "./pages/ComportamentosPage.jsx";
 import CriarContaPage from "./pages/CriarContaPage.jsx";
@@ -19,6 +20,7 @@ import {
 const paginasInternas = {
   dashboard: DashboardPage,
   comportamentos: ComportamentosPage,
+  "atributos-tecnicos": AtributosTecnicosPage,
   macrociclos: MacrociclosPage,
   mesociclos: MesociclosPage,
   microciclos: MicrociclosPage,
@@ -28,6 +30,7 @@ const paginasInternas = {
 
 export default function App() {
   const [pagina, setPagina] = useState("dashboard");
+  const [contextoNavegacao, setContextoNavegacao] = useState(null);
   const [usuario, setUsuario] = useState(null);
   const [verificando, setVerificando] = useState(true);
   const [aviso, setAviso] = useState(null);
@@ -62,8 +65,9 @@ export default function App() {
     };
   }, []);
 
-  async function selecionarPagina(destino) {
+  async function selecionarPagina(destino, opcoes = null) {
     if (destino !== "sair") {
+      setContextoNavegacao(opcoes);
       setPagina(destino);
       return;
     }
@@ -107,5 +111,10 @@ export default function App() {
   }
 
   const PaginaInterna = paginasInternas[pagina] ?? DashboardPage;
-  return <PaginaInterna onSelectNav={selecionarPagina} />;
+  return (
+    <PaginaInterna
+      onSelectNav={selecionarPagina}
+      contextoNavegacao={contextoNavegacao}
+    />
+  );
 }

@@ -11,6 +11,7 @@ export default function Sidebar({
   totalSessoes = 0,
   totalAtividades = 0,
   totalComportamentos = 0,
+  totalAtributosTecnicos = 0,
 }) {
   const handleSelect = (itemKey) => {
     if (onSelectNav) onSelectNav(itemKey);
@@ -65,51 +66,6 @@ export default function Sidebar({
           </p>
 
           <nav className="space-y-1" aria-label="Menu de Planejamento">
-            {/* Dashboard */}
-            <button
-              type="button"
-              onClick={() => handleSelect("dashboard")}
-              className={`group flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-sm font-medium transition ${
-                activeNav === "dashboard"
-                  ? "bg-white/[0.11] text-[#FFFFFF] shadow-inner ring-1 ring-white/[0.08]"
-                  : "text-[#8A8D80] hover:bg-white/[0.06] hover:text-[#FFFFFF]"
-              }`}
-            >
-              <span className="flex items-center gap-2.5">
-                <svg
-                  className="h-4 w-4 shrink-0"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.9"
-                >
-                  <rect x="3" y="3" width="7" height="9" rx="1.5" />
-                  <rect x="14" y="3" width="7" height="5" rx="1.5" />
-                  <rect x="14" y="12" width="7" height="9" rx="1.5" />
-                  <rect x="3" y="16" width="7" height="5" rx="1.5" />
-                </svg>
-                <span>Dashboard</span>
-              </span>
-
-              <span className="flex items-center gap-1.5">
-                {activeNav === "dashboard" && (
-                  <svg
-                    className="h-3.5 w-3.5 text-[#C6E96B] transition-transform group-hover:translate-x-0.5"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.4"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M9 6l6 6-6 6"
-                    />
-                  </svg>
-                )}
-              </span>
-            </button>
-
             {/* Macrociclos */}
             <button
               type="button"
@@ -217,54 +173,6 @@ export default function Sidebar({
               </span>
             </button>
 
-            {/* Sessão */}
-            <button
-              type="button"
-              onClick={() => handleSelect("sessoes")}
-              className={`group flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-sm font-medium transition ${
-                activeNav === "sessoes"
-                  ? "bg-white/[0.11] text-[#FFFFFF] shadow-inner ring-1 ring-white/[0.08]"
-                  : "text-[#8A8D80] hover:bg-white/[0.06] hover:text-[#FFFFFF]"
-              }`}
-            >
-              <span className="flex items-center gap-2.5">
-                <svg
-                  className="h-4 w-4 shrink-0"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.9"
-                >
-                  <rect x="5" y="3" width="14" height="18" rx="2" />
-                  <path strokeLinecap="round" d="M9 7h6M9 11h6M9 15h4" />
-                </svg>
-                <span>Sessão</span>
-              </span>
-
-              <span className="flex items-center gap-1.5">
-                {totalSessoes > 0 && (
-                  <span className="hidden rounded-md bg-[#10281E]/60 px-1.5 py-0.5 font-mono text-[10px] text-[#C6E96B] group-hover:inline-block">
-                    {totalSessoes}
-                  </span>
-                )}
-                {activeNav === "sessoes" && (
-                  <svg
-                    className="h-3.5 w-3.5 text-[#C6E96B] transition-transform group-hover:translate-x-0.5"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.4"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M9 6l6 6-6 6"
-                    />
-                  </svg>
-                )}
-              </span>
-            </button>
-
             {/* Microciclos */}
             <button
               type="button"
@@ -301,6 +209,54 @@ export default function Sidebar({
                   </span>
                 )}
                 {activeNav === "microciclos" && (
+                  <svg
+                    className="h-3.5 w-3.5 text-[#C6E96B] transition-transform group-hover:translate-x-0.5"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.4"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M9 6l6 6-6 6"
+                    />
+                  </svg>
+                )}
+              </span>
+            </button>
+
+            {/* Sessão */}
+            <button
+              type="button"
+              onClick={() => handleSelect("sessoes")}
+              className={`group flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-sm font-medium transition ${
+                activeNav === "sessoes"
+                  ? "bg-white/[0.11] text-[#FFFFFF] shadow-inner ring-1 ring-white/[0.08]"
+                  : "text-[#8A8D80] hover:bg-white/[0.06] hover:text-[#FFFFFF]"
+              }`}
+            >
+              <span className="flex items-center gap-2.5">
+                <svg
+                  className="h-4 w-4 shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.9"
+                >
+                  <rect x="5" y="3" width="14" height="18" rx="2" />
+                  <path strokeLinecap="round" d="M9 7h6M9 11h6M9 15h4" />
+                </svg>
+                <span>Sessão</span>
+              </span>
+
+              <span className="flex items-center gap-1.5">
+                {totalSessoes > 0 && (
+                  <span className="hidden rounded-md bg-[#10281E]/60 px-1.5 py-0.5 font-mono text-[10px] text-[#C6E96B] group-hover:inline-block">
+                    {totalSessoes}
+                  </span>
+                )}
+                {activeNav === "sessoes" && (
                   <svg
                     className="h-3.5 w-3.5 text-[#C6E96B] transition-transform group-hover:translate-x-0.5"
                     viewBox="0 0 24 24"
@@ -368,6 +324,51 @@ export default function Sidebar({
                 )}
               </span>
             </button>
+
+            {/* Dashboard */}
+            <button
+              type="button"
+              onClick={() => handleSelect("dashboard")}
+              className={`group flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-sm font-medium transition ${
+                activeNav === "dashboard"
+                  ? "bg-white/[0.11] text-[#FFFFFF] shadow-inner ring-1 ring-white/[0.08]"
+                  : "text-[#8A8D80] hover:bg-white/[0.06] hover:text-[#FFFFFF]"
+              }`}
+            >
+              <span className="flex items-center gap-2.5">
+                <svg
+                  className="h-4 w-4 shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.9"
+                >
+                  <rect x="3" y="3" width="7" height="9" rx="1.5" />
+                  <rect x="14" y="3" width="7" height="5" rx="1.5" />
+                  <rect x="14" y="12" width="7" height="9" rx="1.5" />
+                  <rect x="3" y="16" width="7" height="5" rx="1.5" />
+                </svg>
+                <span>Dashboard</span>
+              </span>
+
+              <span className="flex items-center gap-1.5">
+                {activeNav === "dashboard" && (
+                  <svg
+                    className="h-3.5 w-3.5 text-[#C6E96B] transition-transform group-hover:translate-x-0.5"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.4"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M9 6l6 6-6 6"
+                    />
+                  </svg>
+                )}
+              </span>
+            </button>
           </nav>
         </div>
 
@@ -410,6 +411,50 @@ export default function Sidebar({
                   </span>
                 )}
                 {activeNav === "comportamentos" && (
+                  <svg
+                    className="h-3.5 w-3.5 text-[#C6E96B] transition-transform group-hover:translate-x-0.5"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.4"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 6l6 6-6 6" />
+                  </svg>
+                )}
+              </span>
+            </button>
+
+            {/* Atributos técnicos (US32) */}
+            <button
+              type="button"
+              onClick={() => handleSelect("atributos-tecnicos")}
+              className={`group flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-sm font-medium transition ${
+                activeNav === "atributos-tecnicos"
+                  ? "bg-white/[0.11] text-[#FFFFFF] shadow-inner ring-1 ring-white/[0.08]"
+                  : "text-[#8A8D80] hover:bg-white/[0.06] hover:text-[#FFFFFF]"
+              }`}
+            >
+              <span className="flex items-center gap-2.5">
+                <svg
+                  className="h-4 w-4 shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.9"
+                >
+                  <circle cx="12" cy="12" r="9" />
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 7.5l3.8 2.8-1.5 4.4H9.7l-1.5-4.4L12 7.5z" />
+                </svg>
+                <span>Atributos Técnicos</span>
+              </span>
+
+              <span className="flex items-center gap-1.5">
+                {totalAtributosTecnicos > 0 && (
+                  <span className="hidden rounded-md bg-[#10281E]/60 px-1.5 py-0.5 font-mono text-[10px] text-[#C6E96B] group-hover:inline-block">
+                    {totalAtributosTecnicos}
+                  </span>
+                )}
+                {activeNav === "atributos-tecnicos" && (
                   <svg
                     className="h-3.5 w-3.5 text-[#C6E96B] transition-transform group-hover:translate-x-0.5"
                     viewBox="0 0 24 24"
