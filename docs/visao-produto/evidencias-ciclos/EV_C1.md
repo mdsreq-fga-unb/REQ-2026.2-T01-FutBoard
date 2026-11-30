@@ -8,19 +8,15 @@
 
 ### Gravações e Atas
 
-| Evidência | Descrição |
-| :--- | :--- |
-| [Validação Cliente — US01](https://youtu.be/jytb0jdUH10) | Vídeo de validação da **US01** (Cadastrar macrociclo) com o cliente Marcus Vinicius. |
-| [Validação Cliente — US02](https://youtu.be/UvoZ22L7Od0) | Vídeo de validação da **US02** (Editar macrociclo) com o cliente Marcus Vinicius. |
-| [Validação Cliente — US04](https://youtu.be/Vrb2pxO-gQE) | Vídeo de validação da **US04** (Cadastrar mesociclo) com o cliente Marcus Vinicius. |
-| [Validação Cliente — US05](https://youtu.be/lUtvgRjILr8) | Vídeo de validação da **US05** (Editar mesociclo)  com o cliente Marcus Vinicius. |
-| [Validação Cliente — US07](https://youtu.be/w4jOr4qmkJI) | Vídeo de validação da **US07** (Cadastrar microciclo) com o cliente Marcus Vinicius. |
-| [Validação Cliente — US08](https://youtu.be/Iq24Y1mtWh4) | Vídeo de validação da **US08** (Editar microciclo) com o cliente Marcus Vinicius. |
-| [Gravação 22/10 (Reunião Cliente 5)](../../atas-reunioes/reunioes-cliente.md#reuniao-com-o-cliente-5) | Apresentação e validação da estrutura de periodização (macrociclo, mesociclo e microciclo) junto ao cliente Marcus Vinicius, alinhando o fluxo em árvore e as datas variáveis dos ciclos. |
-| [Ata 19/10 (Reunião Equipe 14)](../../atas-reunioes/reunioes-da-equipe.md#reuniao-da-equipe-14) | Divisão das histórias de usuário por iteração e organização da prototipação inicial de macro, meso e microciclo no Figma. |
-| [Ata 26/10 (Reunião Equipe 15)](../../atas-reunioes/reunioes-da-equipe.md#reuniao-da-equipe-15) | Apresentação e revisão dos protótipos de baixa fidelidade da periodização e alinhamento das regras de negócio e fluxo de navegação. |
-| [Print WhatsApp 27/10](../../assets/evidencias/whatsapp/whatsapp-2710-fluxo-arvore.png) | Vídeo do fluxo em árvore (macrociclo → mesociclo → microciclo) enviado ao cliente para validação das **US01, US02, US04, US05, US07 e US08**. |
-| [Print WhatsApp 28/10](../../assets/evidencias/whatsapp/whatsapp-2810-validacao-fluxo-arvore.png) | O cliente valida o fluxo em árvore ("Isso mesmo"). |
+| História / Registro | Validação do Protótipo (Representação) | Validação da Funcionalidade (Software) | Descrição |
+| :--- | :--- | :--- | :--- |
+| **[US01](../Requisitos-de-Software.md#rf01)** | [Print WhatsApp 27/10 — Envio](../../assets/evidencias/whatsapp/whatsapp-2710-fluxo-arvore.png)<br>[Print WhatsApp 28/10 — Validação](../../assets/evidencias/whatsapp/whatsapp-2810-validacao-fluxo-arvore.png) | [Validação Funcional — US01](https://youtu.be/jytb0jdUH10) | Cadastrar macrociclo: protótipo do fluxo em árvore validado via WhatsApp e funcionalidade validada em vídeo com o cliente Marcus Vinicius. |
+| **[US02](../Requisitos-de-Software.md#rf02)** | [Print WhatsApp 27/10 — Envio](../../assets/evidencias/whatsapp/whatsapp-2710-fluxo-arvore.png)<br>[Print WhatsApp 28/10 — Validação](../../assets/evidencias/whatsapp/whatsapp-2810-validacao-fluxo-arvore.png) | [Validação Funcional — US02](https://youtu.be/UvoZ22L7Od0) | Editar macrociclo: protótipo do fluxo em árvore validado via WhatsApp e funcionalidade validada em vídeo com o cliente Marcus Vinicius. |
+| **[US04](../Requisitos-de-Software.md#rf04)** | [Print WhatsApp 27/10 — Envio](../../assets/evidencias/whatsapp/whatsapp-2710-fluxo-arvore.png)<br>[Print WhatsApp 28/10 — Validação](../../assets/evidencias/whatsapp/whatsapp-2810-validacao-fluxo-arvore.png) | [Validação Funcional — US04](https://youtu.be/Vrb2pxO-gQE) | Cadastrar mesociclo: protótipo do fluxo em árvore validado via WhatsApp e funcionalidade validada em vídeo com o cliente Marcus Vinicius. |
+| **[US05](../Requisitos-de-Software.md#rf05)** | [Print WhatsApp 27/10 — Envio](../../assets/evidencias/whatsapp/whatsapp-2710-fluxo-arvore.png)<br>[Print WhatsApp 28/10 — Validação](../../assets/evidencias/whatsapp/whatsapp-2810-validacao-fluxo-arvore.png) | [Validação Funcional — US05](https://youtu.be/lUtvgRjILr8) | Editar mesociclo: protótipo do fluxo em árvore validado via WhatsApp e funcionalidade validada em vídeo com o cliente Marcus Vinicius. |
+| **[US07](../Requisitos-de-Software.md#rf07)** | [Print WhatsApp 27/10 — Envio](../../assets/evidencias/whatsapp/whatsapp-2710-fluxo-arvore.png)<br>[Print WhatsApp 28/10 — Validação](../../assets/evidencias/whatsapp/whatsapp-2810-validacao-fluxo-arvore.png) | [Validação Funcional — US07](https://youtu.be/w4jOr4qmkJI) | Cadastrar microciclo: protótipo do fluxo em árvore validado via WhatsApp e funcionalidade validada em vídeo com o cliente Marcus Vinicius. |
+| **[US08](../Requisitos-de-Software.md#rf08)** | [Print WhatsApp 27/10 — Envio](../../assets/evidencias/whatsapp/whatsapp-2710-fluxo-arvore.png)<br>[Print WhatsApp 28/10 — Validação](../../assets/evidencias/whatsapp/whatsapp-2810-validacao-fluxo-arvore.png) | [Validação Funcional — US08](https://youtu.be/Iq24Y1mtWh4) | Editar microciclo: protótipo do fluxo em árvore validado via WhatsApp e funcionalidade validada em vídeo com o cliente Marcus Vinicius. |
+| **Atas e Reuniões** | [Gravação 22/10 (Reunião Cliente 5)](../../atas-reunioes/reunioes-cliente.md#reuniao-com-o-cliente-5)<br>[Ata 19/10 (Reunião Equipe 14)](../../atas-reunioes/reunioes-da-equipe.md#reuniao-da-equipe-14)<br>[Ata 26/10 (Reunião Equipe 15)](../../atas-reunioes/reunioes-da-equipe.md#reuniao-da-equipe-15) | — | Apresentação da estrutura de periodização (macro, meso e microciclo) junto ao cliente Marcus Vinicius e alinhamento dos protótipos e regras de negócio. |
 
 ### Protótipos
 
@@ -171,4 +167,13 @@
     | A verificação integrada dos fluxos foi realizada com sucesso? | RN04 verificado em [`Evidencia RN04`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/issues/31#issuecomment-7288650450) | [x] |
     | A documentação e evidências da entrega estão atualizadas? | Esta página de evidências, atualizada em 29/11/2026. | [x] |
     | A funcionalidade da User Story desenvolvida foi validada pelo cliente? | [Validação US08](https://youtu.be/Iq24Y1mtWh4) | [x] |
+
+---
+
+<div class="admonition info">
+<p class="admonition-title">US disponíveis ao final da Iteração 7 (19/10/2026 a 26/10/2026)</p>
+<ul>
+<li>Nenhuma US completa (backend e frontend integrados) foi disponibilizada neste período.</li>
+</ul>
+</div>
 

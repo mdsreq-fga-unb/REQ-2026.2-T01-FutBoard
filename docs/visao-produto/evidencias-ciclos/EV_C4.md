@@ -8,15 +8,14 @@
 
 ### Gravações e Atas
 
-| Evidência | Descrição |
-| :--- | :--- |
-| [Print WhatsApp 12/11](../../assets/evidencias/whatsapp/whatsapp-1211-prototipos-iteracao-10.png) | Protótipo da **US25** enviado em 12/11; aguardando resposta do cliente. |
-| [Print WhatsApp 12/11](../../assets/evidencias/whatsapp/whatsapp-1211-prototipos-iteracao-10.png) | Protótipo da **US26** enviado em 12/11; aguardando resposta do cliente. |
-| [Print WhatsApp 12/11](../../assets/evidencias/whatsapp/whatsapp-1211-prototipos-iteracao-10.png) | Protótipo da **US32** enviado em 12/11; aguardando resposta do cliente. |
-| [Print WhatsApp 12/11](../../assets/evidencias/whatsapp/whatsapp-1211-prototipos-iteracao-10.png) | Protótipo da **US35** enviado em 12/11; aguardando resposta do cliente. |
-| [Print WhatsApp 12/11](../../assets/evidencias/whatsapp/whatsapp-1211-prototipos-iteracao-10.png) | Protótipo da **US38** enviado em 12/11; aguardando resposta do cliente. |
-| [Ata 02/11 (Reunião Equipe 16)](../../atas-reunioes/reunioes-da-equipe.md#reuniao-da-equipe-16) | Última reunião da equipe registrada; nenhuma reunião da equipe registrada no período desta iteração (09/11 a 16/11). |
-| [Print WhatsApp 12/11](../../assets/evidencias/whatsapp/whatsapp-1211-filtro-tempo.png) | O cliente prefere um filtro para alternar tempo absoluto e relativo nos gráficos, com o relativo calculado sobre o tempo total (**US26**). |
+| História / Registro | Validação do Protótipo (Representação) | Validação da Funcionalidade (Software) | Descrição |
+| :--- | :--- | :--- | :--- |
+| **[US25](../Requisitos-de-Software.md#rf25)** | [Print WhatsApp 12/11 — Envio](../../assets/evidencias/whatsapp/whatsapp-1211-prototipos-iteracao-10.png) | [Validação Funcional — US25](https://youtu.be/C3y7f0vbFWE) | Gerar relatório de treino: protótipo enviado em 12/11 ([EXC-04](../dor-dod.md#914-registro-de-excecoes-do-definition-of-ready-dor)) e funcionalidade validada em vídeo no software executável. |
+| **[US26](../Requisitos-de-Software.md#rf26)** | [Print WhatsApp 12/11 — Envio](../../assets/evidencias/whatsapp/whatsapp-1211-prototipos-iteracao-10.png)<br>[Print WhatsApp 12/11 — Validação D10](../../assets/evidencias/whatsapp/whatsapp-1211-filtro-tempo.png) | [Validação Funcional — US26](https://youtu.be/DzKu3H2TZ1o) | Alternar unidade de tempo: cliente define filtro para alternar tempo absoluto e relativo sobre o total (D10) e valida a funcionalidade em vídeo. |
+| **[US32](../Requisitos-de-Software.md#rf32)** | [Print WhatsApp 12/11 — Envio](../../assets/evidencias/whatsapp/whatsapp-1211-prototipos-iteracao-10.png) | [Validação Funcional — US32](https://youtu.be/C3y7f0vbFWE) | Registrar atributo técnico da atividade: protótipo enviado em 12/11 ([EXC-04](../dor-dod.md#914-registro-de-excecoes-do-definition-of-ready-dor)) e funcionalidade validada em vídeo no software executável. |
+| **[US35](../Requisitos-de-Software.md#rf35)** | [Print WhatsApp 12/11 — Envio](../../assets/evidencias/whatsapp/whatsapp-1211-prototipos-iteracao-10.png) | [Validação Funcional — US35](https://youtu.be/DzKu3H2TZ1o) | Consultar informação de espaço do treino: protótipo enviado em 12/11 ([EXC-04](../dor-dod.md#914-registro-de-excecoes-do-definition-of-ready-dor)) e funcionalidade validada em vídeo no software executável. |
+| **[US38](../Requisitos-de-Software.md#rf38)** | [Print WhatsApp 12/11 — Envio](../../assets/evidencias/whatsapp/whatsapp-1211-prototipos-iteracao-10.png) | [Validação Funcional — US38](https://youtu.be/DzKu3H2TZ1o) | Consultar informação de princípio tático do treino: protótipo enviado em 12/11 ([EXC-04](../dor-dod.md#914-registro-de-excecoes-do-definition-of-ready-dor)) e funcionalidade validada em vídeo no software executável. |
+| **Atas da Equipe** | [Ata 09/11 (Reunião Equipe 17)](../../atas-reunioes/reunioes-da-equipe.md#reuniao-da-equipe-17)<br>[Ata 12/11 (Reunião Equipe 18)](../../atas-reunioes/reunioes-da-equipe.md#reuniao-da-equipe-18) | — | Divisão dos protótipos e acompanhamento do desenvolvimento das histórias da Iteração 10. |
 
 ### Protótipos
 
@@ -124,4 +123,17 @@
     | A verificação integrada dos fluxos foi realizada com sucesso? | Fluxo integrado verificado em [`Evidencia Fluxo Integrado`](insira o link aqui) | [] |
     | A documentação e evidências da entrega estão atualizadas? | Esta página de evidências, atualizada em 29/11/2026. | [x] |
     | A funcionalidade da User Story desenvolvida foi validada pelo cliente? | [Validação US38](https://youtu.be/DzKu3H2TZ1o) | [x] |
+
+---
+
+<div class="admonition info">
+<p class="admonition-title">US disponíveis ao final da Iteração 10 (09/11/2026 a 16/11/2026)</p>
+<ul>
+<li><strong>US04</strong> — Cadastrar mesociclo</li>
+<li><strong>US05</strong> — Editar mesociclo</li>
+<li><strong>US10</strong> — Cadastrar princípio tático</li>
+<li><strong>US11</strong> — Editar princípio tático</li>
+<li><strong>US19</strong> — Cadastrar atividade na biblioteca</li>
+</ul>
+</div>
 

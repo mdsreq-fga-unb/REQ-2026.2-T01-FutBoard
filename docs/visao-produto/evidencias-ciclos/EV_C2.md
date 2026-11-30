@@ -8,23 +8,17 @@
 
 ### Gravações e Atas
 
-| Evidência | Descrição |
-| :--- | :--- |
-| [Validação Cliente — US10](https://youtu.be/ia-ayXJykKA) | Vídeo de validação da **US10** (Cadastrar princípio tático) com o cliente Marcus Vinicius. |
-| [Validação Cliente — US11](https://youtu.be/9pT__tOB93Y) | Vídeo de validação da **US11** (Editar princípio tático) com o cliente Marcus Vinicius. |
-| [Print WhatsApp 03/11](../../assets/evidencias/whatsapp/whatsapp-0311-validacao-iteracao-8.png) | Validação da **US16** (Cadastrar sessão), com a alteração do tempo da sessão (D06). |
-| [Print WhatsApp 03/11](../../assets/evidencias/whatsapp/whatsapp-0311-validacao-iteracao-8.png) | Validação da **US17** (Editar sessão), com a alteração do tempo da sessão (D06). |
-| [Print WhatsApp 03/11](../../assets/evidencias/whatsapp/whatsapp-0311-validacao-iteracao-8.png) | Validação da **US19** (Cadastrar atividade na biblioteca), com a alteração do tempo da atividade (D07). |
-| [Print WhatsApp 03/11](../../assets/evidencias/whatsapp/whatsapp-0311-validacao-iteracao-8.png) | Validação da **US20** (Editar atividade na biblioteca), com a alteração do tempo da atividade (D07). |
-| [Print WhatsApp 06/11](../../assets/evidencias/whatsapp/whatsapp-0611-validacao.png) | Validação da **US23** (Reutilizar atividade cadastrada). |
-| [Print WhatsApp 06/11](../../assets/evidencias/whatsapp/whatsapp-0611-validacao.png) | Validação da **US13** (Cadastrar atividade na sessão), já com o campo Ordem (D08). |
-| [Ata 26/10 (Reunião Equipe 15)](../../atas-reunioes/reunioes-da-equipe.md#reuniao-da-equipe-15) | Planejamento e distribuição das histórias de sessão de treino e biblioteca de atividades (US10, US11, US13, US16, US17, US19, US20, US23). |
-| [Ata 02/11 (Reunião Equipe 16)](../../atas-reunioes/reunioes-da-equipe.md#reuniao-da-equipe-16) | Revisão das entregas da iteração, validação das regras de negócio de atividades e confirmação da conclusão do fluxo de sessão. |
-| [Print WhatsApp 03/10](../../assets/evidencias/whatsapp/whatsapp-0310-principio-tatico.png) | O cliente define que princípios táticos e atributos técnicos são digitados e depois ficam disponíveis para seleção, e pede para trocar "comportamento" por "princípio tático" (**US10, US11, US19**). |
-| [Print WhatsApp 31/10](../../assets/evidencias/whatsapp/whatsapp-3110-prototipos-iteracao-8.png) | Vídeos dos protótipos das **US10, US11, US16, US17, US19 e US20** enviados para validação. |
-| [Print WhatsApp 03/11](../../assets/evidencias/whatsapp/whatsapp-0311-ordem-atividade.png) | O cliente pede o campo Ordem no lugar do Objetivo no cadastro da atividade na sessão (**US13, US16**). |
-| [Print WhatsApp 03/11](../../assets/evidencias/whatsapp/whatsapp-0311-alteracoes-enviadas.png) | Protótipos com as alterações pedidas enviados ao cliente. |
-| [Print WhatsApp 05/11](../../assets/evidencias/whatsapp/whatsapp-0511-prototipos-us13-us23.png) | Vídeos dos protótipos das **US13 e US23** enviados para validação. |
+| História / Registro | Validação do Protótipo (Representação) | Validação da Funcionalidade (Software) | Descrição |
+| :--- | :--- | :--- | :--- |
+| **[US10](../Requisitos-de-Software.md#rf10)** | [Print WhatsApp 03/10 — D04/D05](../../assets/evidencias/whatsapp/whatsapp-0310-principio-tatico.png)<br>[Print WhatsApp 31/10 — Envio](../../assets/evidencias/whatsapp/whatsapp-3110-prototipos-iteracao-8.png) | [Validação Funcional — US10](https://youtu.be/ia-ayXJykKA) | Cadastrar princípio tático: alinhamento do protótipo via WhatsApp e validação da funcionalidade em vídeo com o cliente Marcus Vinicius. |
+| **[US11](../Requisitos-de-Software.md#rf11)** | [Print WhatsApp 03/10 — D04/D05](../../assets/evidencias/whatsapp/whatsapp-0310-principio-tatico.png)<br>[Print WhatsApp 31/10 — Envio](../../assets/evidencias/whatsapp/whatsapp-3110-prototipos-iteracao-8.png) | [Validação Funcional — US11](https://youtu.be/9pT__tOB93Y) | Editar princípio tático: alinhamento do protótipo via WhatsApp e validação da funcionalidade em vídeo com o cliente Marcus Vinicius. |
+| **[US16](../Requisitos-de-Software.md#rf16)** | [Print WhatsApp 31/10 — Envio](../../assets/evidencias/whatsapp/whatsapp-3110-prototipos-iteracao-8.png)<br>[Print WhatsApp 03/11 — Validação](../../assets/evidencias/whatsapp/whatsapp-0311-validacao-iteracao-8.png) | [Validação Funcional — US16](https://youtu.be/oLt5PNrJ0cU?si=QVZwtGtM8krkfU13) | Cadastrar sessão: validação do protótipo (com ajuste do tempo da sessão — D06) e validação da funcionalidade no software executável. |
+| **[US17](../Requisitos-de-Software.md#rf17)** | [Print WhatsApp 31/10 — Envio](../../assets/evidencias/whatsapp/whatsapp-3110-prototipos-iteracao-8.png)<br>[Print WhatsApp 03/11 — Validação](../../assets/evidencias/whatsapp/whatsapp-0311-validacao-iteracao-8.png) | [Validação Funcional — US17](https://youtu.be/C3y7f0vbFWE) | Editar sessão: validação do protótipo (com ajuste do tempo da sessão — D06) e validação da funcionalidade no software executável. |
+| **[US19](../Requisitos-de-Software.md#rf19)** | [Print WhatsApp 31/10 — Envio](../../assets/evidencias/whatsapp/whatsapp-3110-prototipos-iteracao-8.png)<br>[Print WhatsApp 03/11 — Validação](../../assets/evidencias/whatsapp/whatsapp-0311-validacao-iteracao-8.png) | [Validação Funcional — US19](https://youtu.be/JUva0GdmFDw) | Cadastrar atividade na biblioteca: validação do protótipo (tempo na sessão — D07) e validação da funcionalidade no software executável. |
+| **[US20](../Requisitos-de-Software.md#rf20)** | [Print WhatsApp 31/10 — Envio](../../assets/evidencias/whatsapp/whatsapp-3110-prototipos-iteracao-8.png)<br>[Print WhatsApp 03/11 — Validação](../../assets/evidencias/whatsapp/whatsapp-0311-validacao-iteracao-8.png) | [Validação Funcional — US20](https://youtu.be/C3y7f0vbFWE) | Editar atividade na biblioteca: validação do protótipo (tempo na sessão — D07) e validação da funcionalidade no software executável. |
+| **[US23](../Requisitos-de-Software.md#rf23)** | [Print WhatsApp 05/11 — Envio](../../assets/evidencias/whatsapp/whatsapp-0511-prototipos-us13-us23.png)<br>[Print WhatsApp 06/11 — Validação](../../assets/evidencias/whatsapp/whatsapp-0611-validacao.png) | [Validação Funcional — US23](https://youtu.be/oLt5PNrJ0cU?si=QVZwtGtM8krkfU13) | Reutilizar atividade cadastrada: validação do protótipo via WhatsApp e validação da funcionalidade no software executável. |
+| **[US13](../Requisitos-de-Software.md#rf13)** | [Print WhatsApp 03/11 — Ordem](../../assets/evidencias/whatsapp/whatsapp-0311-ordem-atividade.png)<br>[Print WhatsApp 03/11 — Alterações](../../assets/evidencias/whatsapp/whatsapp-0311-alteracoes-enviadas.png)<br>[Print WhatsApp 05/11 — Envio](../../assets/evidencias/whatsapp/whatsapp-0511-prototipos-us13-us23.png)<br>[Print WhatsApp 06/11 — Validação](../../assets/evidencias/whatsapp/whatsapp-0611-validacao.png) | [Validação Funcional — US13](https://youtu.be/oLt5PNrJ0cU?si=QVZwtGtM8krkfU13) | Cadastrar atividade na sessão: validação do protótipo (com inclusão do campo Ordem — D08) e validação da funcionalidade no software executável. |
+| **Atas da Equipe** | [Ata 26/10 (Reunião Equipe 15)](../../atas-reunioes/reunioes-da-equipe.md#reuniao-da-equipe-15)<br>[Ata 02/11 (Reunião Equipe 16)](../../atas-reunioes/reunioes-da-equipe.md#reuniao-da-equipe-16) | — | Planejamento, distribuição e revisão das histórias de sessão de treino e biblioteca de atividades. |
 
 ### Protótipos
 
@@ -205,4 +199,14 @@
     | A verificação integrada dos fluxos foi realizada com sucesso? | Fluxo integrado verificado em [`Evidencia Fluxo Integrado`](insira o link aqui) | [] |
     | A documentação e evidências da entrega estão atualizadas? | Esta página de evidências, atualizada em 29/11/2026. | [x] |
     | A funcionalidade da User Story desenvolvida foi validada pelo cliente? | [Validação US13](https://youtu.be/oLt5PNrJ0cU?si=QVZwtGtM8krkfU13) | [x] |
+
+---
+
+<div class="admonition info">
+<p class="admonition-title">US disponíveis ao final da Iteração 8 (26/10/2026 a 02/11/2026)</p>
+<ul>
+<li><strong>US01</strong> — Cadastrar macrociclo</li>
+<li><strong>US02</strong> — Editar macrociclo</li>
+</ul>
+</div>
 

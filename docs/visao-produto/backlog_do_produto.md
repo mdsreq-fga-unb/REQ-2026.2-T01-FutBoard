@@ -159,4 +159,5 @@ O **RF29** (Anexar imagem à atividade) também tem valor 3, está em Q2 e tem f
 | Versão | Data | Descrição | Autor(es) | Artefato |
 | :---: | :---: | :--- | :--- | :---: |
 | `1.0` | 12/10/2026 | Versão consolidada referente à entrega da Unidade 02 | Rafael Wasconcelos | [Visualizar v1.0](https://mdsreq-fga-unb.github.io/REQ-2026.2-T01-FutBoard/Entrega-Unidade-02/visao-produto/Escopo_do_produto/) |
-| `2.0` | 15/11/2026 | Atualização referente à entrega da Unidade 03 | Rafael Wasconcelos | **Versão Atual** |
+| `2.0` | 15/11/2026 | Atualização referente à entrega da Unidade 03 | Rafael Wasconcelos | [Visualizar v2.0](https://mdsreq-fga-unb.github.io/REQ-2026.2-T01-FutBoard/Entrega-Unidade-03/visao-produto/backlog_do_produto/) |
+| `3.0` | 30/11/2026 | Atualização referente à entrega da Unidade 04 | Rafael Wasconcelos | **Versão Atual** |

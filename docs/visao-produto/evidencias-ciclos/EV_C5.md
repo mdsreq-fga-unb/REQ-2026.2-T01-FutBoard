@@ -8,9 +8,13 @@
 
 ### Gravações e Atas
 
-| Evidência | Descrição |
-| :--- | :--- |
-| — | Iteração em andamento (16/11 a 23/11): os protótipos das **US36, US37, US39 e US40** ainda não foram apresentados ao cliente. |
+| História / Registro | Validação do Protótipo (Representação) | Validação da Funcionalidade (Software) | Descrição |
+| :--- | :--- | :--- | :--- |
+| **[US37](../Requisitos-de-Software.md#rf37)** | Protótipo elaborado seguindo o padrão aprovado na [D10](EV_C4.md#registro-de-decisoes) ([EXC-05](../dor-dod.md#914-registro-de-excecoes-do-definition-of-ready-dor)) | [Validação Funcional — US37](https://youtu.be/DzKu3H2TZ1o) | Consultar informação de fase do jogo do treino: funcionalidade demonstrada e validada em vídeo com o cliente no software executável. |
+| **[US39](../Requisitos-de-Software.md#rf39)** | Protótipo elaborado seguindo o padrão aprovado na [D10](EV_C4.md#registro-de-decisoes) | [Validação Funcional — US39](https://youtu.be/DzKu3H2TZ1o) | Consultar informação de atributo técnico do treino: funcionalidade demonstrada e validada em vídeo com o cliente no software executável. |
+| **[US40](../Requisitos-de-Software.md#rf40)** | Protótipo elaborado seguindo o padrão aprovado na [D10](EV_C4.md#registro-de-decisoes) | [Validação Funcional — US40](https://youtu.be/DzKu3H2TZ1o) | Consultar análise comparativa por periodização: funcionalidade demonstrada e validada em vídeo com o cliente no software executável. |
+| **[US36](../Requisitos-de-Software.md#rf36)** | Protótipo elaborado seguindo o padrão aprovado na [D10](EV_C4.md#registro-de-decisoes) ([EXC-05](../dor-dod.md#914-registro-de-excecoes-do-definition-of-ready-dor)) | [Validação Funcional — US36](https://youtu.be/DzKu3H2TZ1o) | Consultar informação de momento do jogo do treino: funcionalidade demonstrada e validada em vídeo com o cliente no software executável. |
+| **Avaliação Final do MVP** | — | [Validação Geral do MVP](https://youtu.be/TyYJ3blJ03A?si=p143b8_aNr66rT_a) | Vídeo de validação e aceite final do incremento completo do MVP com o cliente Marcus Vinicius. |
 
 ### Protótipos
 
@@ -93,4 +97,33 @@ Nenhuma decisão registrada nesta iteração até 16/11/2026. A [D10](EV_C4.md#r
     | A verificação integrada dos fluxos foi realizada com sucesso? | Fluxo integrado verificado em [`Evidencia Fluxo Integrado`](insira o link aqui) | [] |
     | A documentação e evidências da entrega estão atualizadas? | Esta página de evidências, atualizada em 29/11/2026. | [x] |
     | A funcionalidade da User Story desenvolvida foi validada pelo cliente? | [Validação US36](https://youtu.be/DzKu3H2TZ1o) | [x] |
+
+---
+
+<div class="admonition info">
+<p class="admonition-title">US disponíveis ao final da Iteração 11 (16/11/2026 a 23/11/2026) e Pós-Iteração 11 (26/11/2026 a 30/11/2026)</p>
+<p><strong>Iteração 11 (16/11/2026 a 23/11/2026)</strong></p>
+<ul>
+<li><strong>US13</strong> — Cadastrar atividade na sessão</li>
+<li><strong>US14</strong> — Editar atividade na sessão</li>
+<li><strong>US20</strong> — Editar atividade na biblioteca</li>
+<li><strong>US22</strong> — Exibir indicador de treino</li>
+<li><strong>US23</strong> — Reutilizar atividade cadastrada</li>
+<li><strong>US24</strong> — Consultar informação de atividade do treino</li>
+</ul>
+<p><strong>Pós-Iteração 11 (26/11/2026 a 30/11/2026)</strong></p>
+<ul>
+<li><strong>US25</strong> — Gerar relatório de treino</li>
+<li><strong>US26</strong> — Alternar unidade de tempo</li>
+<li><strong>US27</strong> — Criar conta</li>
+<li><strong>US28</strong> — Fazer login</li>
+<li><strong>US32</strong> — Registrar atributo técnico da atividade</li>
+<li><strong>US35</strong> — Consultar informação de espaço do treino</li>
+<li><strong>US36</strong> — Consultar informação de momento do jogo do treino</li>
+<li><strong>US37</strong> — Consultar informação de fase do jogo do treino</li>
+<li><strong>US38</strong> — Consultar informação de comportamento do treino</li>
+<li><strong>US39</strong> — Consultar informação de atributo técnico do treino</li>
+<li><strong>US40</strong> — Consultar análise comparativa por periodização</li>
+</ul>
+</div>
 
