@@ -71,7 +71,7 @@
     | Os Requisitos Não Funcionais (RNFs) vinculados foram verificados? | RNF verificado em [`Evidencia RNF02`](insira o link aqui) | [] |
     | A verificação integrada dos fluxos foi realizada com sucesso? | Pendente: verificação ainda não registrada. | [] |
     | A documentação e evidências da entrega estão atualizadas? | Esta página de evidências, atualizada em 30/11/2026. | [x] |
-    | A funcionalidade da User Story desenvolvida foi validada pelo cliente? | Pendente validação da funcionalidade implementada. [Protótipo enviado — US25](../../assets/evidencias/whatsapp/whatsapp-1211-prototipos-iteracao-10.png) | [] |
+    | A funcionalidade da User Story desenvolvida foi validada pelo cliente? | [Validação US25](https://youtu.be/C3y7f0vbFWE) | [x] |
 
 === "US26"
 
@@ -84,7 +84,7 @@
     | Os Requisitos Não Funcionais (RNFs) vinculados foram verificados? | RNF verificado em [`Evidencia RNF02`](insira o link aqui) | [] |
     | A verificação integrada dos fluxos foi realizada com sucesso? | Pendente: verificação ainda não registrada. | [] |
     | A documentação e evidências da entrega estão atualizadas? | Esta página de evidências, atualizada em 29/11/2026. | [x] |
-    | A funcionalidade da User Story desenvolvida foi validada pelo cliente? | Pendente validação da funcionalidade implementada. [Protótipo enviado — US26](../../assets/evidencias/whatsapp/whatsapp-1211-prototipos-iteracao-10.png) | [] |
+    | A funcionalidade da User Story desenvolvida foi validada pelo cliente? | [Validação US26](https://youtu.be/DzKu3H2TZ1o) | [x] |
 
 === "US32"
 
@@ -97,7 +97,7 @@
     | Os Requisitos Não Funcionais (RNFs) vinculados foram verificados? | RNF verificado em [`Evidencia RNF02`](insira o link aqui) | [] |
     | A verificação integrada dos fluxos foi realizada com sucesso? | Pendente: verificação ainda não registrada. | [] |
     | A documentação e evidências da entrega estão atualizadas? | Esta página de evidências, atualizada em 29/11/2026. | [x] |
-    | A funcionalidade da User Story desenvolvida foi validada pelo cliente? | Pendente validação da funcionalidade implementada. [Protótipo enviado — US32](../../assets/evidencias/whatsapp/whatsapp-1211-prototipos-iteracao-10.png) | [] |
+    | A funcionalidade da User Story desenvolvida foi validada pelo cliente? | [Validação US32](https://youtu.be/C3y7f0vbFWE) | [x] |
 
 === "US35"
 
@@ -110,7 +110,7 @@
     | Os Requisitos Não Funcionais (RNFs) vinculados foram verificados? | RNF verificado em [`Evidencia RNF02`](insira o link aqui) | [] |
     | A verificação integrada dos fluxos foi realizada com sucesso? | Pendente: verificação ainda não registrada. | [] |
     | A documentação e evidências da entrega estão atualizadas? | Esta página de evidências, atualizada em 29/11/2026. | [x] |
-    | A funcionalidade da User Story desenvolvida foi validada pelo cliente? | Pendente validação da funcionalidade implementada. [Protótipo enviado — US35](../../assets/evidencias/whatsapp/whatsapp-1211-prototipos-iteracao-10.png) | [] |
+    | A funcionalidade da User Story desenvolvida foi validada pelo cliente? | [Validação US35](https://youtu.be/DzKu3H2TZ1o) | [x] |
 
 === "US38"
 
@@ -123,5 +123,5 @@
     | Os Requisitos Não Funcionais (RNFs) vinculados foram verificados? | RNF verificado em [`Evidencia RNF02`](insira o link aqui) | [] |
     | A verificação integrada dos fluxos foi realizada com sucesso? | Pendente: verificação ainda não registrada. | [] |
     | A documentação e evidências da entrega estão atualizadas? | Esta página de evidências, atualizada em 29/11/2026. | [x] |
-    | A funcionalidade da User Story desenvolvida foi validada pelo cliente? | Pendente validação da funcionalidade implementada. [Protótipo enviado — US38](../../assets/evidencias/whatsapp/whatsapp-1211-prototipos-iteracao-10.png) | [] |
+    | A funcionalidade da User Story desenvolvida foi validada pelo cliente? | [Validação US38](https://youtu.be/DzKu3H2TZ1o) | [x] |
 

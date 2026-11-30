@@ -53,7 +53,7 @@ Nenhuma decisão registrada nesta iteração até 16/11/2026. A [D10](EV_C4.md#r
     | Os Requisitos Não Funcionais (RNFs) vinculados foram verificados? | RNF verificado em [`Evidencia RNF02`](insira o link aqui) | [] |
     | A verificação integrada dos fluxos foi realizada com sucesso? | Pendente: verificação ainda não registrada. | [] |
     | A documentação e evidências da entrega estão atualizadas? | Esta página de evidências, atualizada em 29/11/2026. | [x] |
-    | A funcionalidade da User Story desenvolvida foi validada pelo cliente? | Pendente: protótipo e funcionalidade ainda não apresentados ao cliente. | [] |
+    | A funcionalidade da User Story desenvolvida foi validada pelo cliente? | [Validação US37](https://youtu.be/DzKu3H2TZ1o) | [x] |
 
 === "US39"
 
@@ -66,7 +66,7 @@ Nenhuma decisão registrada nesta iteração até 16/11/2026. A [D10](EV_C4.md#r
     | Os Requisitos Não Funcionais (RNFs) vinculados foram verificados? | RNF verificado em [`Evidencia RNF02`](insira o link aqui) | [] |
     | A verificação integrada dos fluxos foi realizada com sucesso? | Pendente: verificação ainda não registrada. | [] |
     | A documentação e evidências da entrega estão atualizadas? | Esta página de evidências, atualizada em 29/11/2026. | [x] |
-    | A funcionalidade da User Story desenvolvida foi validada pelo cliente? | Pendente: protótipo e funcionalidade ainda não apresentados ao cliente. | [] |
+    | A funcionalidade da User Story desenvolvida foi validada pelo cliente? | [Validação US39](https://youtu.be/DzKu3H2TZ1o) | [x] |
 
 === "US40"
 
@@ -79,7 +79,7 @@ Nenhuma decisão registrada nesta iteração até 16/11/2026. A [D10](EV_C4.md#r
     | Os Requisitos Não Funcionais (RNFs) vinculados foram verificados? | RNF verificado em [`Evidencia RNF02`](insira o link aqui) | [] |
     | A verificação integrada dos fluxos foi realizada com sucesso? | Pendente: verificação ainda não registrada. | [] |
     | A documentação e evidências da entrega estão atualizadas? | Esta página de evidências, atualizada em 29/11/2026. | [x] |
-    | A funcionalidade da User Story desenvolvida foi validada pelo cliente? | Pendente: protótipo e funcionalidade ainda não apresentados ao cliente. | [] |
+    | A funcionalidade da User Story desenvolvida foi validada pelo cliente? | [Validação US40](https://youtu.be/DzKu3H2TZ1o) | [x] |
 
 === "US36"
 
@@ -92,5 +92,5 @@ Nenhuma decisão registrada nesta iteração até 16/11/2026. A [D10](EV_C4.md#r
     | Os Requisitos Não Funcionais (RNFs) vinculados foram verificados? | RNF verificado em [`Evidencia RNF02`](insira o link aqui) | [] |
     | A verificação integrada dos fluxos foi realizada com sucesso? | Pendente: verificação ainda não registrada. | [] |
     | A documentação e evidências da entrega estão atualizadas? | Esta página de evidências, atualizada em 29/11/2026. | [x] |
-    | A funcionalidade da User Story desenvolvida foi validada pelo cliente? | Pendente: protótipo e funcionalidade ainda não apresentados ao cliente. | [] |
+    | A funcionalidade da User Story desenvolvida foi validada pelo cliente? | [Validação US36](https://youtu.be/DzKu3H2TZ1o) | [x] |
 
