@@ -1,0 +1,19 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block branding %}
+<div id="site-name">
+  <a class="futboard-brand" href="{% url 'admin:index' %}">
+    <span class="futboard-brand-mark" aria-hidden="true">F</span>
+    <span>{{ site_header }}</span>
+  </a>
+</div>
+{% if user.is_anonymous %}
+  {% include "admin/color_theme_toggle.html" %}
+{% endif %}
+{% endblock %}
+
+{% block responsive %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'usuarios/css/futboard-admin.css' %}">
+{% endblock %}

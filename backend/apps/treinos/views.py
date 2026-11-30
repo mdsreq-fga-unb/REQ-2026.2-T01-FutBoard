@@ -16,6 +16,7 @@ from .models import (
     TIPOLOGIAS_MAPA,
     AtividadeBiblioteca,
     AtividadeSessao,
+    AtributoTecnico,
     ComportamentoTatico,
     Sessao,
     calcular_indicadores_treino,
@@ -30,6 +31,7 @@ from .serializers import (
     AnaliseComparativaTreinoSerializer,
     AtividadeBibliotecaSerializer,
     AtividadeSessaoSerializer,
+    AtributoTecnicoSerializer,
     ComportamentoTaticoSerializer,
     FiltrosAnaliseComparativaSerializer,
     IndicadoresTreinoSerializer,
@@ -142,6 +144,13 @@ class ComportamentoTaticoDetailView(generics.RetrieveUpdateAPIView):
 
     queryset = ComportamentoTatico.objects.all()
     serializer_class = ComportamentoTaticoSerializer
+
+
+class AtributoTecnicoListCreateView(generics.ListCreateAPIView):
+    """US32: lista atributos técnicos reutilizáveis e cadastra novos nomes."""
+
+    queryset = AtributoTecnico.objects.all()
+    serializer_class = AtributoTecnicoSerializer
 
 
 class AtividadeBibliotecaListCreateView(generics.ListCreateAPIView):

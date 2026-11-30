@@ -208,6 +208,32 @@ origem CSRF confiável, configure `DJANGO_CSRF_TRUSTED_ORIGINS` no backend com
 [Conexão externa ao Render Postgres](https://render.com/docs/postgresql-creating-connecting#external-connections) ·
 [Comando createsuperuser do Django](https://docs.djangoproject.com/en/5.2/ref/django-admin/#createsuperuser)
 
+#### Arquivos estáticos do Admin no Render
+
+O WhiteNoise serve os arquivos de `backend/staticfiles` com `DJANGO_DEBUG=0`.
+No painel do Render, confira o runtime do serviço em **Settings**.
+
+- Para **Docker**, com **Root Directory** vazio, use `backend/Dockerfile` em **Dockerfile
+  Path** e `backend` em **Docker Build Context Directory**. Se **Root Directory** for
+  `backend`, use `Dockerfile` e `.`, respectivamente. Deixe **Docker Command** vazio para
+  usar o `CMD` da imagem, que executa `collectstatic` e as migrações antes de iniciar o
+  Gunicorn na porta `PORT`.
+- Para **Python**, com **Root Directory** em `backend`, o **Build Command** deve instalar
+  as dependências com `pip install -r requirements.txt`. Use o **Start Command** abaixo.
+  Se **Root Directory** estiver na raiz do repositório, prefixe os dois comandos com
+  `cd backend &&`.
+
+```sh
+python manage.py collectstatic --noinput && python manage.py migrate --noinput && exec gunicorn --bind "0.0.0.0:${PORT:-8000}" futboard_core.wsgi:application
+```
+
+Se o runtime Python já executa migrações em **Pre-Deploy Command**, mantenha essa etapa e
+remova `python manage.py migrate --noinput &&` do **Start Command**.
+
+Use as variáveis de ambiente existentes, incluindo `DJANGO_DEBUG=0`, e faça um novo deploy
+da revisão publicada. Confira a coleta e a inicialização do Gunicorn nos logs. Em
+`/admin/login/`, verifique na aba Rede se os CSS `base` e `futboard-admin` retornam HTTP 200.
+
 ---
 
 ## CI/CD
