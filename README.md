@@ -37,45 +37,16 @@ Desenvolvido no contexto da disciplina de **Requisitos de Software da Universida
 
 O **MVP (Produto Mínimo Viável)** encontra-se implementado e disponibilizado em ambiente web, permitindo que suas funcionalidades sejam acessadas e demonstradas sem necessidade de instalação local.
 
-## Funcionalidades
+##  Funcionalidades
 
-O **FutBoard** reúne funcionalidades voltadas ao planejamento, gerenciamento e análise de treinamentos de futebol, permitindo à comissão técnica organizar suas atividades e acompanhar indicadores esportivos em uma única plataforma.
+O **FutBoard** centraliza o planejamento, gerenciamento e análise dos treinamentos de futebol, oferecendo à comissão técnica as seguintes funcionalidades:
 
-### 🔐 Autenticação e Controle de Acesso
-- Cadastro e autenticação de usuários por e-mail e senha.
-- Controle de acesso mediante aprovação de contas.
-- Gerenciamento de solicitações de acesso, incluindo aprovação, recusa e revogação.
-
-### 📅 Planejamento e Periodização Esportiva
-- Criação, edição e consulta de macrociclos, mesociclos e microciclos.
-- Organização hierárquica dos ciclos de treinamento.
-- Planejamento de sessões vinculadas aos respectivos microciclos.
-
-### ⚽ Gerenciamento de Treinamentos
-- Cadastro, edição e consulta de sessões de treinamento.
-- Registro de atividades realizadas em cada sessão.
-- Associação de informações técnicas e táticas às atividades.
-- Organização das sessões conforme o planejamento esportivo.
-
-### 📚 Biblioteca de Atividades
-- Cadastro, edição e consulta de atividades de treinamento.
-- Reutilização de atividades previamente cadastradas.
-- Gerenciamento de comportamentos táticos e atributos técnicos.
-
-### 📊 Dashboard Analítico
-- Visualização de indicadores gerais dos treinamentos.
-- Gráficos relacionados às atividades, comportamentos táticos e atributos técnicos.
-- Análise da distribuição dos treinamentos por diferentes dimensões esportivas.
-- Filtros por período e ciclos de treinamento.
-- Análises comparativas para apoiar a avaliação do planejamento esportivo.
-
-### 📄 Relatórios de Treinamento
-- Consulta de informações consolidadas de sessões de treinamento.
-- Geração de relatórios individuais em PDF.
-- Apresentação de indicadores e gráficos relacionados às atividades realizadas.
-
-> **Nota:** As funcionalidades descritas correspondem aos recursos implementados no projeto. A disponibilidade no ambiente publicado depende da versão implantada.
-
+- 🔐 **Autenticação e Controle de Acesso:** Cadastro, login e gerenciamento de permissões de usuários.
+- 📅 **Periodização Esportiva:** Organização do planejamento em macrociclos, mesociclos e microciclos.
+- ⚽ **Sessões de Treinamento:** Registro e gerenciamento de sessões e suas atividades.
+- 📚 **Biblioteca de Atividades:** Cadastro e reutilização de atividades, comportamentos táticos e atributos técnicos.
+- 📊 **Dashboard Analítico:** Visualização de indicadores, gráficos e análises comparativas dos treinamentos.
+- 📄 **Relatórios:** Geração de relatórios individuais de sessões de treinamento em PDF.
 ## Implantação da Aplicação
 
 O FutBoard está hospedado na plataforma **Render**, permitindo o acesso à aplicação web sem necessidade de instalação local.
