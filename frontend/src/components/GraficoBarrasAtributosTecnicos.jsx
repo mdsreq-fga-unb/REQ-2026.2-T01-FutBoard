@@ -28,8 +28,7 @@ export default function GraficoBarrasAtributosTecnicos({
   titulo = "Atributos Técnicos",
   estadoVazio = false,
   carregando = false,
-  erro = "",
-  mensagemVazio = "Nenhuma atividade com atributo técnico encontrada para os filtros aplicados.",
+  mensagemVazio = "Nenhuma atributo técnico registrado no período.",
   unidadeTempo = "minutos",
 }) {
   const [itemHover, setItemHover] = useState(null);
@@ -151,7 +150,7 @@ export default function GraficoBarrasAtributosTecnicos({
         <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#8A8D80]">
           {titulo}
         </span>
-        {!carregando && !erro && itensExibidos.length > 0 && (
+        {!carregando && itensExibidos.length > 0 && (
           <span className="font-mono text-xs font-medium text-[#10281E]">
             {exibirPercentual
               ? `100% = ${formatarMinutos(referenciaPercentual)}`
@@ -160,7 +159,7 @@ export default function GraficoBarrasAtributosTecnicos({
         )}
       </div>
 
-      {/* Estados de Carregamento, Erro ou Vazio */}
+      {/* Estados de Carregamento ou Vazio */}
       {carregando ? (
         <div className="flex h-56 flex-col items-center justify-center text-center">
           <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#F5F2EA] text-[#0E3A29]">
@@ -180,16 +179,6 @@ export default function GraficoBarrasAtributosTecnicos({
           </div>
           <p className="mt-3 text-xs text-[#8A8D80]">
             Carregando atributos técnicos...
-          </p>
-        </div>
-      ) : erro ? (
-        <div
-          role="alert"
-          className="flex h-56 flex-col items-center justify-center rounded-xl border border-red-200 bg-red-50/60 p-4 text-center"
-        >
-          <p className="text-xs font-semibold text-red-800">{erro}</p>
-          <p className="mt-1 text-[11px] text-red-600">
-            Verifique a conexão com o servidor ou tente atualizar os dados.
           </p>
         </div>
       ) : itensExibidos.length === 0 ? (

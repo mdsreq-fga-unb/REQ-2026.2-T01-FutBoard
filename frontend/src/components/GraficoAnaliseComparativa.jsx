@@ -404,13 +404,11 @@ function SubGraficoVerticalPeriodizacao({
  */
 export default function GraficoAnaliseComparativa({
   dadosComparativos = null,
-  macrocicloSelecionado = "",
   filtros = {},
   onChangeFiltro = null,
   onLimparFiltros = null,
   principiosDisponiveis = [],
   carregando = false,
-  erro = "",
   unidadeTempo = "minutos",
 }) {
   const metrica = unidadeTempo === "percentual" ? "percentual" : "minutos";
@@ -441,25 +439,25 @@ export default function GraficoAnaliseComparativa({
       chave: "microciclos",
       titulo: "Tempo por Microciclo",
       itens: comparativos.microciclos,
-      mensagemVazioGrupo: "Nenhum microciclo cadastrado nesta temporada.",
+      mensagemVazioGrupo: "Nenhuma dado da periodização cadastrado",
     },
     {
       chave: "mesociclos",
       titulo: "Tempo por Mesociclo",
       itens: comparativos.mesociclos,
-      mensagemVazioGrupo: "Nenhum mesociclo cadastrado nesta temporada.",
+      mensagemVazioGrupo: "Nenhuma dado da periodização cadastrado",
     },
     {
       chave: "meses",
       titulo: "Tempo por Mês",
       itens: comparativos.meses,
-      mensagemVazioGrupo: "Nenhum mês registrado no intervalo da temporada.",
+      mensagemVazioGrupo: "Nenhuma dado da periodização cadastrado",
     },
     {
       chave: "sessoes",
       titulo: "Tempo por Sessão",
       itens: comparativos.sessoes,
-      mensagemVazioGrupo: "Nenhuma sessão de treino cadastrada nesta temporada.",
+      mensagemVazioGrupo: "Nenhuma dado da periodização cadastrado",
     },
   ];
 
@@ -557,19 +555,8 @@ export default function GraficoAnaliseComparativa({
         )}
       </div>
 
-      {/* Tratamento de estados: Sem Macrociclo, Carregando, Erro, Aviso de Estado Vazio e Grid de Gráficos */}
-      {!macrocicloSelecionado ? (
-        <div className="flex h-56 flex-col items-center justify-center rounded-2xl border border-dashed border-[#E4DFD2] bg-[#FAF9F5] p-6 text-center">
-          <p className="text-sm font-semibold text-[#10281E]">
-            Selecione ou cadastre um macrociclo para visualizar a análise
-            comparativa por periodização.
-          </p>
-          <p className="mt-1 text-xs text-[#8A8D80]">
-            O macrociclo é utilizado como contexto obrigatório da temporada
-            (US41).
-          </p>
-        </div>
-      ) : carregando ? (
+      {/* Tratamento de estados: Carregando ou Grid 2x2 com os 4 gráficos verticais */}
+      {carregando ? (
         <div className="flex h-64 flex-col items-center justify-center text-center">
           <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#F5F2EA] text-[#0E3A29]">
             <svg
@@ -590,55 +577,19 @@ export default function GraficoAnaliseComparativa({
             Carregando análise comparativa por periodização...
           </p>
         </div>
-      ) : erro ? (
-        <div
-          role="alert"
-          className="flex h-56 flex-col items-center justify-center rounded-xl border border-red-200 bg-red-50/60 p-6 text-center"
-        >
-          <p className="text-xs font-semibold text-red-800">{erro}</p>
-          <p className="mt-1 text-[11px] text-red-600">
-            Não foi possível consultar a análise comparativa da temporada.
-          </p>
-        </div>
       ) : (
-        <>
-          {/* Banner informativo quando não há atividades correspondentes aos filtros aplicados (RN07) */}
-          {dadosComparativos?.estado_vazio && (
-            <div
-              role="status"
-              className="mb-4 flex items-center justify-between gap-3 rounded-xl border border-[#E4DFD2] bg-[#F5F2EA]/70 px-4 py-3 text-xs text-[#10281E]"
-            >
-              <span>
-                {dadosComparativos.mensagem ||
-                  "Nenhuma atividade encontrada na temporada para os filtros aplicados."}
-              </span>
-              {temFiltroConteudoAtivo &&
-                typeof onLimparFiltros === "function" && (
-                  <button
-                    type="button"
-                    onClick={onLimparFiltros}
-                    className="shrink-0 rounded-lg bg-[#0E3A29] px-3 py-1.5 text-[11px] font-semibold text-white transition hover:bg-[#10281E]"
-                  >
-                    Restaurar filtros
-                  </button>
-                )}
-            </div>
-          )}
-
-          {/* Grid 2x2 com os 4 gráficos verticais sempre à mostra (Tempo por Microciclo, Mesociclo, Mês e Sessão) */}
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-            {todasCategorias.map((cat) => (
-              <SubGraficoVerticalPeriodizacao
-                key={cat.chave}
-                titulo={cat.titulo}
-                tipoGrupo={cat.chave}
-                itens={cat.itens}
-                metrica={metrica}
-                mensagemVazioGrupo={cat.mensagemVazioGrupo}
-              />
-            ))}
-          </div>
-        </>
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+          {todasCategorias.map((cat) => (
+            <SubGraficoVerticalPeriodizacao
+              key={cat.chave}
+              titulo={cat.titulo}
+              tipoGrupo={cat.chave}
+              itens={cat.itens}
+              metrica={metrica}
+              mensagemVazioGrupo={cat.mensagemVazioGrupo}
+            />
+          ))}
+        </div>
       )}
     </div>
   );

@@ -21,10 +21,10 @@ export default function GraficoRoscaEspaco({
   espacos = [],
   categorias = [],
   minutosTotais = 0,
-  unidade = "ambos", // "minutos" | "percentual" | "ambos"
-  onToggleUnidade,
+  unidadeTempo = "minutos", // "minutos" | "percentual"
 }) {
   const [itemHover, setItemHover] = useState(null);
+  const unidade = unidadeTempo === "percentual" ? "percentual" : "minutos";
 
   // Usa categorias (todas as 4) ou espacos
   const fonteDados = categorias.length > 0 ? categorias : espacos;
@@ -136,37 +136,11 @@ export default function GraficoRoscaEspaco({
         </div>
 
         <div className="flex items-center gap-2">
-          {/* Seletor de Unidade [ Min | % ] conforme protótipo */}
-          {onToggleUnidade && (
-            <div className="inline-flex rounded-lg border border-[#E4DFD2] bg-[#F5F2EA]/60 p-0.5 text-[11px] font-mono">
-              <button
-                type="button"
-                onClick={() => onToggleUnidade("minutos")}
-                className={`rounded-md px-2.5 py-1 font-semibold transition ${
-                  unidade === "minutos"
-                    ? "bg-[#10281E] text-white shadow-xs"
-                    : "text-[#8A8D80] hover:text-[#10281E]"
-                }`}
-              >
-                Min
-              </button>
-              <button
-                type="button"
-                onClick={() => onToggleUnidade("percentual")}
-                className={`rounded-md px-2.5 py-1 font-semibold transition ${
-                  unidade === "percentual"
-                    ? "bg-[#10281E] text-white shadow-xs"
-                    : "text-[#8A8D80] hover:text-[#10281E]"
-                }`}
-              >
-                %
-              </button>
-            </div>
-          )}
-
           {temDados && (
             <span className="hidden font-mono text-xs font-medium text-[#10281E] sm:inline-block">
-              {totalMinutosCalculado} min líquidos
+              {unidade === "percentual"
+                ? `100% = ${totalMinutosCalculado} min`
+                : `${totalMinutosCalculado} min líquidos`}
             </span>
           )}
         </div>
