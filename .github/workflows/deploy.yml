@@ -6,6 +6,7 @@ on:
       - main
       - Entrega-Unidade-01
       - Entrega-Unidade-02
+      - Entrega-Unidade-03
 
 permissions:
   contents: write
