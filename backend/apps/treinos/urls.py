@@ -14,7 +14,6 @@ from .views import (
     IndicadoresTreinoView,
     InformacoesAtividadesTreinoView,
     InformacoesAtributosTecnicosTreinoView,
-    InformacoesComportamentosTreinoView,
     InformacoesEspacoTreinoView,
     RelatorioSessaoView,
     SessaoDetailView,
@@ -98,10 +97,5 @@ urlpatterns = [
         "espacos/",
         InformacoesEspacoTreinoView.as_view(),
         name="informacoes-espaco-treino",
-    ),
-    path(
-        "comportamentos-treino/",
-        InformacoesComportamentosTreinoView.as_view(),
-        name="informacoes-comportamentos-treino",
     ),
 ]
