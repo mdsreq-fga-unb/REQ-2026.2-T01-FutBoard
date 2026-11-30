@@ -123,11 +123,21 @@ export default function MacrociclosPage({ onSelectNav }) {
         dispararToast("Macrociclo atualizado com sucesso.");
       } else {
         const resposta = await api.post("/ciclos/macrociclos/", payload);
+        const novoMacro = formatarMacrociclo(resposta.data);
         setMacrociclos((prev) => [
-          formatarMacrociclo(resposta.data),
+          novoMacro,
           ...prev,
         ]);
         dispararToast("Macrociclo cadastrado com sucesso.");
+        setModalOpen(false);
+        setMacroEditando(null);
+        if (onSelectNav) {
+          onSelectNav("mesociclos", {
+            abrirCadastro: true,
+            defaultMacrocicloId: novoMacro?.id,
+          });
+        }
+        return;
       }
 
       setModalOpen(false);

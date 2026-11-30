@@ -30,6 +30,7 @@ const paginasInternas = {
 
 export default function App() {
   const [pagina, setPagina] = useState("dashboard");
+  const [contextoNavegacao, setContextoNavegacao] = useState(null);
   const [usuario, setUsuario] = useState(null);
   const [verificando, setVerificando] = useState(true);
   const [aviso, setAviso] = useState(null);
@@ -64,8 +65,9 @@ export default function App() {
     };
   }, []);
 
-  async function selecionarPagina(destino) {
+  async function selecionarPagina(destino, opcoes = null) {
     if (destino !== "sair") {
+      setContextoNavegacao(opcoes);
       setPagina(destino);
       return;
     }
@@ -109,5 +111,10 @@ export default function App() {
   }
 
   const PaginaInterna = paginasInternas[pagina] ?? DashboardPage;
-  return <PaginaInterna onSelectNav={selecionarPagina} />;
+  return (
+    <PaginaInterna
+      onSelectNav={selecionarPagina}
+      contextoNavegacao={contextoNavegacao}
+    />
+  );
 }

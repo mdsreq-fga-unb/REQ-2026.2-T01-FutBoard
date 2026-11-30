@@ -38,6 +38,7 @@ export default function SessaoModal({
   isOpen,
   initialData = null,
   microciclos = [],
+  defaultMicrocicloId = null,
   onClose,
   onSave,
 }) {
@@ -55,7 +56,9 @@ export default function SessaoModal({
       ? String(initialData.microcicloId)
       : initialData?.microciclo !== undefined && initialData?.microciclo !== null
         ? String(initialData.microciclo)
-        : "",
+        : defaultMicrocicloId !== undefined && defaultMicrocicloId !== null
+          ? String(defaultMicrocicloId)
+          : "",
   );
   const [erro, setErro] = useState("");
 

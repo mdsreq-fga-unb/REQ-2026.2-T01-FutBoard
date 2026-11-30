@@ -11,6 +11,7 @@ export default function MesocicloModal({
   isOpen,
   initialData = null,
   macrociclos = [],
+  defaultMacrocicloId = null,
   onClose,
   onSave,
 }) {
@@ -30,6 +31,7 @@ export default function MesocicloModal({
 
   const [macrocicloId, setMacrocicloId] = useState(
     initialData?.macrociclo ||
+      defaultMacrocicloId ||
       (macrociclosAtivos.length > 0 ? macrociclosAtivos[0].id : ""),
   );
   const [erro, setErro] = useState("");
