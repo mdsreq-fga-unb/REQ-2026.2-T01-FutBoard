@@ -7,6 +7,8 @@ from django.test import TransactionTestCase
 from django.urls import reverse
 from rest_framework.test import APITestCase
 
+from apps.usuarios.test_utils import UsuarioAprovadoMixin
+
 from .models import AtividadeBiblioteca, AtividadeSessao, AtributoTecnico
 
 
@@ -31,7 +33,7 @@ def criar_sessao(registro_apps):
     )
 
 
-class AtributoTecnicoApiTests(APITestCase):
+class AtributoTecnicoApiTests(UsuarioAprovadoMixin, APITestCase):
     dados_atividade = {
         "nome": "Exercício de domínio",
         "tipologia": "Dinâmica de Passe",
@@ -40,9 +42,11 @@ class AtributoTecnicoApiTests(APITestCase):
 
     @classmethod
     def setUpTestData(cls):
+        super().setUpTestData()
         cls.sessao = criar_sessao(apps)
 
     def setUp(self):
+        super().setUp()
         self.catalogo = reverse("treinos:atributo-tecnico-list-create")
         self.biblioteca = reverse("treinos:biblioteca-list-create")
         self.atividades_sessao = reverse("treinos:atividade-sessao-list-create")
