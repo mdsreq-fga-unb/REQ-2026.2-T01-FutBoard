@@ -14,7 +14,7 @@ import React, { useState } from "react";
 export default function GraficoBarrasComportamentosTreino({
   comportamentos = [],
   minutosTotaisLiquidos = 0,
-  titulo = "Comportamentos do Treino",
+  titulo = "Princípios táticos",
   estadoVazio = false,
   carregando = false,
   mensagemVazio = "Sem atividades com comportamento no período.",
