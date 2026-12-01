@@ -53,9 +53,8 @@ A solução **FutBoard** posiciona-se para ocupar essa lacuna operacional: uma f
 
 Para viabilizar economicamente a aplicação e garantir que ela seja financeiramente acessível ao clube, a implantação será dividida em duas etapas técnicas:
 
-- **Fase de Desenvolvimento e Validação (Custo Zero):** Durante a criação e testes dos protótipos com o técnico, a aplicação operará em camadas gratuitas (Free Tier). A interface web será hospedada na Vercel, enquanto a API e a lógica de negócio rodarão no Render, permitindo validar os fluxos em campo com custo zero de infraestrutura.
-- **Fase de Produção Definitiva (Migração para VPS):** Para a entrega final, garantindo alta disponibilidade e maior velocidade de resposta, o sistema será migrado para um Servidor Virtual Privado (VPS) em provedores consolidados como AWS (Lightsail) ou DigitalOcean.
-- **Custos Operacionais Estimados:** O investimento financeiro para manter a plataforma ativa será restrito à aquisição de um domínio próprio de aproximadamente R$ 40,00 anuais, e à mensalidade do servidor virtual, cujos planos de entrada variam entre US$ 5,00 e US$ 7,00 mensais (cerca de R$ 25,00 a R$ 40,00/mês).
+- **Fase de Desenvolvimento, Validação e Entrega Atual (Custo Zero — Hospedagem Mantida no Render):** A aplicação (frontend, backend e banco de dados) foi implantada e disponibilizada na camada gratuita do **Render** ([acessar aplicação](https://req-2026-2-t01-futboard-1.onrender.com/)). Embora o plano inicial previsse a migração para uma infraestrutura paga dedicada (VPS / Railway), após apresentação do comparativo de custos e disponibilidade ao cliente, o treinador optou formalmente por **manter a aplicação na hospedagem gratuita nesta etapa**, deixando a migração para uma análise futura de viabilidade ([ver evidência da decisão do cliente](interacao-equipe-cliente.md#evidencia-hospedagem-gratuita) | [ver print do WhatsApp](../assets/evidencias/whatsapp/whatsapp-3011-hospedagem-gratuita.png)).
+- **Evolução Futura Opcional (Migração para VPS / Railway):** Caso o clube decida migrar futuramente para eliminar o tempo de reativação após inatividade da camada gratuita, o investimento estimado permanecerá restrito a planos de entrada entre US$ 5,00 e US$ 7,00 mensais (cerca de R$ 27,50 a R$ 40,00/mês).
 
 ## 2.6 Viabilidade da Proposta
 

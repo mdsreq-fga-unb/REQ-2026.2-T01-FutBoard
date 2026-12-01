@@ -13,7 +13,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 
 > **Nota sobre a Situação dos Requisitos e o Status das Iterações:** No [Cronograma](cronogramas-entregas.md), uma iteração marcada como *Finalizada* indica o encerramento da janela temporal daquele ciclo semanal. Já a **Situação** de cada Requisito Funcional no catálogo abaixo reflete seu estágio real de desenvolvimento e verificação frente ao [Definition of Done (DoD)](dor-dod.md#92-definition-of-done-dod) e às branches do repositório:
 >
-> - **Concluído:** 100% dos critérios do DoD comprovados e código integrado na branch `main`.
+> - **Concluído:** 100% dos critérios do DoD comprovados, funcionalidade validada pelo cliente e código integrado na branch `main` (situação atual de todos os **28 RFs do MVP**).
 > - **Em verificação:** Funcionalidade implementada (front-end e back-end) e integrada na branch `staging` via Pull Request aprovado, em etapa de comprovação final do checklist do DoD (publicação de resultados de testes/RNFs, validação da funcionalidade executável com o cliente e integração na `main`).
 > - **Em desenvolvimento:** Requisito em construção ativa em branch de feature ou com Pull Request aberto em revisão para a `staging`.
 > - **Prototipado:** Requisito do MVP com critérios de aceitação, regras de negócio e protótipo de baixa fidelidade elaborados, aguardando codificação.
@@ -71,7 +71,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 
 
 <details id="rf01" markdown>
-<summary>RF01 · Cadastrar macrociclo<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 07</span><span>Produto: CP02</span></span></summary>
+<summary>RF01 · Cadastrar macrociclo<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 07</span><span>Produto: CP02</span></span></summary>
 
 
 
@@ -118,7 +118,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf02" markdown>
-<summary>RF02 · Editar macrociclo<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 07</span><span>Produto: CP02</span></span></summary>
+<summary>RF02 · Editar macrociclo<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 07</span><span>Produto: CP02</span></span></summary>
 
 
 
@@ -201,7 +201,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf04" markdown>
-<summary>RF04 · Cadastrar mesociclo<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 07</span><span>Produto: CP02</span></span></summary>
+<summary>RF04 · Cadastrar mesociclo<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 07</span><span>Produto: CP02</span></span></summary>
 
 
 
@@ -247,7 +247,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf05" markdown>
-<summary>RF05 · Editar mesociclo<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 07</span><span>Produto: CP02</span></span></summary>
+<summary>RF05 · Editar mesociclo<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 07</span><span>Produto: CP02</span></span></summary>
 
 
 
@@ -330,7 +330,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf07" markdown>
-<summary>RF07 · Cadastrar microciclo<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 07</span><span>Produto: CP02</span></span></summary>
+<summary>RF07 · Cadastrar microciclo<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 07</span><span>Produto: CP02</span></span></summary>
 
 
 
@@ -376,7 +376,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf08" markdown>
-<summary>RF08 · Editar microciclo<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 07</span><span>Produto: CP02</span></span></summary>
+<summary>RF08 · Editar microciclo<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 07</span><span>Produto: CP02</span></span></summary>
 
 
 
@@ -458,7 +458,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf10" markdown>
-<summary>RF10 · Cadastrar princípio tático<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 08</span><span>Produto: CP01</span></span></summary>
+<summary>RF10 · Cadastrar princípio tático<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 08</span><span>Produto: CP01</span></span></summary>
 
 
 
@@ -504,7 +504,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf11" markdown>
-<summary>RF11 · Editar princípio tático<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 08</span><span>Produto: CP01</span></span></summary>
+<summary>RF11 · Editar princípio tático<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 08</span><span>Produto: CP01</span></span></summary>
 
 
 
@@ -585,7 +585,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf13" markdown>
-<summary>RF13 · Cadastrar atividade na sessão<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 08</span><span>Produto: CP01</span></span></summary>
+<summary>RF13 · Cadastrar atividade na sessão<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 08</span><span>Produto: CP01</span></span></summary>
 
 
 
@@ -637,7 +637,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf14" markdown>
-<summary>RF14 · Editar atividade na sessão<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 09</span><span>Produto: CP01</span></span></summary>
+<summary>RF14 · Editar atividade na sessão<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 09</span><span>Produto: CP01</span></span></summary>
 
 
 
@@ -723,7 +723,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf16" markdown>
-<summary>RF16 · Cadastrar sessão<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 08</span><span>Produto: CP01</span></span></summary>
+<summary>RF16 · Cadastrar sessão<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 08</span><span>Produto: CP01</span></span></summary>
 
 
 
@@ -773,7 +773,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf17" markdown>
-<summary>RF17 · Editar sessão<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 08</span><span>Produto: CP01</span></span></summary>
+<summary>RF17 · Editar sessão<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 08</span><span>Produto: CP01</span></span></summary>
 
 
 
@@ -859,7 +859,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf19" markdown>
-<summary>RF19 · Cadastrar atividade na biblioteca<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 08</span><span>Produto: CP01</span></span></summary>
+<summary>RF19 · Cadastrar atividade na biblioteca<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 08</span><span>Produto: CP01</span></span></summary>
 
 
 
@@ -880,11 +880,11 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 **Critérios de Aceitação**
 
 - Ao preencher os dados de uma nova atividade na área "Biblioteca", o sistema deve aplicar o cálculo automático de área e classificar a dimensão, salvando de forma independente no catálogo.
-- A atividade pode ser salva mantendo campos de momento de jogo, atributos técnicos, princípios táticos, fases de jogo totalmente em branco (opcionais).
+- A atividade pode ser salva mantendo campos de momento de jogo, atributos técnicos, princípios táticos, fases de jogo, tempo, ordem totalmente em branco (opcionais).
 
 **Regras de Negócio Associadas**
 
-- **[RN01](#rn01) · Cálculo da Área por Jogador:** A área por jogador em metros quadrados é calculada pela fórmula:<br><br><code>Área (m²/jogador) = (Comprimento × Largura) ÷ Nº de Jogadores</code><br><br>Obrigatório para atividades com orientação de **Aquisição**, **Aplicação** e **Equilíbrio de Carga**. Dispensado para atividades de **PDI** (Proposta de Desenvolvimento Individual), nas quais comprimento, largura e jogadores são opcionais.
+- **[RN01](#rn01) · Cálculo da Área por Jogador:** A área por jogador em metros quadrados é calculada pela fórmula:<br><br><code>Área (m²/jogador) = (Comprimento × Largura) ÷ Nº de Jogadores</code><br><br>
 - **[RN02](#rn02) · Classificação Automática da Dimensão do Espaço:** A dimensão do espaço não é digitada pelo usuário, sendo classificada automaticamente pelo sistema a partir do resultado do cálculo da área por jogador (em <code>m²/jogador</code>, considerando valores inteiros ou decimais em intervalos contínuos):<br>• <strong>≤ 100,0 m²/jogador:</strong> Espaço Reduzido (Pequeno)<br>• <strong>> 100,0 e ≤ 200,0 m²/jogador:</strong> Espaço Médio (inclui valores decimais entre 100 e 101 m²/jogador, como 100,5 m²/jogador)<br>• <strong>> 200,0 m²/jogador:</strong> Espaço Amplo (Grande)<br>• <strong>Sem dimensões delimitadas (ex.: PDI):</strong> Não Definido
 - **[RN05](#rn05) · Preenchimento Condicional pelo Objetivo Central:** O preenchimento dos campos de momento do jogo, fase do jogo, princípio tático e atributo técnico é **opcional** por atividade. O preenchimento deve respeitar o foco do exercício (ex.: se o objetivo principal for tático de reação pós-perda, o fundamento de passe não deve ser marcado como atributo técnico, evitando distorções nos indicadores de desenvolvimento técnico individual). Essa condição é aplicada por **decisão do usuário (autonomia metodológica da equipe técnica) apoiada por orientação ao técnico**, e não por validação restritiva ou bloqueio automático do sistema, permitindo que a comissão técnica selecione livremente apenas as categorias correspondentes ao objetivo central planejado para a atividade.
 
@@ -907,7 +907,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf20" markdown>
-<summary>RF20 · Editar atividade na biblioteca<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 08</span><span>Produto: CP01</span></span></summary>
+<summary>RF20 · Editar atividade na biblioteca<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 08</span><span>Produto: CP01</span></span></summary>
 
 
 
@@ -992,7 +992,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf22" markdown>
-<summary>RF22 · Exibir indicador de treino<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 09</span><span>Produto: CP03</span></span></summary>
+<summary>RF22 · Exibir indicador de treino<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 09</span><span>Produto: CP03</span></span></summary>
 
 
 
@@ -1042,7 +1042,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf23" markdown>
-<summary>RF23 · Reutilizar atividade cadastrada<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 08</span><span>Produto: CP01</span></span></summary>
+<summary>RF23 · Reutilizar atividade cadastrada<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 08</span><span>Produto: CP01</span></span></summary>
 
 
 
@@ -1091,7 +1091,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf24" markdown>
-<summary>RF24 · Consultar informação de atividade do treino<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 09</span><span>Produto: CP03</span></span></summary>
+<summary>RF24 · Consultar informação de atividade do treino<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 09</span><span>Produto: CP03</span></span></summary>
 
 
 
@@ -1139,7 +1139,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf25" markdown>
-<summary>RF25 · Gerar relatório de treino<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 10</span><span>Produto: CP04</span></span></summary>
+<summary>RF25 · Gerar relatório de treino<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 10</span><span>Produto: CP04</span></span></summary>
 
 
 
@@ -1188,7 +1188,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf26" markdown>
-<summary>RF26 · Alternar unidade de tempo<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em desenvolvimento</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 10</span><span>Produto: CP03</span></span></summary>
+<summary>RF26 · Alternar unidade de tempo<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 10</span><span>Produto: CP03</span></span></summary>
 
 
 
@@ -1236,7 +1236,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf27" markdown>
-<summary>RF27 · Criar conta<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 09</span><span>Produto: CP05</span></span></summary>
+<summary>RF27 · Criar conta<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 09</span><span>Produto: CP05</span></span></summary>
 
 
 
@@ -1283,7 +1283,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf28" markdown>
-<summary>RF28 · Fazer login<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 09</span><span>Produto: CP05</span></span></summary>
+<summary>RF28 · Fazer login<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 09</span><span>Produto: CP05</span></span></summary>
 
 
 
@@ -1444,7 +1444,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf32" markdown>
-<summary>RF32 · Registrar atributo técnico da atividade<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em desenvolvimento</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 10</span><span>Produto: CP01</span></span></summary>
+<summary>RF32 · Registrar atributo técnico da atividade<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 10</span><span>Produto: CP01</span></span></summary>
 
 
 
@@ -1565,7 +1565,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf35" markdown>
-<summary>RF35 · Consultar informação de espaço do treino<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 10</span><span>Produto: CP03</span></span></summary>
+<summary>RF35 · Consultar informação de espaço do treino<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 10</span><span>Produto: CP03</span></span></summary>
 
 
 
@@ -1615,7 +1615,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf36" markdown>
-<summary>RF36 · Consultar informação de momento do jogo do treino<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 11</span><span>Produto: CP03</span></span></summary>
+<summary>RF36 · Consultar informação de momento do jogo do treino<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 11</span><span>Produto: CP03</span></span></summary>
 
 
 
@@ -1664,7 +1664,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf37" markdown>
-<summary>RF37 · Consultar informação de fase do jogo do treino<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em verificação</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 11</span><span>Produto: CP03</span></span></summary>
+<summary>RF37 · Consultar informação de fase do jogo do treino<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 11</span><span>Produto: CP03</span></span></summary>
 
 
 
@@ -1713,7 +1713,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf38" markdown>
-<summary>RF38 · Consultar informação de princípio tático do treino<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Em desenvolvimento</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 10</span><span>Produto: CP03</span></span></summary>
+<summary>RF38 · Consultar informação de princípio tático do treino<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 10</span><span>Produto: CP03</span></span></summary>
 
 
 
@@ -1762,7 +1762,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf39" markdown>
-<summary>RF39 · Consultar informação de atributo técnico do treino<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Prototipado</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 11</span><span>Produto: CP03</span></span></summary>
+<summary>RF39 · Consultar informação de atributo técnico do treino<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 11</span><span>Produto: CP03</span></span></summary>
 
 
 
@@ -1801,7 +1801,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 - [x] A User Story está rastreável
 - [x] A User Story está mensurável
 - [x] A User Story foi prototipada
-- [ ] A User Story foi validada com o cliente *(protótipo elaborado em EV_C5; aguardando validação com o cliente)*
+- [ ] A User Story foi validada com o cliente *(protótipo elaborado em EV_C5; entrada em construção registrada como exceção [EXC-05](dor-dod.md#914-registro-de-excecoes-do-definition-of-ready-dor) e validada no software executável no DoD)*
 
 
 **Evidências**
@@ -1811,7 +1811,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 </details>
 
 <details id="rf40" markdown>
-<summary>RF40 · Consultar análise comparativa por periodização<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Prototipado</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 11</span><span>Produto: CP03</span></span></summary>
+<summary>RF40 · Consultar análise comparativa por periodização<span class='rf-summary-status'><span>Entrega: MVP</span><span>Situação: Concluído</span><span>Itera&ccedil;&atilde;o: Itera&ccedil;&atilde;o 11</span><span>Produto: CP03</span></span></summary>
 
 
 
@@ -1853,7 +1853,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 - [x] A User Story está rastreável
 - [x] A User Story está mensurável
 - [x] A User Story foi prototipada
-- [ ] A User Story foi validada com o cliente *(protótipo elaborado em EV_C5; aguardando validação com o cliente)*
+- [ ] A User Story foi validada com o cliente *(protótipo elaborado em EV_C5; entrada em construção registrada como exceção [EXC-05](dor-dod.md#914-registro-de-excecoes-do-definition-of-ready-dor) e validada no software executável no DoD)*
 
 
 **Evidências**
@@ -1936,6 +1936,8 @@ O sistema deve armazenar as senhas dos usuários exclusivamente como hash bcrypt
 - **Comunicação segura:** verificar que a comunicação em produção utiliza HTTPS com certificado válido.
 - **Escopo dos dados:** inspecionar os modelos, formulários e APIs para confirmar que não são coletados dados pessoais nominais ou biométricos dos atletas.
 
+[Consultar evidências do RNF01 →](evidencias-rnfs/RNF01.md)
+
 </details>
 
 <details id="rnf02" markdown>
@@ -1953,6 +1955,8 @@ A interface deve adaptar automaticamente seu layout à resolução do dispositiv
 
 - Executar os principais fluxos da aplicação nas larguras de 360 px (mobile), 768 px (tablet) e 1366 px (desktop).
 - Verificar que os componentes permanecem legíveis e acessíveis, sem cortes, sobreposições ou necessidade de rolagem horizontal na página.
+
+[Consultar evidências do RNF02 →](evidencias-rnfs/RNF02.md)
 
 </details>
 
@@ -1979,6 +1983,8 @@ O sistema deve permitir que o treinador ou auxiliar técnico conclua o cadastro 
 - Iniciar a medição ao acionar o cadastro da sessão e encerrá-la após a confirmação do registro completo das três atividades, incluindo suas classificações táticas e técnicas conforme o treino de referência.
 - Verificar que o tempo total é estritamente inferior a 120 segundos, que os dados estão corretamente registrados, que as dimensões do espaço são calculadas automaticamente e que a duração total da sessão corresponde a 75 minutos.
 
+[Consultar evidências do RNF03 →](evidencias-rnfs/RNF03.md)
+
 </details>
 
 <details id="rnf04" markdown>
@@ -1999,6 +2005,8 @@ Os gráficos e indicadores do dashboard devem ser recalculados e atualizados em 
 - Medir o intervalo entre a confirmação de sucesso da operação e a atualização completa dos gráficos e indicadores afetados.
 - Verificar que cada atualização ocorre em até cinco segundos, sem recarregamento manual da página pelo usuário responsável, e que os indicadores refletem corretamente os dados persistidos.
 - Verificar que outro usuário conectado consegue visualizar os dados atualizados ao recarregar manualmente a página.
+
+[Consultar evidências do RNF04 →](evidencias-rnfs/RNF04.md)
 
 </details>
 

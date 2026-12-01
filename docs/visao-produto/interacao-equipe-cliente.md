@@ -50,3 +50,27 @@ O cliente participará ativamente na revisão de artefatos concretos em diferent
 - **Critérios de Aceitação:** São elaborados pela equipe para tornar cada história de usuário objetivamente testável. O cliente os valida a cada ciclo do RAD, validando se as o desenvolvimento está andado de acordo com suas expectativas. 
 
 
+## 7.4 Decisões de Transição de Dados e Hospedagem Validadas com o Cliente { #alinhamentos-transicao-e-hospedagem }
+
+Na etapa final de entrega e implantação do MVP (*Cutover*), duas decisões operacionais foram alinhadas e confirmadas diretamente pelo técnico Marcus Vinicius via WhatsApp:
+
+### 1. Adoção do "Marco Zero" sem Importação da Planilha Anterior { #evidencia-marco-zero }
+
+O cliente informou que encerrou o macrociclo que estava registrado na planilha legada e iniciará um novo planejamento de temporada (novo macrociclo voltado à Copa São Paulo) diretamente no **FutBoard**, inserindo manualmente os novos treinos e dispensando a importação ou carga dos dados da planilha anterior ([abrir imagem em tamanho original](../assets/evidencias/whatsapp/whatsapp-3011-marco-zero-planilha.png)):
+
+<figure markdown="span" style="text-align: center; margin: 1.5em 0;">
+  ![Confirmação do cliente sobre iniciar novo macrociclo sem importar dados da planilha anterior](../assets/evidencias/whatsapp/whatsapp-3011-marco-zero-planilha.png){ width="85%" style="border-radius: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.08);" }
+  <figcaption>Figura 1: Evidência do alinhamento com o cliente confirmando o início de um novo macrociclo para a Copa São Paulo e a não importação dos dados da planilha anterior.</figcaption>
+</figure>
+
+### 2. Manutenção da Aplicação em Hospedagem Gratuita (Sem Migração Imediata para VPS/Railway) { #evidencia-hospedagem-gratuita }
+
+Após a equipe apresentar ao cliente o comparativo técnico e financeiro entre a hospedagem atual gratuita (**Render Free**) e a migração para infraestrutura paga dedicada (**VPS / Railway Hobby** a US$ 5/mês para eliminar a hibernação por inatividade), o cliente optou por **manter a plataforma na hospedagem gratuita no momento**, postergando uma eventual migração para avaliação futura de viabilidade ([abrir imagem em tamanho original](../assets/evidencias/whatsapp/whatsapp-3011-hospedagem-gratuita.png)):
+
+<figure markdown="span" style="text-align: center; margin: 1.5em 0;">
+  ![Decisão do cliente sobre manter o sistema em hospedagem gratuita](../assets/evidencias/whatsapp/whatsapp-3011-hospedagem-gratuita.png){ width="85%" style="border-radius: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.08);" }
+  <figcaption>Figura 2: Evidência da resposta do cliente optando por manter a aplicação em hospedagem gratuita (Render) sem migrar para servidor pago no momento.</figcaption>
+</figure>
+
+
+
