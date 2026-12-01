@@ -1129,7 +1129,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 - [x] A User Story está rastreável
 - [x] A User Story está mensurável
 - [x] A User Story foi prototipada
-- [ ] A User Story foi validada com o cliente *(protótipo enviado em 12/11; entrada em construção registrada como exceção [EXC-03](dor-dod.md#914-registro-de-excecoes-do-definition-of-ready-dor))*
+- [x] A User Story foi validada com o cliente *(protótipo enviado em 12/11; entrada em construção registrada como exceção [EXC-03](dor-dod.md#914-registro-de-excecoes-do-definition-of-ready-dor))*
 
 
 **Evidências**
@@ -1178,7 +1178,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 - [x] A User Story está rastreável
 - [x] A User Story está mensurável
 - [x] A User Story foi prototipada
-- [ ] A User Story foi validada com o cliente *(protótipo enviado em 12/11; entrada em construção registrada como exceção [EXC-04](dor-dod.md#914-registro-de-excecoes-do-definition-of-ready-dor))*
+- [x] A User Story foi validada com o cliente *(protótipo enviado em 12/11; entrada em construção registrada como exceção [EXC-04](dor-dod.md#914-registro-de-excecoes-do-definition-of-ready-dor))*
 
 
 **Evidências**
@@ -1481,7 +1481,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 - [x] A User Story está rastreável
 - [x] A User Story está mensurável
 - [x] A User Story foi prototipada
-- [ ] A User Story foi validada com o cliente *(protótipo enviado em 12/11; entrada em construção registrada como exceção [EXC-04](dor-dod.md#914-registro-de-excecoes-do-definition-of-ready-dor))*
+- [x] A User Story foi validada com o cliente *(protótipo enviado em 12/11; entrada em construção registrada como exceção [EXC-04](dor-dod.md#914-registro-de-excecoes-do-definition-of-ready-dor))*
 
 
 **Evidências**
@@ -1605,7 +1605,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 - [x] A User Story está rastreável
 - [x] A User Story está mensurável
 - [x] A User Story foi prototipada
-- [ ] A User Story foi validada com o cliente *(protótipo enviado em 12/11; entrada em construção registrada como exceção [EXC-04](dor-dod.md#914-registro-de-excecoes-do-definition-of-ready-dor))*
+- [x] A User Story foi validada com o cliente *(protótipo enviado em 12/11; entrada em construção registrada como exceção [EXC-04](dor-dod.md#914-registro-de-excecoes-do-definition-of-ready-dor))*
 
 
 **Evidências**
@@ -1654,7 +1654,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 - [x] A User Story está rastreável
 - [x] A User Story está mensurável
 - [x] A User Story foi prototipada
-- [ ] A User Story foi validada com o cliente *(protótipo elaborado em EV_C5; construção antecipada registrada como exceção [EXC-05](dor-dod.md#914-registro-de-excecoes-do-definition-of-ready-dor))*
+- [x] A User Story foi validada com o cliente *(protótipo elaborado em EV_C5; construção antecipada registrada como exceção [EXC-05](dor-dod.md#914-registro-de-excecoes-do-definition-of-ready-dor))*
 
 
 **Evidências**
@@ -1703,7 +1703,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 - [x] A User Story está rastreável
 - [x] A User Story está mensurável
 - [x] A User Story foi prototipada
-- [ ] A User Story foi validada com o cliente *(protótipo elaborado em EV_C5; construção antecipada registrada como exceção [EXC-05](dor-dod.md#914-registro-de-excecoes-do-definition-of-ready-dor))*
+- [x] A User Story foi validada com o cliente *(protótipo elaborado em EV_C5; construção antecipada registrada como exceção [EXC-05](dor-dod.md#914-registro-de-excecoes-do-definition-of-ready-dor))*
 
 
 **Evidências**
@@ -1752,7 +1752,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 - [x] A User Story está rastreável
 - [x] A User Story está mensurável
 - [x] A User Story foi prototipada
-- [ ] A User Story foi validada com o cliente *(protótipo enviado em 12/11; entrada em construção registrada como exceção [EXC-04](dor-dod.md#914-registro-de-excecoes-do-definition-of-ready-dor))*
+- [x] A User Story foi validada com o cliente *(protótipo enviado em 12/11; entrada em construção registrada como exceção [EXC-04](dor-dod.md#914-registro-de-excecoes-do-definition-of-ready-dor))*
 
 
 **Evidências**
@@ -1801,7 +1801,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 - [x] A User Story está rastreável
 - [x] A User Story está mensurável
 - [x] A User Story foi prototipada
-- [ ] A User Story foi validada com o cliente *(protótipo elaborado em EV_C5; entrada em construção registrada como exceção [EXC-05](dor-dod.md#914-registro-de-excecoes-do-definition-of-ready-dor) e validada no software executável no DoD)*
+- [x] A User Story foi validada com o cliente *(protótipo elaborado em EV_C5; entrada em construção registrada como exceção [EXC-05](dor-dod.md#914-registro-de-excecoes-do-definition-of-ready-dor) e validada no software executável no DoD)*
 
 
 **Evidências**
@@ -1853,7 +1853,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 - [x] A User Story está rastreável
 - [x] A User Story está mensurável
 - [x] A User Story foi prototipada
-- [ ] A User Story foi validada com o cliente *(protótipo elaborado em EV_C5; entrada em construção registrada como exceção [EXC-05](dor-dod.md#914-registro-de-excecoes-do-definition-of-ready-dor) e validada no software executável no DoD)*
+- [x] A User Story foi validada com o cliente *(protótipo elaborado em EV_C5; entrada em construção registrada como exceção [EXC-05](dor-dod.md#914-registro-de-excecoes-do-definition-of-ready-dor) e validada no software executável no DoD)*
 
 
 **Evidências**
