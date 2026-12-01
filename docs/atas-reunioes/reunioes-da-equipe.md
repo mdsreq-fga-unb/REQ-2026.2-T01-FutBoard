@@ -1,6 +1,6 @@
 # Reuniões da equipe
 
-**Período:** 20/08/2026 - 26/10/2026
+**Período:** 20/08/2026 - 30/11/2026
 
 Esta aba reúne as atas das reuniões internas da equipe. Algumas reuniões também contaram com a participação do monitor Eduardo Lobo Moreira.
 
@@ -485,6 +485,82 @@ acesse diretamente pelo link: [https://youtu.be/uiq7P6KYAPY](https://youtu.be/ui
     - **[(5:20–6:41)](https://youtu.be/uiq7P6KYAPY?t=320)** Atualização do cronograma e revisão das entregas previstas.
     - **[(6:41–11:08)](https://youtu.be/uiq7P6KYAPY?t=401)** Detalhamento das práticas e processos de Engenharia de Requisitos aplicados ao projeto.
     - **[(11:08–13:53)](https://youtu.be/uiq7P6KYAPY?t=668)** Demonstração do andamento da aplicação e consolidação das lições aprendidas da unidade.
+
+| Participante | Reunião | Função |
+| :--- | :---: | :--- |
+| Giovana Martins De Brito | ✅ | Membro da equipe |
+| Guilherme Lorenzi Ventura | ✅ | Membro da equipe |
+| Guilherme Nascimento Tegnoué | ✅ | Membro da equipe |
+| Gustavo Rodrigues de Noronha | ✅ | Líder da equipe |
+| Leonardo Lopes Cruz | ✅ | Membro da equipe |
+| Rafael Silva Wasconcelos | ✅ | Membro da equipe |
+| Eduardo Lobo Moreira | ❌ | Monitor da equipe |
+
+---
+
+## Unidade 04
+
+### Reunião da equipe 20
+
+<p class="reuniao-data">segunda-feira, 23/11/2026 - 20h</p>
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/fE8KYj8np8Q" title="Reunião da equipe 20" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+acesse diretamente pelo link: [https://youtu.be/fE8KYj8np8Q](https://youtu.be/fE8KYj8np8Q)
+
+- **Pontos principais:**
+    - **[(0:03–4:59)](https://youtu.be/fE8KYj8np8Q?t=3)** Revisão de pendências do DoD, diagnóstico de falhas no CI de back-end e alinhamento sobre a validação das funcionalidades com o cliente.
+    - **[(8:36–12:48)](https://youtu.be/fE8KYj8np8Q?t=516)** Levantamento do status das Iterações 9 e 10 (US22, US24, US25, US27 e US28), refinamentos visuais da interface e plano de regularização do cronograma.
+    - **[(13:57–16:30)](https://youtu.be/fE8KYj8np8Q?t=837)** Repasse das entregas da biblioteca de atividades e dos indicadores/gráficos do dashboard (US19, US20, US22 e US24) entre front-end e back-end.
+    - **[(17:37–25:40)](https://youtu.be/fE8KYj8np8Q?t=1057)** Planejamento da entrega final (30/11) e divisão das histórias da Iteração 11 (gráficos analíticos e análise comparativa), QA e atualização da documentação no GitPages.
+
+| Participante | Reunião | Função |
+| :--- | :---: | :--- |
+| Giovana Martins De Brito | ✅ | Membro da equipe |
+| Guilherme Lorenzi Ventura | ✅ | Membro da equipe |
+| Guilherme Nascimento Tegnoué | ❌ | Membro da equipe |
+| Gustavo Rodrigues de Noronha | ✅ | Líder da equipe |
+| Leonardo Lopes Cruz | ✅ | Membro da equipe |
+| Rafael Silva Wasconcelos | ✅ | Membro da equipe |
+| Eduardo Lobo Moreira | ❌ | Monitor da equipe |
+
+---
+
+### Reunião da equipe 21
+
+<p class="reuniao-data">quinta-feira, 26/11/2026 - 20h</p>
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/HuOUEK-whU4" title="Reunião da equipe 21" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+acesse diretamente pelo link: [https://youtu.be/HuOUEK-whU4](https://youtu.be/HuOUEK-whU4)
+
+- **Pontos principais:**
+    - **[(0:05–2:28)](https://youtu.be/HuOUEK-whU4?t=5)** Acompanhamento das histórias pendentes entre back-end e front-end e divisão proporcional das 15 issues da Unidade 3 entre os integrantes da equipe.
+    - **[(2:36–3:54)](https://youtu.be/HuOUEK-whU4?t=156)** Alinhamento das atividades de QA com execução e registro das evidências de testes unitários nas issues do GitHub e fechamento das USs em andamento.
+
+| Participante | Reunião | Função |
+| :--- | :---: | :--- |
+| Giovana Martins De Brito | ✅ | Membro da equipe |
+| Guilherme Lorenzi Ventura | ❌ | Membro da equipe |
+| Guilherme Nascimento Tegnoué | ✅ | Membro da equipe |
+| Gustavo Rodrigues de Noronha | ❌ | Líder da equipe |
+| Leonardo Lopes Cruz | ✅ | Membro da equipe |
+| Rafael Silva Wasconcelos | ✅ | Membro da equipe |
+| Eduardo Lobo Moreira | ❌ | Monitor da equipe |
+
+---
+
+### Reunião da equipe 22
+
+<p class="reuniao-data">segunda-feira, 30/11/2026 - 20h</p>
+
+<iframe width="560" height="315" src="https://drive.google.com/file/d/1dAdkYAw6lN-1MrjfDDB58z8Dpjdn0BdX/preview" title="Reunião da equipe 22" frameborder="0" allow="autoplay" allowfullscreen></iframe>
+acesse diretamente pelo link: [https://drive.google.com/file/d/1dAdkYAw6lN-1MrjfDDB58z8Dpjdn0BdX/view?usp=sharing](https://drive.google.com/file/d/1dAdkYAw6lN-1MrjfDDB58z8Dpjdn0BdX/view?usp=sharing)
+
+- **Pontos principais:**
+    - **[(00:00–02:24)](https://drive.google.com/file/d/1dAdkYAw6lN-1MrjfDDB58z8Dpjdn0BdX/view?usp=sharing&t=0s)** Apresentação e revisão da Visão de Produto e Projeto.
+    - **[(02:25–04:50)](https://drive.google.com/file/d/1dAdkYAw6lN-1MrjfDDB58z8Dpjdn0BdX/view?usp=sharing&t=2m25s)** Apresentação dos Requisitos de Software consolidados e atualizados.
+    - **[(04:50–07:58)](https://drive.google.com/file/d/1dAdkYAw6lN-1MrjfDDB58z8Dpjdn0BdX/view?usp=sharing&t=4m50s)** Revisão do DoR, DoD e Escopo do Produto.
+    - **[(07:59–09:57)](https://drive.google.com/file/d/1dAdkYAw6lN-1MrjfDDB58z8Dpjdn0BdX/view?usp=sharing&t=7m59s)** Apresentação do Cronograma e Entregas realizadas ao longo das iterações.
+    - **[(09:58–26:00)](https://drive.google.com/file/d/1dAdkYAw6lN-1MrjfDDB58z8Dpjdn0BdX/view?usp=sharing&t=9m58s)** Demonstração do MVP completo em execução e consolidação das Lições Aprendidas da Unidade 04.
 
 | Participante | Reunião | Função |
 | :--- | :---: | :--- |

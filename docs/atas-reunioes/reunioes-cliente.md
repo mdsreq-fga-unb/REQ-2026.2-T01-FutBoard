@@ -1,6 +1,6 @@
 # Reuniões com o cliente
 
-**Período:** 24/08/2026 - 22/10/2026
+**Período:** 24/08/2026 - 30/11/2026
 
 Esta aba reúne as atas das reuniões realizadas com o cliente Marcus Vinicius.
 
@@ -174,6 +174,71 @@ acesse diretamente pelo link: [https://youtu.be/s0J820mlw-E](https://youtu.be/s0
     - Reunião realizada de forma assíncrona via WhatsApp com o cliente Marcus Vinicius para continuidade do ciclo de validação.
     - Validação assíncrona dos protótipos das histórias da iteração 09
     - Alinhamento final dos requisitos validados para consolidar a rastreabilidade e direcionar o desenvolvimento das funcionalidades.
+
+| Participante | Reunião | Função |
+| :--- | :---: | :--- |
+| Giovana Martins De Brito | ✅ | Membro da equipe |
+| Guilherme Lorenzi Ventura | ✅ | Membro da equipe |
+| Guilherme Nascimento Tegnoué | ✅ | Membro da equipe |
+| Gustavo Rodrigues de Noronha | ✅ | Líder da equipe |
+| Leonardo Lopes Cruz | ✅ | Membro da equipe |
+| Rafael Silva Wasconcelos | ✅ | Membro da equipe |
+| Marcus Vinicius | ✅ | Cliente |
+
+---
+
+## Unidade 04
+
+### Reunião com o cliente 8
+
+<p class="reuniao-data">domingo, 22/11/2026</p>
+
+- **Pontos principais:**
+    - Reunião realizada de forma assíncrona via WhatsApp com o cliente Marcus Vinicius.
+    - Validação assíncrona dos protótipos das histórias da iteração 11 (gráficos analíticos e análise comparativa do dashboard).
+    - Alinhamento dos fluxos de visualização para orientar a finalização da construção do MVP.
+
+| Participante | Reunião | Função |
+| :--- | :---: | :--- |
+| Giovana Martins De Brito | ✅ | Membro da equipe |
+| Guilherme Lorenzi Ventura | ✅ | Membro da equipe |
+| Guilherme Nascimento Tegnoué | ✅ | Membro da equipe |
+| Gustavo Rodrigues de Noronha | ✅ | Líder da equipe |
+| Leonardo Lopes Cruz | ✅ | Membro da equipe |
+| Rafael Silva Wasconcelos | ✅ | Membro da equipe |
+| Marcus Vinicius | ✅ | Cliente |
+
+---
+
+### Reunião com o cliente 9
+
+<p class="reuniao-data">sexta-feira, 27/11/2026</p>
+
+- **Pontos principais:**
+    - Reunião realizada de forma assíncrona via WhatsApp com o cliente Marcus Vinicius.
+    - Confirmação do cliente sobre o encerramento do macrociclo anterior na planilha e início de um novo macrociclo voltado à Copa São Paulo diretamente no FutBoard, dispensando a importação dos dados antigos da planilha ([ver evidência](../visao-produto/interacao-equipe-cliente.md#evidencia-marco-zero)).
+    - Consolidação da estratégia de transição operacional ("marco zero") para o MVP.
+
+| Participante | Reunião | Função |
+| :--- | :---: | :--- |
+| Giovana Martins De Brito | ✅ | Membro da equipe |
+| Guilherme Lorenzi Ventura | ✅ | Membro da equipe |
+| Guilherme Nascimento Tegnoué | ✅ | Membro da equipe |
+| Gustavo Rodrigues de Noronha | ✅ | Líder da equipe |
+| Leonardo Lopes Cruz | ✅ | Membro da equipe |
+| Rafael Silva Wasconcelos | ✅ | Membro da equipe |
+| Marcus Vinicius | ✅ | Cliente |
+
+---
+
+### Reunião com o cliente 10
+
+<p class="reuniao-data">segunda-feira, 30/11/2026</p>
+
+- **Pontos principais:**
+    - Reunião realizada de forma assíncrona via WhatsApp com o cliente Marcus Vinicius.
+    - Apresentação pela equipe do comparativo técnico e de custos entre a hospedagem gratuita atual (Render Free) e a migração para infraestrutura paga dedicada (VPS / Railway).
+    - Decisão do cliente por manter a aplicação em hospedagem gratuita nesta etapa, postergando a avaliação de migração para um momento futuro ([ver evidência](../visao-produto/interacao-equipe-cliente.md#evidencia-hospedagem-gratuita)).
 
 | Participante | Reunião | Função |
 | :--- | :---: | :--- |
