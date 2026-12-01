@@ -2,101 +2,138 @@
 
 <div class="grid cards" markdown>
 
--   **🟡 Ambiente e base**
+-   **Ambiente e base**
 
-    Implantação e temporada de referência.
+    Ambiente implantado verificado. Base de referência completa não avaliada.
 
-    [Ver evidência →](#ambiente-e-base)
+    [Consultar resultados](#ambiente-e-base)
 
--   **🟡 Operações separadas**
+-   **Operações de treino**
 
-    Cadastro, edição e exclusão.
+    Operações de cadastro e edição verificadas, com persistência dos dados.
 
-    [Ver evidência →](#operacoes-separadas)
+    [Consultar resultados](#operacoes-separadas)
 
--   **🟡 Medição do intervalo**
+-   **Medição do intervalo**
 
-    Confirmação até atualização completa.
+    Critério não atendido devido à ausência de atualização automática.
 
-    [Ver evidência →](#medicao-do-intervalo)
+    [Consultar resultados](#medicao-do-intervalo)
 
--   **🟡 Atualização automática**
+-   **Atualização automática**
 
-    Até 5 s na interface do responsável.
+    Atualização automática em até 5 segundos não implementada.
 
-    [Ver evidência →](#atualizacao-automatica)
+    [Consultar resultados](#atualizacao-automatica)
 
--   **🟡 Consulta por outro usuário**
+-   **Consulta por outro usuário**
 
-    Consulta após recarga manual.
+    Consulta dos dados atualizados após recarregamento verificada.
 
-    [Ver evidência →](#consulta-por-outro-usuario)
+    [Consultar resultados](#consulta-por-outro-usuario)
 
 </div>
 
-[Requisito RNF04](../Requisitos-de-Software.md#rnf04) · [Todos os RNFs](index.md)
+[Requisito RNF04](../Requisitos-de-Software.md#rnf04) · [Todas as evidências](index.md)
 
-## Evidências de verificação
+---
+
+## Resultado da verificação
+
+**Situação: Parcialmente atendido.**
+
+O dashboard do FutBoard permite consultar indicadores dos treinamentos cadastrados e atualizar os dados manualmente.
+
+As operações de cadastro e edição foram verificadas, assim como a persistência dos registros e a consulta das informações atualizadas por outro usuário.
+
+Entretanto, a aplicação ainda não possui atualização automática dos gráficos e indicadores após essas operações, impedindo o atendimento ao limite de cinco segundos estabelecido pelo RNF04.
+
+## Evidências
 
 ### Critério 1 — Ambiente e base { #ambiente-e-base }
 
-**Exigência** · Verificar no ambiente implantado, com conexão estável e uma base de referência de 1 macrociclo, 10 mesociclos, 40 microciclos, 200 sessões e 600 execuções de atividades.
+**Exigência:** realizar a verificação no ambiente implantado, com conexão estável e base representativa de uma temporada completa.
 
-**Resultado** · 🟡 Pendente de verificação.
+**Resultado:** Parcialmente verificado.
 
-**Evidência**
+Os testes foram realizados na aplicação implantada no Render.
 
-> 📷 **[INSERIR REGISTRO DO AMBIENTE IMPLANTADO, DA VERSÃO, DA CONDIÇÃO DA CONEXÃO E DA CONTAGEM DE CADA ITEM DA BASE DE TESTES]**
+A base de referência prevista no requisito não foi validada integralmente.
 
-- **Ambiente e versão avaliados** · [PREENCHER]
-- **Condição da conexão e composição da base** · [PREENCHER]
+| Elemento | Quantidade exigida |
+|---|---:|
+| Macrociclos | 1 |
+| Mesociclos | 10 |
+| Microciclos | 40 |
+| Sessões | 200 |
+| Execuções de atividades | 600 |
+
+A estabilidade da conexão também não foi medida formalmente.
 
 ### Critério 2 — Operações separadas { #operacoes-separadas }
 
-**Exigência** · Executar separadamente o cadastro, a edição e a exclusão de um treino.
+**Exigência:** realizar separadamente operações de cadastro, edição e exclusão de um treino.
 
-**Resultado** · 🟡 Pendente de verificação.
+**Resultado:** Verificado.
 
-**Evidência**
+As operações de cadastro e edição foram verificadas na aplicação implantada, com persistência dos dados confirmada.
 
-> 📷 **[INSERIR VÍDEO OU REGISTRO SEPARADO DE CADA OPERAÇÃO, COM O TREINO AFETADO E A CONFIRMAÇÃO DO RESULTADO]**
+| Operação | Resultado |
+|---|---|
+| Cadastro | Verificado |
+| Edição | Verificado |
+| Exclusão | Fora do MVP (RF18) |
 
-- **Cadastro** · Resultado [PREENCHER]
-- **Edição** · Resultado [PREENCHER]
-- **Exclusão** · Resultado [PREENCHER QUANDO DISPONÍVEL]
+Durante a verificação, o cadastro de uma sessão retornou HTTP `201 Created`. O registro permaneceu disponível após o recarregamento da página.
 
-**Limitação de escopo** · A exclusão de sessões está fora do MVP atual.
+A exclusão de sessões não foi executada, pois corresponde ao RF18, classificado como escopo adicional.
 
 ### Critério 3 — Medição do intervalo { #medicao-do-intervalo }
 
-**Exigência** · Medir, para cada operação, o intervalo entre a confirmação de sucesso e a atualização completa dos gráficos e indicadores afetados.
+**Exigência:** medir o intervalo entre a confirmação das operações e a atualização completa dos gráficos e indicadores afetados.
 
-**Resultado** · 🟡 Pendente de verificação.
+**Resultado:** Não atendido.
 
-**Evidência**
+A ausência de atualização automática impede a medição do intervalo previsto no requisito.
 
-> 📷 **[INSERIR VÍDEO OU REGISTRO COM OS DOIS INSTANTES E O INTERVALO MEDIDO PARA CADA OPERAÇÃO]**
-
-- **Cadastro** · Confirmação [PREENCHER] · Atualização [PREENCHER] · Intervalo [PREENCHER]
-- **Edição** · Confirmação [PREENCHER] · Atualização [PREENCHER] · Intervalo [PREENCHER]
-- **Exclusão** · Preencher quando a operação estiver disponível.
+Não foram obtidos resultados quantitativos que demonstrassem a atualização dos indicadores em até cinco segundos após as operações realizadas.
 
 ### Critério 4 — Atualização automática { #atualizacao-automatica }
 
-**Exigência** · Confirmar que os gráficos e indicadores refletem os dados persistidos em até 5 s, sem recarregamento manual pelo usuário responsável pela operação.
+**Exigência:** atualizar automaticamente os gráficos e indicadores em até cinco segundos após a confirmação das operações, sem recarregamento manual da página.
 
-**Resultado** · 🟡 Pendente de verificação.
+**Resultado:** Não atendido.
 
-**Evidência**
+O dashboard disponibiliza indicadores e gráficos baseados nos dados cadastrados, além de um mecanismo de atualização manual.
 
-> 📷 **[INSERIR VÍDEO DA INTERFACE DO RESPONSÁVEL MOSTRANDO A ATUALIZAÇÃO SEM RECARGA E REGISTRO DA COMPARAÇÃO COM OS DADOS PERSISTIDOS]**
+Entretanto, a atualização automática após o cadastro ou a edição de sessões ainda não está implementada.
+
+Consequentemente, o comportamento exigido pelo RNF04 não é atendido na versão avaliada.
 
 ### Critério 5 — Consulta por outro usuário { #consulta-por-outro-usuario }
 
-**Exigência** · Confirmar que outro usuário conectado consegue visualizar os dados atualizados após recarregar a página manualmente.
+**Exigência:** permitir que outro usuário conectado visualize os dados atualizados após recarregar manualmente a página.
 
-**Resultado** · 🟡 Pendente de verificação.
+**Resultado:** Verificado.
 
-**Evidência**
+A verificação confirmou que outro usuário autenticado consegue visualizar os dados atualizados do dashboard após recarregar manualmente a página.
 
-> 📷 **[INSERIR CAPTURAS OU VÍDEO DO DASHBOARD DO SEGUNDO USUÁRIO ANTES E DEPOIS DA RECARGA, MOSTRANDO OS INDICADORES ATUALIZADOS]**
+Esse comportamento atende ao critério estabelecido para usuários diferentes daquele que realizou a operação.
+
+---
+
+## Conclusão
+
+**O RNF04 foi parcialmente atendido.**
+
+As verificações confirmaram o funcionamento das operações de cadastro e edição, a persistência dos dados e a consulta das informações atualizadas por outro usuário.
+
+Entretanto, os critérios de medição do intervalo e atualização automática em até cinco segundos não foram atendidos, pois a funcionalidade ainda não está implementada.
+
+A validação integral também depende da execução dos testes com a base de referência estabelecida no requisito.
+
+**Ambiente:** aplicação implantada no Render.
+
+**Método:** verificação manual das operações, resposta HTTP da API, persistência após recarregamento e consulta do dashboard por outro usuário.
+
+**Data:** 30/11/2026.

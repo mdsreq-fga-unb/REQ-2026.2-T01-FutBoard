@@ -1936,6 +1936,8 @@ O sistema deve armazenar as senhas dos usuários exclusivamente como hash bcrypt
 - **Comunicação segura:** verificar que a comunicação em produção utiliza HTTPS com certificado válido.
 - **Escopo dos dados:** inspecionar os modelos, formulários e APIs para confirmar que não são coletados dados pessoais nominais ou biométricos dos atletas.
 
+[Consultar evidências do RNF01 →](evidencias-rnfs/RNF01.md)
+
 </details>
 
 <details id="rnf02" markdown>
@@ -1953,6 +1955,8 @@ A interface deve adaptar automaticamente seu layout à resolução do dispositiv
 
 - Executar os principais fluxos da aplicação nas larguras de 360 px (mobile), 768 px (tablet) e 1366 px (desktop).
 - Verificar que os componentes permanecem legíveis e acessíveis, sem cortes, sobreposições ou necessidade de rolagem horizontal na página.
+
+[Consultar evidências do RNF02 →](evidencias-rnfs/RNF02.md)
 
 </details>
 
@@ -1979,6 +1983,8 @@ O sistema deve permitir que o treinador ou auxiliar técnico conclua o cadastro 
 - Iniciar a medição ao acionar o cadastro da sessão e encerrá-la após a confirmação do registro completo das três atividades, incluindo suas classificações táticas e técnicas conforme o treino de referência.
 - Verificar que o tempo total é estritamente inferior a 120 segundos, que os dados estão corretamente registrados, que as dimensões do espaço são calculadas automaticamente e que a duração total da sessão corresponde a 75 minutos.
 
+[Consultar evidências do RNF03 →](evidencias-rnfs/RNF03.md)
+
 </details>
 
 <details id="rnf04" markdown>
@@ -1999,6 +2005,8 @@ Os gráficos e indicadores do dashboard devem ser recalculados e atualizados em 
 - Medir o intervalo entre a confirmação de sucesso da operação e a atualização completa dos gráficos e indicadores afetados.
 - Verificar que cada atualização ocorre em até cinco segundos, sem recarregamento manual da página pelo usuário responsável, e que os indicadores refletem corretamente os dados persistidos.
 - Verificar que outro usuário conectado consegue visualizar os dados atualizados ao recarregar manualmente a página.
+
+[Consultar evidências do RNF04 →](evidencias-rnfs/RNF04.md)
 
 </details>
 

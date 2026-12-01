@@ -2,81 +2,105 @@
 
 <div class="grid cards" markdown>
 
--   **🟡 Dados prévios**
+-   **Preparação dos dados**
 
-    Periodização, biblioteca e catálogos.
+    Periodização, biblioteca de atividades e catálogos necessários ao cadastro.
 
-    [Ver evidência →](#dados-previos)
+    [Consultar critérios](#dados-previos)
 
--   **🟡 Sessão de referência**
+-   **Sessão de referência**
 
-    Três atividades sequenciais.
+    Cadastro de três atividades sequenciais, conforme o treino de referência.
 
-    [Ver evidência →](#sessao-de-referencia)
+    [Consultar cenário](#sessao-de-referencia)
 
--   **🟡 Cronometragem**
+-   **Avaliação do tempo**
 
-    Do acionamento à confirmação.
+    Medição do intervalo entre o início do cadastro e a confirmação do registro.
 
-    [Ver evidência →](#cronometragem)
+    [Consultar procedimento](#cronometragem)
 
--   **🟡 Tempo e dados registrados**
+-   **Consistência dos dados**
 
-    Menos de 120 s e 75 min de treino.
+    Conferência das informações cadastradas e da duração total da sessão.
 
-    [Ver evidência →](#tempo-e-dados)
+    [Consultar critérios](#tempo-e-dados)
 
 </div>
 
-[Requisito RNF03](../Requisitos-de-Software.md#rnf03) · [Todos os RNFs](index.md)
+[Requisito RNF03](../Requisitos-de-Software.md#rnf03) · [Todas as evidências](index.md)
 
-## Evidências de verificação
+---
+
+## Avaliação do requisito
+
+O RNF03 estabelece um limite de **120 segundos** para o cadastro completo de uma sessão de treino com três atividades, considerando a periodização, a biblioteca e os catálogos previamente disponíveis.
+
+A avaliação utiliza como referência um treinamento de 21/09/2026, contemplando diferentes orientações, dimensões de espaço e quantidades de jogadores.
+
+**Situação:** cenário de avaliação definido, com execução cronometrada ainda não registrada.
+
+## Critérios de verificação
 
 ### Critério 1 — Dados prévios { #dados-previos }
 
-**Exigência** · Usar a periodização, a biblioteca de atividades e os catálogos previamente cadastrados.
+**Exigência:** utilizar a periodização, a biblioteca de atividades e os catálogos previamente cadastrados.
 
-**Resultado** · 🟡 Pendente de verificação.
+A preparação considera a existência de macrociclo, mesociclo e microciclo disponíveis para vinculação da sessão, além das atividades e classificações necessárias ao treinamento.
 
-**Evidência**
-
-> 📷 **[INSERIR CAPTURA OU REGISTRO DA PERIODIZAÇÃO, DAS ATIVIDADES DA BIBLIOTECA E DOS CATÁLOGOS USADOS NA SESSÃO]**
+Esses registros devem estar disponíveis antes do início da cronometragem, conforme previsto no requisito.
 
 ### Critério 2 — Sessão de referência { #sessao-de-referencia }
 
-**Exigência** · Cadastrar uma sessão baseada no treino de 21/09/2026, com três atividades em ordens distintas e sem simultaneidade.
+**Exigência:** cadastrar uma sessão baseada no treinamento de 21/09/2026, contendo três atividades em ordens distintas, sem simultaneidade.
 
-1. PDI · 20 min, sem dimensões ou número de jogadores.
-2. Aquisição · 25 min, 50 × 60 m e 18 jogadores.
-3. Aplicação · 30 min, 105 × 68 m e 22 jogadores.
+| Ordem | Orientação | Duração | Dimensões | Jogadores |
+|---|---|---|---|---|
+| 1 | PDI | 20 min | Não se aplica | Não se aplica |
+| 2 | Aquisição | 25 min | 50 × 60 m | 18 |
+| 3 | Aplicação | 30 min | 105 × 68 m | 22 |
 
-**Resultado** · 🟡 Pendente de verificação.
+A sessão deve preservar a sequência das atividades e as classificações táticas e técnicas correspondentes ao treinamento de referência.
 
-**Evidência**
-
-> 📷 **[INSERIR CAPTURA DA SESSÃO CADASTRADA COM AS TRÊS ORDENS, ORIENTAÇÕES, DURAÇÕES, MEDIDAS E CONTAGENS DE JOGADORES]**
+**Duração total esperada:** 75 minutos.
 
 ### Critério 3 — Cronometragem { #cronometragem }
 
-**Exigência** · Medir a execução por treinador ou auxiliar técnico desde o acionamento do cadastro até a confirmação do registro completo das três atividades, incluindo as classificações táticas e técnicas do treino de referência.
+**Exigência:** medir o tempo necessário para que um treinador ou auxiliar técnico conclua o cadastro da sessão.
 
-**Resultado** · 🟡 Pendente de verificação.
+A contagem deve começar no acionamento da opção de cadastro e terminar após a confirmação do registro completo das três atividades.
 
-**Evidência**
+A avaliação contempla o preenchimento dos dados da sessão, a associação das atividades e a seleção das classificações táticas e técnicas.
 
-> 📷 **[INSERIR VÍDEO OU REGISTRO DE EXECUÇÃO COM O ACIONAMENTO DO CADASTRO E A CONFIRMAÇÃO DO REGISTRO COMPLETO]**
+O registro da execução deverá identificar o participante, o ambiente utilizado, o tempo observado e eventuais dificuldades encontradas.
 
-- **Participante e função** · [PREENCHER]
-- **Ambiente e versão** · [PREENCHER]
-- **Horário inicial, horário final e duração medida** · [PREENCHER]
-- **Dificuldades encontradas** · [PREENCHER]
+**Situação da medição:** execução cronometrada não realizada nesta etapa.
 
 ### Critério 4 — Tempo e dados registrados { #tempo-e-dados }
 
-**Exigência** · Confirmar cadastro em menos de 120 s, dados corretamente registrados, dimensões calculadas automaticamente e duração total da sessão de 75 min.
+**Exigência:** concluir o cadastro em menos de 120 segundos, preservando a consistência das informações registradas.
 
-**Resultado** · 🟡 Pendente de verificação.
+A conferência deve considerar:
 
-**Evidência**
+- Persistência das três atividades nas respectivas ordens.
+- Durações de 20, 25 e 30 minutos.
+- Dimensões e quantidades de jogadores previstas para cada orientação.
+- Cálculo automático da classificação da dimensão do espaço.
+- Duração total de 75 minutos.
+- Tempo de execução inferior a 120 segundos.
 
-> 📷 **[INSERIR MEDIÇÃO FINAL E CAPTURA DA SESSÃO SALVA COM AS CLASSIFICAÇÕES, AS DIMENSÕES CALCULADAS E O TOTAL DE 75 MIN]**
+A conformidade com esses critérios depende do resultado da execução cronometrada e da conferência da sessão persistida.
+
+---
+
+## Considerações finais
+
+O cenário de avaliação do RNF03 está definido com base no treinamento de referência e nos critérios estabelecidos para o cadastro de sessões.
+
+A comprovação integral do requisito permanece condicionada à execução cronometrada do fluxo completo, com registro do participante, do tempo obtido e da consistência dos dados cadastrados.
+
+**Ambiente previsto:** aplicação FutBoard.
+
+**Método:** execução orientada do cenário de referência, cronometragem e conferência dos registros.
+
+**Referência:** treinamento de 21/09/2026.

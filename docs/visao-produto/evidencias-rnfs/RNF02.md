@@ -82,15 +82,10 @@ As capturas apresentadas no Critério 1 complementam essa verificação, demonst
 
 ---
 
-## Conclusão
 
-**O RNF02 foi atendido no escopo verificado.**
+**Ambiente:** aplicação local, utilizando a versão da branch `staging`, com simulação de resoluções pelas ferramentas de desenvolvedor do navegador.
 
-As evidências demonstram que os principais fluxos avaliados apresentam adaptação adequada às larguras de 360 px, 768 px e 1366 px, preservando a legibilidade e a utilização dos componentes inspecionados.
-
-Não foram identificados problemas relevantes de layout nas áreas examinadas, e a ausência de rolagem horizontal da página foi confirmada nas três resoluções.
-
-**Ambiente:** aplicação local, com simulação de resoluções pelas ferramentas de desenvolvedor do navegador.
+**Versão avaliada:** `staging` — commit [`7dbc7480`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/commit/7dbc7480568f9c7446c8c6490cbd0900b7dd4ddd).
 
 **Método:** inspeção visual dos principais fluxos e verificação da largura do documento via Console.
 
