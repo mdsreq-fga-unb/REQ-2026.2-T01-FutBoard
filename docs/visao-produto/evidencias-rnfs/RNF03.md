@@ -34,25 +34,17 @@
 
 ## Avaliação do requisito
 
-O RNF03 estabelece um limite de **120 segundos** para o cadastro completo de uma sessão de treino com três atividades, considerando a periodização, a biblioteca e os catálogos previamente disponíveis.
-
-A avaliação utiliza como referência um treinamento de 21/09/2026, contemplando diferentes orientações, dimensões de espaço e quantidades de jogadores.
-
-**Situação:** cenário de avaliação definido, com execução cronometrada ainda não registrada.
+**Situação** · Aguardando execução cronometrada.
 
 ## Critérios de verificação
 
 ### Critério 1 — Dados prévios { #dados-previos }
 
-**Exigência:** utilizar a periodização, a biblioteca de atividades e os catálogos previamente cadastrados.
-
-A preparação considera a existência de macrociclo, mesociclo e microciclo disponíveis para vinculação da sessão, além das atividades e classificações necessárias ao treinamento.
-
-Esses registros devem estar disponíveis antes do início da cronometragem, conforme previsto no requisito.
+**Exigência** · Usar macrociclo, mesociclo e microciclo já cadastrados, além das atividades da biblioteca e dos catálogos de classificação disponíveis antes da cronometragem.
 
 ### Critério 2 — Sessão de referência { #sessao-de-referencia }
 
-**Exigência:** cadastrar uma sessão baseada no treinamento de 21/09/2026, contendo três atividades em ordens distintas, sem simultaneidade.
+**Exigência** · Cadastrar uma sessão baseada no treinamento de 21/09/2026, contendo três atividades em ordens distintas, sem simultaneidade.
 
 | Ordem | Orientação | Duração | Dimensões | Jogadores |
 |---|---|---|---|---|
@@ -62,45 +54,18 @@ Esses registros devem estar disponíveis antes do início da cronometragem, conf
 
 A sessão deve preservar a sequência das atividades e as classificações táticas e técnicas correspondentes ao treinamento de referência.
 
-**Duração total esperada:** 75 minutos.
+**Duração total esperada** · 75 minutos.
 
 ### Critério 3 — Cronometragem { #cronometragem }
 
-**Exigência:** medir o tempo necessário para que um treinador ou auxiliar técnico conclua o cadastro da sessão.
-
-A contagem deve começar no acionamento da opção de cadastro e terminar após a confirmação do registro completo das três atividades.
-
-A avaliação contempla o preenchimento dos dados da sessão, a associação das atividades e a seleção das classificações táticas e técnicas.
-
-O registro da execução deverá identificar o participante, o ambiente utilizado, o tempo observado e eventuais dificuldades encontradas.
-
-**Situação da medição:** execução cronometrada não realizada nesta etapa.
+**Exigência** · Medir o tempo desde o acionamento do cadastro pelo treinador ou auxiliar técnico até a confirmação do registro da sessão com as três atividades e suas classificações táticas e técnicas.
 
 ### Critério 4 — Tempo e dados registrados { #tempo-e-dados }
 
-**Exigência:** concluir o cadastro em menos de 120 segundos, preservando a consistência das informações registradas.
-
-A conferência deve considerar:
-
-- Persistência das três atividades nas respectivas ordens.
-- Durações de 20, 25 e 30 minutos.
-- Dimensões e quantidades de jogadores previstas para cada orientação.
-- Cálculo automático da classificação da dimensão do espaço.
-- Duração total de 75 minutos.
-- Tempo de execução inferior a 120 segundos.
-
-A conformidade com esses critérios depende do resultado da execução cronometrada e da conferência da sessão persistida.
+**Exigência** · Concluir o cadastro em menos de 120 segundos e conferir a sessão registrada com o cenário de referência. Verificar a ordem e a duração das atividades, as dimensões, o número de jogadores, a duração total e a classificação automática da dimensão do espaço.
 
 ---
 
-## Considerações finais
+## Registro da execução { #consideracoes-finais }
 
-O cenário de avaliação do RNF03 está definido com base no treinamento de referência e nos critérios estabelecidos para o cadastro de sessões.
-
-A comprovação integral do requisito permanece condicionada à execução cronometrada do fluxo completo, com registro do participante, do tempo obtido e da consistência dos dados cadastrados.
-
-**Ambiente previsto:** aplicação FutBoard.
-
-**Método:** execução orientada do cenário de referência, cronometragem e conferência dos registros.
-
-**Referência:** treinamento de 21/09/2026.
+A execução está prevista na aplicação FutBoard. O registro deve incluir o participante, o ambiente, o tempo medido, o resultado da conferência dos dados e eventuais dificuldades.

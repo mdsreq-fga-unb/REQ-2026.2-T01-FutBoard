@@ -40,25 +40,17 @@
 
 ## Resultado da verificação
 
-**Situação: Parcialmente atendido.**
-
-O dashboard do FutBoard permite consultar indicadores dos treinamentos cadastrados e atualizar os dados manualmente.
-
-As operações de cadastro e edição foram verificadas, assim como a persistência dos registros e a consulta das informações atualizadas por outro usuário.
-
-Entretanto, a aplicação ainda não possui atualização automática dos gráficos e indicadores após essas operações, impedindo o atendimento ao limite de cinco segundos estabelecido pelo RNF04.
+**Situação** · Parcialmente atendido.
 
 ## Evidências
 
 ### Critério 1 — Ambiente e base { #ambiente-e-base }
 
-**Exigência:** realizar a verificação no ambiente implantado, com conexão estável e base representativa de uma temporada completa.
+**Exigência** · Realizar a verificação no ambiente implantado, com conexão estável e base representativa de uma temporada completa.
 
-**Resultado:** Parcialmente verificado.
+**Resultado** · Parcialmente verificado.
 
-Os testes foram realizados na aplicação implantada no Render.
-
-A base de referência prevista no requisito não foi validada integralmente.
+A verificação ocorreu no Render, sem validação integral da base de referência nem medição formal da estabilidade da conexão.
 
 | Elemento | Quantidade exigida |
 |---|---:|
@@ -68,72 +60,44 @@ A base de referência prevista no requisito não foi validada integralmente.
 | Sessões | 200 |
 | Execuções de atividades | 600 |
 
-A estabilidade da conexão também não foi medida formalmente.
-
 ### Critério 2 — Operações separadas { #operacoes-separadas }
 
-**Exigência:** realizar separadamente operações de cadastro, edição e exclusão de um treino.
+**Exigência** · Realizar separadamente operações de cadastro, edição e exclusão de um treino.
 
-**Resultado:** Verificado.
+**Resultado** · Verificado.
 
-As operações de cadastro e edição foram verificadas na aplicação implantada, com persistência dos dados confirmada.
-
-| Operação | Resultado |
-|---|---|
-| Cadastro | Verificado |
-| Edição | Verificado |
-| Exclusão | Fora do MVP (RF18) |
-
-Durante a verificação, o cadastro de uma sessão retornou HTTP `201 Created`. O registro permaneceu disponível após o recarregamento da página.
-
-A exclusão de sessões não foi executada, pois corresponde ao RF18, classificado como escopo adicional.
+Cadastro e edição foram verificados, com persistência dos dados. O cadastro retornou HTTP `201 Created`, e a sessão permaneceu disponível após recarregar a página. A exclusão de sessões (RF18) está fora do MVP.
 
 ### Critério 3 — Medição do intervalo { #medicao-do-intervalo }
 
-**Exigência:** medir o intervalo entre a confirmação das operações e a atualização completa dos gráficos e indicadores afetados.
+**Exigência** · Medir o intervalo entre a confirmação das operações e a atualização completa dos gráficos e indicadores afetados.
 
-**Resultado:** Não atendido.
+**Resultado** · Não atendido.
 
-A ausência de atualização automática impede a medição do intervalo previsto no requisito.
-
-Não foram obtidos resultados quantitativos que demonstrassem a atualização dos indicadores em até cinco segundos após as operações realizadas.
+A atualização automática não ocorreu durante a verificação, portanto não houve intervalo a medir.
 
 ### Critério 4 — Atualização automática { #atualizacao-automatica }
 
-**Exigência:** atualizar automaticamente os gráficos e indicadores em até cinco segundos após a confirmação das operações, sem recarregamento manual da página.
+**Exigência** · Atualizar automaticamente os gráficos e indicadores em até cinco segundos após a confirmação das operações, sem recarregamento manual da página.
 
-**Resultado:** Não atendido.
+**Resultado** · Não atendido.
 
-O dashboard disponibiliza indicadores e gráficos baseados nos dados cadastrados, além de um mecanismo de atualização manual.
-
-Entretanto, a atualização automática após o cadastro ou a edição de sessões ainda não está implementada.
-
-Consequentemente, o comportamento exigido pelo RNF04 não é atendido na versão avaliada.
+O dashboard oferece atualização manual. A atualização automática após o cadastro ou a edição de sessões ainda não está implementada na versão avaliada.
 
 ### Critério 5 — Consulta por outro usuário { #consulta-por-outro-usuario }
 
-**Exigência:** permitir que outro usuário conectado visualize os dados atualizados após recarregar manualmente a página.
+**Exigência** · Permitir que outro usuário conectado visualize os dados atualizados após recarregar manualmente a página.
 
-**Resultado:** Verificado.
+**Resultado** · Verificado.
 
-A verificação confirmou que outro usuário autenticado consegue visualizar os dados atualizados do dashboard após recarregar manualmente a página.
-
-Esse comportamento atende ao critério estabelecido para usuários diferentes daquele que realizou a operação.
+Outro usuário autenticado visualizou os dados atualizados do dashboard após recarregar manualmente a página.
 
 ---
 
-## Conclusão
+## Ambiente e método { #conclusao }
 
-**O RNF04 foi parcialmente atendido.**
+**Ambiente** · Aplicação implantada no Render.
 
-As verificações confirmaram o funcionamento das operações de cadastro e edição, a persistência dos dados e a consulta das informações atualizadas por outro usuário.
+**Método** · Verificação manual das operações, da resposta HTTP da API, da persistência após recarregamento e da consulta do dashboard por outro usuário.
 
-Entretanto, os critérios de medição do intervalo e atualização automática em até cinco segundos não foram atendidos, pois a funcionalidade ainda não está implementada.
-
-A validação integral também depende da execução dos testes com a base de referência estabelecida no requisito.
-
-**Ambiente:** aplicação implantada no Render.
-
-**Método:** verificação manual das operações, resposta HTTP da API, persistência após recarregamento e consulta do dashboard por outro usuário.
-
-**Data:** 30/11/2026.
+**Data** · 30/11/2026.
