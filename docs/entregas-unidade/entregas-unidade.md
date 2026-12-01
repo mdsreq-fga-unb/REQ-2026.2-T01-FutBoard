@@ -50,3 +50,18 @@ Acesse diretamente pelo link: [Vídeo da Entrega da Unidade 03](https://youtu.be
     - **[(5:20–6:41)](https://youtu.be/uiq7P6KYAPY?t=320)** Cronograma e Entregas
     - **[(6:41–11:08)](https://youtu.be/uiq7P6KYAPY?t=401)** Engenharia de Requisitos
     - **[(11:08–13:53)](https://youtu.be/uiq7P6KYAPY?t=668)** Aplicação e Lições Aprendidas
+
+## Unidade 04
+
+Vídeo da quarta entrega do projeto:
+
+<iframe width="560" height="315" src="https://drive.google.com/file/d/1dAdkYAw6lN-1MrjfDDB58z8Dpjdn0BdX/preview" title="Vídeo da Entrega 04" frameborder="0" allow="autoplay" allowfullscreen></iframe>
+
+Acesse diretamente pelo link: [Vídeo da Entrega da Unidade 04](https://drive.google.com/file/d/1dAdkYAw6lN-1MrjfDDB58z8Dpjdn0BdX/view?usp=sharing)
+
+- **Pontos principais:**
+    - **[(00:00–02:24)](https://drive.google.com/file/d/1dAdkYAw6lN-1MrjfDDB58z8Dpjdn0BdX/view?usp=sharing&t=0s)** Visão de Produto e Projeto
+    - **[(02:25–04:50)](https://drive.google.com/file/d/1dAdkYAw6lN-1MrjfDDB58z8Dpjdn0BdX/view?usp=sharing&t=2m25s)** Requisitos de Software
+    - **[(04:50–07:58)](https://drive.google.com/file/d/1dAdkYAw6lN-1MrjfDDB58z8Dpjdn0BdX/view?usp=sharing&t=4m50s)** DoR, DoD e Escopo do Produto
+    - **[(07:59–09:57)](https://drive.google.com/file/d/1dAdkYAw6lN-1MrjfDDB58z8Dpjdn0BdX/view?usp=sharing&t=7m59s)** Cronograma e Entregas
+    - **[(09:58–26:00)](https://drive.google.com/file/d/1dAdkYAw6lN-1MrjfDDB58z8Dpjdn0BdX/view?usp=sharing&t=9m58s)** MVP e Lições Aprendidas
