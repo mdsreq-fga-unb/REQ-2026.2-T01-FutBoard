@@ -142,7 +142,7 @@ A frequência de uso isoladamente não substitui a análise de dependências de 
 
 ### 3. Inclusão do RF27 e do RF28 e permanência do RF29 fora do MVP
 
-Na revisão da Unidade 3, a equipe identificou que o RF27 (Criar conta) e o RF28 (Fazer login) estavam classificados em Q4, embora tenham valor 3 e esforço técnico 2,33, o que pela regra da matriz corresponde a Q1. Com a classificação corrigida e frequência de uso 5, os dois passaram a atender aos critérios de corte e foram incluídos no MVP. Assim, o MVP reúne **29 RFs**: 26 RFs com valor 4 e frequência ≥ 3, o RF27, o RF28 e o RF01, incluído por dependência estrutural.
+Na revisão da Unidade 3, a equipe identificou que o RF27 (Criar conta) e o RF28 (Fazer login) estavam classificados em Q4, embora tenham valor 3 e esforço técnico 2,33, o que pela regra da matriz corresponde a Q1. Com a classificação corrigida e frequência de uso 5, os dois passaram a atender aos critérios de corte e foram incluídos no MVP. Assim, o MVP reúne **28 RFs**, sendo 25 RFs com valor 4 e frequência ≥ 3, além do RF27, do RF28 e do RF01, incluído por dependência estrutural.
 
 O **RF29** (Anexar imagem à atividade) também tem valor 3, está em Q2 e tem frequência 5, mas permanece fora do MVP: nenhum outro RF depende dele, ele não alimenta indicadores, gráficos nem o relatório, e exige armazenamento de arquivos, que só estará disponível com a implantação em VPS.
 

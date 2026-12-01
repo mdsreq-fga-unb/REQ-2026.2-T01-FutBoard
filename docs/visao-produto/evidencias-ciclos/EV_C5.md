@@ -121,7 +121,7 @@ Nenhuma decisão registrada nesta iteração até 16/11/2026. A [D10](EV_C4.md#r
 <li><strong>US35</strong> — Consultar informação de espaço do treino</li>
 <li><strong>US36</strong> — Consultar informação de momento do jogo do treino</li>
 <li><strong>US37</strong> — Consultar informação de fase do jogo do treino</li>
-<li><strong>US38</strong> — Consultar informação de comportamento do treino</li>
+<li><strong>US38</strong> — Consultar informação de princípio tático do treino</li>
 <li><strong>US39</strong> — Consultar informação de atributo técnico do treino</li>
 <li><strong>US40</strong> — Consultar análise comparativa por periodização</li>
 </ul>
