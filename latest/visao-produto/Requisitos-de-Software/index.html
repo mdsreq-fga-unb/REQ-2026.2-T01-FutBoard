@@ -2375,7 +2375,7 @@
 </ul>
 <p><strong>Requisitos Não Funcionais Associados</strong></p>
 <ul>
-<li><strong><a href="#rnf01">RNF01</a> · Proteção de Dados Pessoais dos Atletas:</strong> O sistema deve utilizar a aplicação de hash irreversível de senhas via bcrypt para guardar as senhas dos usuários.</li>
+<li><strong><a href="#rnf01">RNF01</a> · Segurança e Proteção de Credenciais de Usuários:</strong> O sistema deve armazenar as senhas dos usuários exclusivamente como hash bcrypt com salt, exigir autenticação válida para acesso aos recursos internos via HTTPS e armazenar somente os dados necessários dos operadores, sem cadastro de dados pessoais nominais ou biométricos dos usuários.</li>
 <li><strong><a href="#rnf02">RNF02</a> · Interface Responsiva e Adaptável:</strong> A interface do sistema deve ser responsiva, adaptando o layout automaticamente de acordo com a resolução do dispositivo para não prejudicar a visualização dos gráficos na tela.</li>
 </ul>
 <p><strong>Definition of Ready (DoR)</strong></p>
@@ -2410,7 +2410,7 @@
 </ul>
 <p><strong>Requisitos Não Funcionais Associados</strong></p>
 <ul>
-<li><strong><a href="#rnf01">RNF01</a> · Proteção de Dados Pessoais dos Atletas:</strong> O sistema deve utilizar a aplicação de hash irreversível de senhas via bcrypt para guardar as senhas dos usuários.</li>
+<li><strong><a href="#rnf01">RNF01</a> · Segurança e Proteção de Credenciais de Usuários:</strong> O sistema deve armazenar as senhas dos usuários exclusivamente como hash bcrypt com salt, exigir autenticação válida para acesso aos recursos internos via HTTPS e armazenar somente os dados necessários dos operadores, sem cadastro de dados pessoais nominais ou biométricos dos usuários.</li>
 <li><strong><a href="#rnf02">RNF02</a> · Interface Responsiva e Adaptável:</strong> A interface do sistema deve ser responsiva, adaptando o layout automaticamente de acordo com a resolução do dispositivo para não prejudicar a visualização dos gráficos na tela.</li>
 </ul>
 <p><strong>Definition of Ready (DoR)</strong></p>
@@ -2865,13 +2865,13 @@
 <p><strong>Nome:</strong> Segurança e Proteção de Credenciais de Usuários</p>
 <p><strong>Classificação FURPS+:</strong> Segurança</p>
 <p><strong>Descrição</strong></p>
-<p>O sistema deve armazenar as senhas dos usuários exclusivamente como hash bcrypt com salt, sem armazenamento em texto puro. O acesso aos recursos internos deve exigir autenticação válida, e a comunicação em produção deve ocorrer por HTTPS. O sistema deve armazenar somente os dados pessoais necessários à identificação e autenticação dos operadores, sem cadastro de dados pessoais nominais ou biométricos dos atletas.</p>
+<p>O sistema deve armazenar as senhas dos usuários exclusivamente como hash bcrypt com salt, sem armazenamento em texto puro. O acesso aos recursos internos deve exigir autenticação válida, e a comunicação em produção deve ocorrer por HTTPS. O sistema deve armazenar somente os dados pessoais necessários à identificação e autenticação dos operadores, sem cadastro de dados pessoais nominais ou biométricos dos usuários.</p>
 <p><strong>Critérios de Verificação</strong></p>
 <ul>
 <li><strong>Proteção das senhas:</strong> cadastrar dois usuários com a mesma senha e verificar no banco que ambos possuem hashes bcrypt distintos, com salt individual, sem armazenamento da senha em texto puro.</li>
 <li><strong>Controle de acesso:</strong> realizar requisições às APIs protegidas sem autenticação ou com credenciais inválidas e verificar o bloqueio com HTTP 401, sem exposição dos dados internos. Realizar uma requisição com autenticação válida e verificar o acesso aos recursos permitidos.</li>
 <li><strong>Comunicação segura:</strong> verificar que a comunicação em produção utiliza HTTPS com certificado válido.</li>
-<li><strong>Escopo dos dados:</strong> inspecionar os modelos, formulários e APIs para confirmar que não são coletados dados pessoais nominais ou biométricos dos atletas.</li>
+<li><strong>Escopo dos dados:</strong> inspecionar os modelos, formulários e APIs para confirmar que não são coletados dados pessoais nominais ou biométricos dos usuários.</li>
 </ul>
 <p><a href="../evidencias-rnfs/RNF01/">Consultar evidências do RNF01 →</a></p>
 </details>
