@@ -67,8 +67,8 @@
     | O código foi integrado na branch main e revisado? | [PR #86](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/86), integrado na `main` pelo [PR #99](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/99) ([`60da765`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/commit/60da76516964389f13aefc4dc389cea26d9956ea)). | [x] |
     | Os workflows de CI/CD do projeto foram executados com sucesso? | Workflows de CI executados com sucesso no merge da `staging` para a `main` ([PR #103](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/103), commit [`b23863c`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/commit/b23863c6f78d82aa3d53ab34c11a097b4d91e246)): [CI Frontend](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/actions/runs/46351222481/job/141624966145) e [CI Backend](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/actions/runs/46351222481/job/141624966363). | [x] |
     | Os testes relacionados foram executados com sucesso? | Testes unitários do backend em [`Resultados Testes Unitários`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/issues/56#issuecomment-7280979706). | [x] |
-    | Os Requisitos Não Funcionais (RNFs) vinculados foram verificados? | RNF verificado em [`Evidencia RNF02`](insira o link aqui) | [] |
-    | A verificação integrada dos fluxos foi realizada com sucesso? | Fluxo integrado verificado em [`Evidencia Fluxo Integrado`](insira o link aqui) | [] |
+    | Os Requisitos Não Funcionais (RNFs) vinculados foram verificados? | RNF verificado em [`Evidencia RNF02 E r=RNF04`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/issues/56#issuecomment-7297187197) | [X] |
+    | A verificação integrada dos fluxos foi realizada com sucesso? | Fluxo integrado verificado em [`Evidencia Fluxo Integrado`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/issues/56#issuecomment-7297187197 aqui) | [X] |
     | A documentação e evidências da entrega estão atualizadas? | Esta página de evidências, atualizada em 30/11/2026. | [x] |
     | A funcionalidade da User Story desenvolvida foi validada pelo cliente? | [Validação US25](https://youtu.be/C3y7f0vbFWE) | [x] |
 
@@ -78,10 +78,10 @@
     | :--- | :--- | :---: |
     | Os critérios de aceitação foram atendidos? | [Issue US26](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/issues/57) | [x] |
     | O código foi integrado na branch main e revisado? | Ainda não integrado na `main` (desenvolvimento na branch `feature/US26-unidade-tempo`). | [] |
-    | Os workflows de CI/CD do projeto foram executados com sucesso? | Workflows de CI executados com sucesso no merge da `staging` para a `main` ([PR #103](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/103), commit [`b23863c`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/commit/b23863c6f78d82aa3d53ab34c11a097b4d91e246)): [CI Frontend](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/actions/runs/46351222481/job/141624966145) e [CI Backend](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/actions/runs/46351222481/job/141624966363). | [x] |
+    | Os workflows de CI/CD do projeto foram executados com sucesso? | Workflows de CI executados com sucesso no merge da `staging` para a `main` ([PR #103](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/pull/103), commit [`b23863c`](https://githubardcommit/b23863c6f78d82aa3d53ab34c11a097b4d91e246)): [CI Frontend](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/actions/runs/46351222481/job/141624966145) e [CI Backend](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/actions/runs/46351222481/job/141624966363). | [x] |
     | Os testes relacionados foram executados com sucesso? | Testes unitários do backend em [`Resultados Testes Unitários`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/issues/57#issuecomment-7281153691). | [x] |
-    | Os Requisitos Não Funcionais (RNFs) vinculados foram verificados? | RNF verificado em [`Evidencia RNF02`](insira o link aqui) | [] |
-    | A verificação integrada dos fluxos foi realizada com sucesso? | Fluxo integrado verificado em [`Evidencia Fluxo Integrado`](insira o link aqui) | [] |
+    | Os Requisitos Não Funcionais (RNFs) vinculados foram verificados? | RNF verificado em [`Evidencia e RNF04 RNF02`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/issues/57#issuecomment-7297255748) | [x] |
+    | A verificação integrada dos fluxos foi realizada com sucesso? | Fluxo integrado verificado em [`Evidencia Fluxo Integrado`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/issues/57#issuecomment-7297255748) | [x] |
     | A documentação e evidências da entrega estão atualizadas? | Esta página de evidências, atualizada em 29/11/2026. | [x] |
     | A funcionalidade da User Story desenvolvida foi validada pelo cliente? | [Validação US26](https://youtu.be/DzKu3H2TZ1o) | [x] |
 
