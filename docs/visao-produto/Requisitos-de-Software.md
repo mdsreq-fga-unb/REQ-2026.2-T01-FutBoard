@@ -1265,7 +1265,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 
 **Requisitos Não Funcionais Associados**
 
-- **[RNF01](#rnf01) · Proteção de Dados Pessoais dos Atletas:** O sistema deve utilizar a aplicação de hash irreversível de senhas via bcrypt para guardar as senhas dos usuários.
+- **[RNF01](#rnf01) · Segurança e Proteção de Credenciais de Usuários:** O sistema deve armazenar as senhas dos usuários exclusivamente como hash bcrypt com salt, exigir autenticação válida para acesso aos recursos internos via HTTPS e armazenar somente os dados necessários dos operadores, sem cadastro de dados pessoais nominais ou biométricos dos usuários.
 - **[RNF02](#rnf02) · Interface Responsiva e Adaptável:** A interface do sistema deve ser responsiva, adaptando o layout automaticamente de acordo com a resolução do dispositivo para não prejudicar a visualização dos gráficos na tela.
 
 **Definition of Ready (DoR)**
@@ -1312,7 +1312,7 @@ Os requisitos funcionais abaixo descrevem as capacidades que o sistema deve ofer
 
 **Requisitos Não Funcionais Associados**
 
-- **[RNF01](#rnf01) · Proteção de Dados Pessoais dos Atletas:** O sistema deve utilizar a aplicação de hash irreversível de senhas via bcrypt para guardar as senhas dos usuários.
+- **[RNF01](#rnf01) · Segurança e Proteção de Credenciais de Usuários:** O sistema deve armazenar as senhas dos usuários exclusivamente como hash bcrypt com salt, exigir autenticação válida para acesso aos recursos internos via HTTPS e armazenar somente os dados necessários dos operadores, sem cadastro de dados pessoais nominais ou biométricos dos usuários.
 - **[RNF02](#rnf02) · Interface Responsiva e Adaptável:** A interface do sistema deve ser responsiva, adaptando o layout automaticamente de acordo com a resolução do dispositivo para não prejudicar a visualização dos gráficos na tela.
 
 **Definition of Ready (DoR)**
@@ -1927,14 +1927,14 @@ Os requisitos não funcionais definem as propriedades de qualidade do sistema e 
 
 **Descrição**
 
-O sistema deve armazenar as senhas dos usuários exclusivamente como hash bcrypt com salt, sem armazenamento em texto puro. O acesso aos recursos internos deve exigir autenticação válida, e a comunicação em produção deve ocorrer por HTTPS. O sistema deve armazenar somente os dados pessoais necessários à identificação e autenticação dos operadores, sem cadastro de dados pessoais nominais ou biométricos dos atletas.
+O sistema deve armazenar as senhas dos usuários exclusivamente como hash bcrypt com salt, sem armazenamento em texto puro. O acesso aos recursos internos deve exigir autenticação válida, e a comunicação em produção deve ocorrer por HTTPS. O sistema deve armazenar somente os dados pessoais necessários à identificação e autenticação dos operadores, sem cadastro de dados pessoais nominais ou biométricos dos usuários.
 
 **Critérios de Verificação**
 
 - **Proteção das senhas:** cadastrar dois usuários com a mesma senha e verificar no banco que ambos possuem hashes bcrypt distintos, com salt individual, sem armazenamento da senha em texto puro.
 - **Controle de acesso:** realizar requisições às APIs protegidas sem autenticação ou com credenciais inválidas e verificar o bloqueio com HTTP 401, sem exposição dos dados internos. Realizar uma requisição com autenticação válida e verificar o acesso aos recursos permitidos.
 - **Comunicação segura:** verificar que a comunicação em produção utiliza HTTPS com certificado válido.
-- **Escopo dos dados:** inspecionar os modelos, formulários e APIs para confirmar que não são coletados dados pessoais nominais ou biométricos dos atletas.
+- **Escopo dos dados:** inspecionar os modelos, formulários e APIs para confirmar que não são coletados dados pessoais nominais ou biométricos dos usuários.
 
 [Consultar evidências do RNF01 →](evidencias-rnfs/RNF01.md)
 
