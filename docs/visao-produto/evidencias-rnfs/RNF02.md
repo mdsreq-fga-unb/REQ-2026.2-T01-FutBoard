@@ -22,21 +22,17 @@
 
 ## Resultado da verificação
 
-**Situação: Atendido no escopo avaliado.**
+**Situação** · Atendido no escopo avaliado.
 
-A interface do FutBoard foi verificada em três larguras de tela, contemplando dispositivos móveis, tablets e desktops.
-
-Foram examinados fluxos representativos de autenticação, cadastro, listagem, formulários e visualização de indicadores e gráficos.
-
-A inspeção visual demonstrou a adaptação dos componentes às diferentes larguras, sem cortes ou sobreposições relevantes nas áreas avaliadas. A ausência de rolagem horizontal da página foi confirmada nas três resoluções.
+A inspeção abrangeu fluxos representativos de autenticação, cadastro, listagem, formulários e visualização de indicadores e gráficos.
 
 ## Evidências
 
 ### Critério 1 — Adaptação às resoluções { #adaptacao-as-resolucoes }
 
-**Exigência:** executar os principais fluxos da aplicação nas larguras de 360 px (mobile), 768 px (tablet) e 1366 px (desktop).
+**Exigência** · Executar os principais fluxos da aplicação nas larguras de 360 px (mobile), 768 px (tablet) e 1366 px (desktop).
 
-**Resultado:** os fluxos representativos foram inspecionados nas três resoluções, com adaptação visual adequada dos componentes.
+**Resultado** · Os fluxos representativos foram inspecionados nas três resoluções, com adaptação visual adequada dos componentes.
 
 #### Mobile — 360 px
 
@@ -58,17 +54,15 @@ A inspeção visual demonstrou a adaptação dos componentes às diferentes larg
 
 ### Critério 2 — Legibilidade e usabilidade { #legibilidade-e-usabilidade }
 
-**Exigência:** verificar a legibilidade e a acessibilidade de formulários, listagens, tabelas, gráficos e indicadores, sem cortes, sobreposições ou necessidade de rolagem horizontal indevida.
+**Exigência** · Verificar a legibilidade e a acessibilidade de formulários, listagens, tabelas, gráficos e indicadores, sem cortes, sobreposições ou necessidade de rolagem horizontal indevida.
 
-**Resultado:** a inspeção visual não identificou problemas relevantes de legibilidade, cortes ou sobreposições nas áreas examinadas.
+**Resultado** · A inspeção visual não identificou problemas relevantes de legibilidade, cortes ou sobreposições nas áreas examinadas.
 
-A verificação de rolagem horizontal foi realizada por meio do Console do navegador, utilizando a expressão:
+A verificação no Console do navegador comparou a largura do documento com a da janela.
 
 ```javascript
 document.documentElement.scrollWidth > window.innerWidth
 ```
-
-Os resultados obtidos foram:
 
 | Resolução | Rolagem horizontal | Resultado |
 | :--- | :---: | :--- |
@@ -78,15 +72,12 @@ Os resultados obtidos foram:
 
 O retorno `false` nas três resoluções confirma que a largura total do documento não ultrapassou a largura da janela durante as verificações.
 
-As capturas apresentadas no Critério 1 complementam essa verificação, demonstrando a disposição dos componentes nas diferentes larguras.
-
 ---
 
+**Ambiente** · Aplicação local, utilizando a versão da branch `staging`, com simulação de resoluções pelas ferramentas de desenvolvedor do navegador.
 
-**Ambiente:** aplicação local, utilizando a versão da branch `staging`, com simulação de resoluções pelas ferramentas de desenvolvedor do navegador.
+**Versão avaliada** · `staging` — commit [`7dbc7480`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/commit/7dbc7480568f9c7446c8c6490cbd0900b7dd4ddd).
 
-**Versão avaliada:** `staging` — commit [`7dbc7480`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/commit/7dbc7480568f9c7446c8c6490cbd0900b7dd4ddd).
+**Método** · Inspeção visual dos principais fluxos e verificação da largura do documento via Console.
 
-**Método:** inspeção visual dos principais fluxos e verificação da largura do documento via Console.
-
-**Data:** 30/11/2026.
+**Data** · 30/11/2026.

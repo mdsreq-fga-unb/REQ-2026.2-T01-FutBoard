@@ -2,33 +2,35 @@
 
 <div class="grid cards" markdown>
 
--   **✅ Proteção das senhas**
+-   **Proteção das senhas**
 
     Hashes bcrypt distintos com salt individual.
 
-    [Ver evidência →](#1-protecao-das-senhas)
+    [Consultar evidências](#1-protecao-das-senhas)
 
--   **✅ Controle de acesso**
+-   **Controle de acesso**
 
-    Bloqueio de acesso indevido e autorização válida.
+    Bloqueio sem autenticação válida e acesso permitido a contas aprovadas.
 
-    [Ver evidência →](#2-controle-de-acesso)
+    [Consultar evidências](#2-controle-de-acesso)
 
--   **✅ Comunicação segura**
+-   **Comunicação segura**
 
     HTTPS validado nos endpoints públicos.
 
-    [Ver evidência →](#3-comunicacao-segura)
+    [Consultar evidências](#3-comunicacao-segura)
 
--   **✅ Dados dos atletas**
+-   **Dados dos atletas**
 
     Fluxos de treino sem cadastro nominal ou biométrico.
 
-    [Ver evidência →](#4-escopo-dos-dados-dos-atletas)
+    [Consultar evidências](#4-escopo-dos-dados-dos-atletas)
 
 </div>
 
 Verificação em **30/11/2026**. [Requisito RNF01](../Requisitos-de-Software.md#rnf01) · [Definition of Done](../dor-dod.md#92-definition-of-done-dod) · [Issue #72](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/issues/72)
+
+**Situação** · Atendido no escopo avaliado.
 
 ## 1. Proteção das senhas
 
