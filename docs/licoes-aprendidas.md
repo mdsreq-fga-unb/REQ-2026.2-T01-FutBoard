@@ -133,7 +133,7 @@ A avaliação da Unidade 2 evidenciou quatro grandes grupos de fragilidades que 
 Para sanear os apontamentos e encerrar o ciclo com qualidade técnica, a equipe executou as seguintes ações:
 
 - **Saneamento e Recálculo da Matriz:** Correção das fórmulas de esforço técnico e realocação correta dos quadrantes no Backlog, formalizando a estratégia operacional de acesso ao MVP.
-- **Uniformização da Rastreabilidade:** Eliminação de todos os códigos inexistentes e sincronização das regras de resultado vazio com a numeração oficial RF01–RF41.
+- **Uniformização da Rastreabilidade:** Eliminação de todos os códigos inexistentes e sincronização das regras de resultado vazio com a numeração oficial RF01–RF40.
 - **Operacionalização dos Critérios de Qualidade:** Publicação de uma história modelo com checklist de DoR preenchido e incorporação de cenários testáveis aos requisitos.
 - **Readequação do Cronograma:** Reordenamento da sequência de desenvolvimento (construção da periodização antes das sessões), alocação explícita da geração de PDF (RF25) e antecipação dos marcos de infraestrutura/VPS.
 - **Disponibilização de Evidências:** Acesso público aos protótipos do Figma, documentação das respostas de validação do treinador Marcus Vinícius e delimitação clara do escopo (foco coletivo nos treinos, sem gestão de dados individuais de atletas menores).
@@ -150,7 +150,7 @@ A Unidade 4 teve duas frentes: a construção do restante do MVP (Iterações 10
 
 ### 4.2. Dificuldades Observadas e Feedbacks Recebidos
 
-**Status × realidade.** As Iterações 7 a 9 estavam como finalizadas, mas em 16/11 ainda tinham PRs só na `staging`, testes sem resultado e, na Iteração 9, construção não iniciada (#68 e #80). Os 41 RFs apareciam todos como "não concluído" (#71 e #81). As iterações passaram a "replanejadas", com a integração e os testes transferidos para a Iteração 13, e os RFs ganharam cinco estágios (Concluído, Em verificação, Em desenvolvimento, Prototipado e Não iniciado).
+**Status × realidade.** As Iterações 7 a 9 estavam como finalizadas, mas em 16/11 ainda tinham PRs só na `staging`, testes sem resultado e, na Iteração 9, construção não iniciada (#68 e #80). Os 40 RFs apareciam todos como "não concluído" (#71 e #81). As iterações passaram a "replanejadas", com a integração e os testes transferidos para a Iteração 13, e os RFs ganharam cinco estágios (Concluído, Em verificação, Em desenvolvimento, Prototipado e Não iniciado).
 
 **Validação e evidências.** Os registros não separavam protótipo enviado, protótipo validado e funcionalidade validada, e citavam arquivos de teste sem o resultado da execução (#74 e #77). O DoR estava marcado no RF01 apesar das divergências registradas na US01 (#76). As páginas EV_C1 a EV_C5 passaram a trazer o DoD por história, com PRs integrados à `main` e resultados de testes, e os desvios do DoR viraram exceções formais (EXC-01 a EXC-05).
 

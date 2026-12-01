@@ -8,4 +8,4 @@
   <figcaption>Figura 1: Comprovação de Validação do Cliente sobre o MVP</figcaption>
 </figure>
 
-[Voltar para o MVP](backlog_do_produto.md#102-validacao-do-backlog-e-escopo-do-mvp-com-o-cliente)
+[Voltar para o MVP](backlog_do_produto.md#102-validacao-do-escopo-e-escopo-do-mvp-com-o-cliente)

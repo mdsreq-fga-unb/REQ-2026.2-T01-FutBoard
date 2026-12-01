@@ -45,7 +45,7 @@ O cronograma está organizado em iterações semanais distribuídas pelas fases 
 <td>Iteração 4</td>
 <td>Planejamento de Requisitos</td>
 <td>28/09<br>-<br>05/10</td>
-<td>RF35 a RF40 (Dashboard)<br><a href="../Requisitos-de-Software/#82-regras-de-negocio-rns">Regras de Negócio</a></td>
+<td>RF35 a RF40 (Dashboard)<br><a href="../Requisitos-de-Software/#83-regras-de-negocio-rns">Regras de Negócio</a></td>
 <td><a href="../../atas-reunioes/reunioes-da-equipe/#reuniao-da-equipe-8">Análise de Feedback</a><br><a href="../../atas-reunioes/reunioes-da-equipe/#reuniao-da-equipe-9">Inspeção de Requisitos</a></td>
 <td>Finalizado</td>
 </tr>
@@ -54,8 +54,8 @@ O cronograma está organizado em iterações semanais distribuídas pelas fases 
 <td>Iteração 5</td>
 <td>Planejamento de Requisitos</td>
 <td>05/10<br>-<br>12/10</td>
-<td><a href="../backlog_do_produto/#102-validacao-do-backlog-e-escopo-do-mvp-com-o-cliente">MVP: 27 RFs e 3 RNFs</a><br><a href="../../catalogos-termos/catalogos-termos/">Catálogo de Termos</a><br><a href="../dor-dod/">DoR / DoD</a><br><a href="../Requisitos-de-Software/#84-matriz-sintese-de-rastreabilidade">Rastreabilidade</a></td>
-<td><a href="../backlog_do_produto/#4-matriz-valor-x-esforco-e-quadrantes">Valor x Esforço + Frequência de Uso</a><br><a href="../backlog_do_produto/#102-validacao-do-backlog-e-escopo-do-mvp-com-o-cliente">Validação Cliente</a></td>
+<td><a href="../backlog_do_produto/#102-validacao-do-escopo-e-escopo-do-mvp-com-o-cliente">MVP: 27 RFs e 3 RNFs</a><br><a href="../../catalogos-termos/catalogos-termos/">Catálogo de Termos</a><br><a href="../dor-dod/">DoR / DoD</a><br><a href="../Requisitos-de-Software/#84-matriz-sintese-de-rastreabilidade">Rastreabilidade</a></td>
+<td><a href="../backlog_do_produto/#4-matriz-valor-x-esforco-e-quadrantes">Valor x Esforço + Frequência de Uso</a><br><a href="../backlog_do_produto/#102-validacao-do-escopo-e-escopo-do-mvp-com-o-cliente">Validação Cliente</a></td>
 <td>Finalizado</td>
 </tr>
 

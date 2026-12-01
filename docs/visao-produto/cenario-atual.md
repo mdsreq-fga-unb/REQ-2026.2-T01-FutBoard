@@ -1,24 +1,25 @@
-#Cenário Atual do Cliente e do Negócio
+# Cenário Atual do Cliente e do Negócio
 
-##1.1 Identificação do Cliente/Parceiro
+## 1.1 Identificação do Cliente/Parceiro
 - Nome: Marcus Vinicius Rodrigues 
 - Tipo:  Clube esportivo (categoria de base — futebol) - Canaã Esporte Clube 
 - Representante: Marcus Vinicius Rodrigues
 - Forma de contato: Contato rápido por  WhatsApp, reuniões periódicas feitas pelo Teams.
 - Vínculo com o projeto: Cliente direto, principal contato, responsável por informar os requisitos do produto, autorizar e validar as entregas.
 
-##1.2 Introdução ao Negócio e Contexto
+## 1.2 Introdução ao Negócio e Contexto
 
 O Canaã Esporte Clube atua na formação de atletas de futebol, com foco na categoria de base Sub-17. O público-alvo direto da aplicação é o técnico responsável por planejar, executar e avaliar e gerenciar os treinamentos ao longo da temporada esportiva composta por cerca de 34 atletas e com treinos diários, com horários e durações variadas. 
 
 Atualmente, o técnico representado pelo cliente Marcus Vinicius Rodrigues registra seus treinos em planilhas do Excel de forma manual, densa e pouco intuitiva, coletando dados no campo e digitando-os um a um após as sessões. Após o preenchimento, ele utiliza filtros que relacionam as tabelas para alimentar dashboards estáticos no PowerBI usados na análise de cada treino. Todo esse processo gera uma sobrecarga no cadastramento dos dados devido ao calendário apertado do clube e à demanda por resultados, já que esse volume de inserção diária consome horas do seu tempo extracampo. 
 
-##1.3 Rich Picture
+## 1.3 Rich Picture
 <figure>
   <img src="../../assets/RichPicture.jpg" alt="Rich Picture do FutBoard" width="70%">
   <figcaption>Figura 1: Rich Picture do sistema FutBoard</figcaption>
 </figure>
-##1.4 Identificação da Oportunidade ou Problema
+
+## 1.4 Identificação da Oportunidade ou Problema
 
 O projeto surge da necessidade de solucionar a dificuldade do controle dos planejamentos dos treinamentos da equipe. Esse problema é potencializado por um ambiente esportivo desafiador, marcado por um calendário estrito e por uma constante demanda por resultados. Atualmente o acompanhamento da equipe é realizado por meio de planilhas fragmentadas e dashboards estáticos. Esse registro manual dos treinos junto à falta de padronização e a ausência de um método de análise bem definido causam sobrecarga do técnico, que esbarra na falta de tempo para análise e registro dos treinos. Com falta de métricas para as análises e a dificuldade de visualização global dos treinamentos dificultam a avaliação da efetividade e da distribuição das cargas de treino ao longo da temporada, prejudicando decisões técnicas que deveriam ser fundamentadas em dados. O nosso projeto atua como uma ferramenta estruturada para mitigar essas dores operacionais do cliente.
 
@@ -27,7 +28,7 @@ O projeto surge da necessidade de solucionar a dificuldade do controle dos plane
   <figcaption>Figura 2: Diagrama de Ishikawa</figcaption>
 </figure>
 
-##1.5 Desafios do Projeto
+## 1.5 Desafios do Projeto
 - Estruturar os conceitos de periodização esportiva (macrociclos, mesociclos, microciclos).
 - Processar automaticamente os dados registrados em relatórios estatísticos e gráficos interativos
 - Garantir usabilidade para um usuário não necessariamente técnico em tecnologia (o treinador)
@@ -35,7 +36,7 @@ O projeto surge da necessidade de solucionar a dificuldade do controle dos plane
 - Conduzir a transição operacional do uso das planilhas manuais para a inserção direta no novo sistema. A importação automatizada de dados históricos das planilhas foi formalmente **retirada do compromisso do MVP** (postergada para etapas pós-MVP), adotando-se o modelo de "marco zero": conforme confirmado pelo próprio treinador ao encerrar seu macrociclo anterior e iniciar um novo planejamento para a Copa São Paulo ([ver evidência de validação com o cliente](interacao-equipe-cliente.md#evidencia-marco-zero) | [ver print do WhatsApp](../assets/evidencias/whatsapp/whatsapp-3011-marco-zero-planilha.png)), a plataforma não será alimentada com a planilha antiga e as novas sessões passam a ser cadastradas diretamente no FutBoard a partir do novo macrociclo, enquanto as planilhas legadas de Excel permanecem arquivadas como fonte de consulta histórica sob responsabilidade do treinador.
 - Assegurar conformidade com a LGPD através do princípio de minimização de dados (*Privacy by Design*), delimitando que a aplicação trata exclusivamente métricas e dados operacionais coletivos dos treinos, sem coletar, processar ou armazenar quaisquer dados pessoais identificáveis ou prontuários individuais dos atletas menores de idade.
 
-##1.6 Mapa de Stakeholders
+## 1.6 Mapa de Stakeholders
 
 **1. Marcus Vinicius Rodrigues(Técnico do sub-17 e Cliente Direto):** É o representante do Canaã Esporte Clube, atuando como técnico da equipe Sub-17 e principal contato do projeto.
 
@@ -90,7 +91,7 @@ O projeto surge da necessidade de solucionar a dificuldade do controle dos plane
   <figcaption>Figura 3: Mapa dos Stakeholders</figcaption>
 </figure>
 
-##1.7 Segmentação de Clientes
+## 1.7 Segmentação de Clientes
 
 **Técnico / Auxiliar técnico:** Independente da faixa etária, este grupo é composto pelo técnico e seu auxiliar técnico, que se interessam por fazer análises dos treinos por meio de dashboards, gráficos e relatórios. 
 

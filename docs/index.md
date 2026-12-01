@@ -1,4 +1,4 @@
-#FutBoard
+# FutBoard
 
 Disciplina de Requisitos de Software - Turma 01 - 2026.2 | Universidade de Brasília (UnB/FCTE)
 
@@ -6,7 +6,7 @@ Este é o site oficial da documentação do software FutBoard.
 
 ---
 
-##Índice do Produto e Projeto
+## Índice do Produto e Projeto
 ### Navegação Rápida
 
 Explore as seções da documentação do projeto por meio dos painéis interativos abaixo:
@@ -99,7 +99,7 @@ Explore as seções da documentação do projeto por meio dos painéis interativ
 </div>
 
 
-##Histórico de Revisão
+## Histórico de Revisão
 | Data       | Versão | Descrição | Autor(es)         |
 |:-----------| :--- | :--- |:------------------|
 | 03/09/2026 | 1.0 | Abertura do documento e estruturação inicial | Guilherme Tegnoué |
