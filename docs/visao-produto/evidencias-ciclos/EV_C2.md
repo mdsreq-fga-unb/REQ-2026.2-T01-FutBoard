@@ -25,9 +25,7 @@
 === "Baixa Fidelidade"
 
     === "US10"
-        ![Comportamentos táticos](../../assets/evidencias/US10_comportamento_tatico.jpeg)
-        *Figura 1: Vinculando comportamentos táticos.*
-
+      
         ![Cadastrar comportamento](../../assets/evidencias/US10_cadastrar_comportamento.jpeg)
         *Figura 2: Formulário de cadastro de comportamento tático. (Nota: o título "Criar Comportamentos" refere-se à primeira versão do wireframe; em conformidade com a decisão D04 e o [RF10](../Requisitos-de-Software.md#rf10), o termo oficial adotado em todo o sistema e na interface construída é "princípio tático", conforme registrado em EXC-02).*
 
