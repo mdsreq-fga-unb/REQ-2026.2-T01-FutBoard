@@ -1345,7 +1345,7 @@
   <a href="#conclusao" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Conclusão
+        Ambiente e método
       
     </span>
   </a>
@@ -1402,16 +1402,12 @@
 <p><a href="../../Requisitos-de-Software/#rnf04">Requisito RNF04</a> · <a href="../">Todas as evidências</a></p>
 <hr />
 <h2 id="resultado-da-verificacao">Resultado da verificação</h2>
-<p><strong>Situação: Parcialmente atendido.</strong></p>
-<p>O dashboard do FutBoard permite consultar indicadores dos treinamentos cadastrados e atualizar os dados manualmente.</p>
-<p>As operações de cadastro e edição foram verificadas, assim como a persistência dos registros e a consulta das informações atualizadas por outro usuário.</p>
-<p>Entretanto, a aplicação ainda não possui atualização automática dos gráficos e indicadores após essas operações, impedindo o atendimento ao limite de cinco segundos estabelecido pelo RNF04.</p>
+<p><strong>Situação</strong> · Parcialmente atendido.</p>
 <h2 id="evidencias">Evidências</h2>
 <h3 id="ambiente-e-base">Critério 1 — Ambiente e base</h3>
-<p><strong>Exigência:</strong> realizar a verificação no ambiente implantado, com conexão estável e base representativa de uma temporada completa.</p>
-<p><strong>Resultado:</strong> Parcialmente verificado.</p>
-<p>Os testes foram realizados na aplicação implantada no Render.</p>
-<p>A base de referência prevista no requisito não foi validada integralmente.</p>
+<p><strong>Exigência</strong> · Realizar a verificação no ambiente implantado, com conexão estável e base representativa de uma temporada completa.</p>
+<p><strong>Resultado</strong> · Parcialmente verificado.</p>
+<p>A verificação ocorreu no Render, sem validação integral da base de referência nem medição formal da estabilidade da conexão.</p>
 <table>
 <thead>
 <tr>
@@ -1442,60 +1438,27 @@
 </tr>
 </tbody>
 </table>
-<p>A estabilidade da conexão também não foi medida formalmente.</p>
 <h3 id="operacoes-separadas">Critério 2 — Operações separadas</h3>
-<p><strong>Exigência:</strong> realizar separadamente operações de cadastro, edição e exclusão de um treino.</p>
-<p><strong>Resultado:</strong> Verificado.</p>
-<p>As operações de cadastro e edição foram verificadas na aplicação implantada, com persistência dos dados confirmada.</p>
-<table>
-<thead>
-<tr>
-<th>Operação</th>
-<th>Resultado</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Cadastro</td>
-<td>Verificado</td>
-</tr>
-<tr>
-<td>Edição</td>
-<td>Verificado</td>
-</tr>
-<tr>
-<td>Exclusão</td>
-<td>Fora do MVP (RF18)</td>
-</tr>
-</tbody>
-</table>
-<p>Durante a verificação, o cadastro de uma sessão retornou HTTP <code>201 Created</code>. O registro permaneceu disponível após o recarregamento da página.</p>
-<p>A exclusão de sessões não foi executada, pois corresponde ao RF18, classificado como escopo adicional.</p>
+<p><strong>Exigência</strong> · Realizar separadamente operações de cadastro, edição e exclusão de um treino.</p>
+<p><strong>Resultado</strong> · Verificado.</p>
+<p>Cadastro e edição foram verificados, com persistência dos dados. O cadastro retornou HTTP <code>201 Created</code>, e a sessão permaneceu disponível após recarregar a página. A exclusão de sessões (RF18) está fora do MVP.</p>
 <h3 id="medicao-do-intervalo">Critério 3 — Medição do intervalo</h3>
-<p><strong>Exigência:</strong> medir o intervalo entre a confirmação das operações e a atualização completa dos gráficos e indicadores afetados.</p>
-<p><strong>Resultado:</strong> Não atendido.</p>
-<p>A ausência de atualização automática impede a medição do intervalo previsto no requisito.</p>
-<p>Não foram obtidos resultados quantitativos que demonstrassem a atualização dos indicadores em até cinco segundos após as operações realizadas.</p>
+<p><strong>Exigência</strong> · Medir o intervalo entre a confirmação das operações e a atualização completa dos gráficos e indicadores afetados.</p>
+<p><strong>Resultado</strong> · Não atendido.</p>
+<p>A atualização automática não ocorreu durante a verificação, portanto não houve intervalo a medir.</p>
 <h3 id="atualizacao-automatica">Critério 4 — Atualização automática</h3>
-<p><strong>Exigência:</strong> atualizar automaticamente os gráficos e indicadores em até cinco segundos após a confirmação das operações, sem recarregamento manual da página.</p>
-<p><strong>Resultado:</strong> Não atendido.</p>
-<p>O dashboard disponibiliza indicadores e gráficos baseados nos dados cadastrados, além de um mecanismo de atualização manual.</p>
-<p>Entretanto, a atualização automática após o cadastro ou a edição de sessões ainda não está implementada.</p>
-<p>Consequentemente, o comportamento exigido pelo RNF04 não é atendido na versão avaliada.</p>
+<p><strong>Exigência</strong> · Atualizar automaticamente os gráficos e indicadores em até cinco segundos após a confirmação das operações, sem recarregamento manual da página.</p>
+<p><strong>Resultado</strong> · Não atendido.</p>
+<p>O dashboard oferece atualização manual. A atualização automática após o cadastro ou a edição de sessões ainda não está implementada na versão avaliada.</p>
 <h3 id="consulta-por-outro-usuario">Critério 5 — Consulta por outro usuário</h3>
-<p><strong>Exigência:</strong> permitir que outro usuário conectado visualize os dados atualizados após recarregar manualmente a página.</p>
-<p><strong>Resultado:</strong> Verificado.</p>
-<p>A verificação confirmou que outro usuário autenticado consegue visualizar os dados atualizados do dashboard após recarregar manualmente a página.</p>
-<p>Esse comportamento atende ao critério estabelecido para usuários diferentes daquele que realizou a operação.</p>
+<p><strong>Exigência</strong> · Permitir que outro usuário conectado visualize os dados atualizados após recarregar manualmente a página.</p>
+<p><strong>Resultado</strong> · Verificado.</p>
+<p>Outro usuário autenticado visualizou os dados atualizados do dashboard após recarregar manualmente a página.</p>
 <hr />
-<h2 id="conclusao">Conclusão</h2>
-<p><strong>O RNF04 foi parcialmente atendido.</strong></p>
-<p>As verificações confirmaram o funcionamento das operações de cadastro e edição, a persistência dos dados e a consulta das informações atualizadas por outro usuário.</p>
-<p>Entretanto, os critérios de medição do intervalo e atualização automática em até cinco segundos não foram atendidos, pois a funcionalidade ainda não está implementada.</p>
-<p>A validação integral também depende da execução dos testes com a base de referência estabelecida no requisito.</p>
-<p><strong>Ambiente:</strong> aplicação implantada no Render.</p>
-<p><strong>Método:</strong> verificação manual das operações, resposta HTTP da API, persistência após recarregamento e consulta do dashboard por outro usuário.</p>
-<p><strong>Data:</strong> 30/11/2026.</p>
+<h2 id="conclusao">Ambiente e método</h2>
+<p><strong>Ambiente</strong> · Aplicação implantada no Render.</p>
+<p><strong>Método</strong> · Verificação manual das operações, da resposta HTTP da API, da persistência após recarregamento e da consulta do dashboard por outro usuário.</p>
+<p><strong>Data</strong> · 30/11/2026.</p>
 
 
 

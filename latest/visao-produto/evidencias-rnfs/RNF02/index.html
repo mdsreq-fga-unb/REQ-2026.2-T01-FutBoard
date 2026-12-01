@@ -1382,14 +1382,12 @@
 <p><a href="../../Requisitos-de-Software/#rnf02">Requisito RNF02</a> · <a href="../">Todas as evidências</a></p>
 <hr />
 <h2 id="resultado-da-verificacao">Resultado da verificação</h2>
-<p><strong>Situação: Atendido no escopo avaliado.</strong></p>
-<p>A interface do FutBoard foi verificada em três larguras de tela, contemplando dispositivos móveis, tablets e desktops.</p>
-<p>Foram examinados fluxos representativos de autenticação, cadastro, listagem, formulários e visualização de indicadores e gráficos.</p>
-<p>A inspeção visual demonstrou a adaptação dos componentes às diferentes larguras, sem cortes ou sobreposições relevantes nas áreas avaliadas. A ausência de rolagem horizontal da página foi confirmada nas três resoluções.</p>
+<p><strong>Situação</strong> · Atendido no escopo avaliado.</p>
+<p>A inspeção abrangeu fluxos representativos de autenticação, cadastro, listagem, formulários e visualização de indicadores e gráficos.</p>
 <h2 id="evidencias">Evidências</h2>
 <h3 id="adaptacao-as-resolucoes">Critério 1 — Adaptação às resoluções</h3>
-<p><strong>Exigência:</strong> executar os principais fluxos da aplicação nas larguras de 360 px (mobile), 768 px (tablet) e 1366 px (desktop).</p>
-<p><strong>Resultado:</strong> os fluxos representativos foram inspecionados nas três resoluções, com adaptação visual adequada dos componentes.</p>
+<p><strong>Exigência</strong> · Executar os principais fluxos da aplicação nas larguras de 360 px (mobile), 768 px (tablet) e 1366 px (desktop).</p>
+<p><strong>Resultado</strong> · Os fluxos representativos foram inspecionados nas três resoluções, com adaptação visual adequada dos componentes.</p>
 <h4 id="mobile-360-px">Mobile — 360 px</h4>
 <p><img alt="Interface do FutBoard em 360 px" src="../../../assets/evidencias/rnfs/RNF02_360_montagem.png" /></p>
 <p><em>Figura 1 — Evidências da interface em resolução mobile.</em></p>
@@ -1400,12 +1398,11 @@
 <p><img alt="Interface do FutBoard em 1366 px" src="../../../assets/evidencias/rnfs/RNF02_1366_montagem.png" /></p>
 <p><em>Figura 3 — Evidências da interface em resolução desktop.</em></p>
 <h3 id="legibilidade-e-usabilidade">Critério 2 — Legibilidade e usabilidade</h3>
-<p><strong>Exigência:</strong> verificar a legibilidade e a acessibilidade de formulários, listagens, tabelas, gráficos e indicadores, sem cortes, sobreposições ou necessidade de rolagem horizontal indevida.</p>
-<p><strong>Resultado:</strong> a inspeção visual não identificou problemas relevantes de legibilidade, cortes ou sobreposições nas áreas examinadas.</p>
-<p>A verificação de rolagem horizontal foi realizada por meio do Console do navegador, utilizando a expressão:</p>
+<p><strong>Exigência</strong> · Verificar a legibilidade e a acessibilidade de formulários, listagens, tabelas, gráficos e indicadores, sem cortes, sobreposições ou necessidade de rolagem horizontal indevida.</p>
+<p><strong>Resultado</strong> · A inspeção visual não identificou problemas relevantes de legibilidade, cortes ou sobreposições nas áreas examinadas.</p>
+<p>A verificação no Console do navegador comparou a largura do documento com a da janela.</p>
 <div class="highlight"><pre><span></span><code><span class="nb">document</span><span class="p">.</span><span class="nx">documentElement</span><span class="p">.</span><span class="nx">scrollWidth</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="nb">window</span><span class="p">.</span><span class="nx">innerWidth</span>
 </code></pre></div>
-<p>Os resultados obtidos foram:</p>
 <table>
 <thead>
 <tr>
@@ -1433,12 +1430,11 @@
 </tbody>
 </table>
 <p>O retorno <code>false</code> nas três resoluções confirma que a largura total do documento não ultrapassou a largura da janela durante as verificações.</p>
-<p>As capturas apresentadas no Critério 1 complementam essa verificação, demonstrando a disposição dos componentes nas diferentes larguras.</p>
 <hr />
-<p><strong>Ambiente:</strong> aplicação local, utilizando a versão da branch <code>staging</code>, com simulação de resoluções pelas ferramentas de desenvolvedor do navegador.</p>
-<p><strong>Versão avaliada:</strong> <code>staging</code> — commit <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/commit/7dbc7480568f9c7446c8c6490cbd0900b7dd4ddd"><code>7dbc7480</code></a>.</p>
-<p><strong>Método:</strong> inspeção visual dos principais fluxos e verificação da largura do documento via Console.</p>
-<p><strong>Data:</strong> 30/11/2026.</p>
+<p><strong>Ambiente</strong> · Aplicação local, utilizando a versão da branch <code>staging</code>, com simulação de resoluções pelas ferramentas de desenvolvedor do navegador.</p>
+<p><strong>Versão avaliada</strong> · <code>staging</code> — commit <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/commit/7dbc7480568f9c7446c8c6490cbd0900b7dd4ddd"><code>7dbc7480</code></a>.</p>
+<p><strong>Método</strong> · Inspeção visual dos principais fluxos e verificação da largura do documento via Console.</p>
+<p><strong>Data</strong> · 30/11/2026.</p>
 
 
 

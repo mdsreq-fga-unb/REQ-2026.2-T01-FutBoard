@@ -1345,28 +1345,29 @@
 <div class="grid cards">
 <ul>
 <li>
-<p><strong>✅ Proteção das senhas</strong></p>
+<p><strong>Proteção das senhas</strong></p>
 <p>Hashes bcrypt distintos com salt individual.</p>
-<p><a href="#1-protecao-das-senhas">Ver evidência →</a></p>
+<p><a href="#1-protecao-das-senhas">Consultar evidências</a></p>
 </li>
 <li>
-<p><strong>✅ Controle de acesso</strong></p>
-<p>Bloqueio de acesso indevido e autorização válida.</p>
-<p><a href="#2-controle-de-acesso">Ver evidência →</a></p>
+<p><strong>Controle de acesso</strong></p>
+<p>Bloqueio sem autenticação válida e acesso permitido a contas aprovadas.</p>
+<p><a href="#2-controle-de-acesso">Consultar evidências</a></p>
 </li>
 <li>
-<p><strong>✅ Comunicação segura</strong></p>
+<p><strong>Comunicação segura</strong></p>
 <p>HTTPS validado nos endpoints públicos.</p>
-<p><a href="#3-comunicacao-segura">Ver evidência →</a></p>
+<p><a href="#3-comunicacao-segura">Consultar evidências</a></p>
 </li>
 <li>
-<p><strong>✅ Dados dos atletas</strong></p>
+<p><strong>Dados dos atletas</strong></p>
 <p>Fluxos de treino sem cadastro nominal ou biométrico.</p>
-<p><a href="#4-escopo-dos-dados-dos-atletas">Ver evidência →</a></p>
+<p><a href="#4-escopo-dos-dados-dos-atletas">Consultar evidências</a></p>
 </li>
 </ul>
 </div>
 <p>Verificação em <strong>30/11/2026</strong>. <a href="../../Requisitos-de-Software/#rnf01">Requisito RNF01</a> · <a href="../../dor-dod/#92-definition-of-done-dod">Definition of Done</a> · <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-FutBoard/issues/72">Issue #72</a></p>
+<p><strong>Situação</strong> · Atendido no escopo avaliado.</p>
 <h2 id="1-protecao-das-senhas">1. Proteção das senhas</h2>
 <p><strong>Critério</strong> · Cadastrar dois usuários com a mesma senha e verificar no banco hashes bcrypt distintos, com salt individual e sem armazenamento em texto puro.</p>
 <p><strong>Resultado</strong> · Os dois cadastros retornaram HTTP 201. Os registros no PostgreSQL tinham hashes <code>bcrypt_sha256</code> e salts distintos, diferentes da senha em texto puro, e ambos validaram a senha original.</p>
